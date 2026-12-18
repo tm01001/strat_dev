@@ -1,0 +1,27 @@
+# BTC touch monitor — project brief for Claude Code
+
+## Goal
+An hourly monitor that prices Polymarket's Bitcoin "reach" / "dip" one-touch markets off Deribit's option smile, flags bets worth selling (buying NO), classifies the vol regime, publishes a private web page and pushes Telegram alerts.
+
+## What exists (starting point)
+- `model/lv_touch.py` — SVI fit (no-butterfly penalty) of Deribit's 1 Jan smile, Dupire local vol, Crank–Nicolson one-touch pricer, greeks, bid/ask-smile band, ranking of both sides of every market, cross-ladder arbs. Has `--live` mode (Deribit + Polymarket Gamma); written without network access, so test it first.
+- `model/regime_model.py` + `model/deribit_daily_raw.py` — regime rules on Deribit daily bars and DVOL; data was hand-transcribed, so replace it with direct API pulls.
+- `data/snapshot_20261218_1403.json` — the snapshot the model was validated on (vanilla repricing RMSE 0.37 vol pts; PDE matched Monte Carlo within 0.1¢).
+
+## Build order
+1. Repo hygiene: package layout, `requirements.txt`, pytest. Tests: SVI repricing error < 1 vol pt; PDE vs Monte Carlo within 0.2¢ on 3 barriers; reflection formula vs PDE at flat vol.
+2. Data layer (`data_sources/`): Deribit public REST (option chain for the expiry nearest the Polymarket window end, `get_tradingview_chart_data`, `get_volatility_index_data`); Polymarket Gamma events by slug (monthly, weekly and yearly "What price will Bitcoin hit" ladders); Binance BTCUSDT 1-minute klines (API for recent, data.binance.vision monthly zips for history). Throttle Deribit calls; store raw pulls as dated Parquet.
+3. Generalise expiry handling: pick the Deribit expiry after each ladder's window end; interpolate total variance in time when needed; support weekly ladders.
+4. Strike selection: two hurdles — bid ≥ local-vol fair (market hurdle) and bid − q_view − taker fee − wick allowance > 0 (view hurdle, q_view = surface scaled to the user's vol view, skew kept). Rank by edge per capital per day; flag fragility (edge at view ±10 vols).
+5. Regime job: daily, from Deribit bars + DVOL; later add Binance-based Parkinson vol and a wick study (Binance 1-min highs/lows vs Deribit index).
+6. Backtest: Polymarket historical prices (on-chain fills or CLOB price history) vs realised touches on Binance 1-min data, by regime.
+7. Scheduling: GitHub Actions cron (hourly pricing, daily regime) committing JSON to `site/data/`.
+8. Front end: static page in `site/` (GitHub Pages, private repo) reading the JSON: best bets, two-hurdle table, ladder vs fair, regime panel, heatmaps.
+9. Alerts: Telegram bot message when a strike passes both hurdles or the regime changes. Bot token in GitHub Actions secrets, never in the repo.
+
+## Conventions
+- Label figures as reported (source, time), derived, or estimate. No secrets in code. Read-only market data only; no order placement.
+
+## Added 18 Dec 2026: ETH and SOL
+Same pipeline for ETH (inverse options, DVOL) and SOL (SOL_USDC linear options, no DVOL: proxy implied = ETH DVOL x SOL/ETH
+60-day realised, label everything built on it as an estimate). Generalise the data layer and the site to a coin list.
