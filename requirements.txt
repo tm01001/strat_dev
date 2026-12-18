@@ -1,3 +1,7 @@
 numpy
 scipy
 requests
+pandas
+pyarrow
+matplotlib
+pytest

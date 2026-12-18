@@ -2,3 +2,7 @@ __pycache__/
 out/
 *.pyc
 .env
+.venv/
+model/out_*/
+data/raw/
+.pytest_cache/
