@@ -1,6 +1,8 @@
 """
 monitor.py - hourly live monitor: prices every live Polymarket "What price will <coin> hit" ladder off Deribit's
 current option smile, applies the two hurdles, classifies the vol regime, and writes JSON for the static site.
+Best bets follow the coin's regime (config best_bet_rules): in Stressed, YES bid - taker fee - smile fair >= 1c, with
+no vol view (the rule picked by reports/view_free_rules.md); in other regimes, both hurdles and a view edge >= min_edge_c.
 Read-only public endpoints (www.deribit.com, gamma-api.polymarket.com); no keys, no orders.
 
 Per coin:
@@ -47,6 +49,54 @@ _g = Client("gamma-live", min_interval=0.25)
 MON = pmapi.MON
 RX_WEEKLY = re.compile(rf"^what price will (bitcoin|ethereum|solana) hit ({MON}) (\d{{1,2}})\s*[-–]\s*(?:({MON}) )?(\d{{1,2}})(?:, (20\d\d))?\??$")
 RX_DAILY = re.compile(rf"^what price will (bitcoin|ethereum|solana) hit on ({MON}) (\d{{1,2}})(?:, (20\d\d))?\??$")
+
+
+REGIMES = ["Stressed", "Trending down", "Trending up", "Post-shock decay", "Calm"]
+
+
+def best_rule(regime, cfg):
+    """How best bets are chosen in this regime: config best_bet_rules[regime], else the two hurdles.
+    Returns dict(rule='market_edge' | 'two_hurdles', min_edge_c, max_days, tested_kinds, label, name, detail, backtest):
+    name is the plain statement shown on the page, backtest the id of its backtest in BACKTESTS (or None)."""
+    r = (cfg.get("best_bet_rules") or {}).get(regime or "")
+    if r and r.get("rule") == "market_edge":
+        m, md = float(r["min_edge_c"]), r.get("max_days")
+        return dict(rule="market_edge", min_edge_c=m, max_days=md, tested_kinds=r.get("tested_kinds"), backtest=r.get("backtest"),
+                    label=f"{regime}: bid − fee − fair ≥ {m:g}c" + (f", ≤ {md:g} days left" if md else ""),
+                    name=f"Sell YES where bid − taker fee − smile fair ≥ {m:g}c" + (f" and the window ends within {md:g} days" if md else ""),
+                    detail="No vol view and no wick allowance: the edge is measured against the Deribit smile's "
+                           "local-vol fair value." + (" Reach and dip markets alike, with no direction filter." if md else ""))
+    m = float(cfg["min_edge_c"])
+    return dict(rule="two_hurdles", min_edge_c=m, max_days=None, tested_kinds=None, backtest=None,
+                label=f"two hurdles, view edge ≥ {m:g}c",
+                name=f"Two hurdles: bid ≥ smile fair, and bid − view fair − fee − wick ≥ {m:g}c",
+                detail="The view fair prices the smile at the HAR realised-vol forecast (or your view in "
+                       "config/monitor.json), skew kept.")
+
+
+def apply_best_rule(d, rule, near_touch, days_left=None, kind=None):
+    """Set best_bet, best_rule, best_edge_c, best_ret_pct_day and rule_note on a market row that has hurdle fields.
+    market_edge (backtested in reports/view_free_rules.md and reports/trend_rules.md): YES bid - taker fee - smile fair
+    >= min edge, and, when max_days is set, the window ends within max_days; no vol view, no wick allowance.
+    two_hurdles: both hurdles pass and the view edge (net of fee and wick) >= min edge.
+    rule_note flags a ladder kind the rule's backtest never covered (tested_kinds), e.g. weekly ladders."""
+    if rule["rule"] == "market_edge":
+        e, md = d["market_edge_c"], rule.get("max_days")
+        ok_e = e >= rule["min_edge_c"] - 1e-9
+        ok_t = md is None or (days_left is not None and days_left <= md + 1e-9)
+        ok = ok_e and ok_t
+        d["best_edge_c"], d["best_ret_pct_day"] = e, d["market_ret_pct_day"]
+        why = ("passes" if ok else "below" if not ok_e else
+               f"window ends in {days_left:.1f} days, over {md:g}" if days_left is not None else "window length unknown")
+        d["status"] = f"{rule['label']}: {why} (view hurdle not used in this regime)"
+    else:
+        e = d["edge_view_c"]; ok = d["pass_both"] and e >= rule["min_edge_c"]
+        d["best_edge_c"], d["best_ret_pct_day"] = e, d["ret_pct_day"]
+    tk = rule.get("tested_kinds")
+    d["rule_note"] = f"rule untested on {kind} ladders" if tk and kind and kind not in tk else None
+    d["best_bet"] = bool(ok and not near_touch)
+    d["best_rule"] = rule["label"]
+    return d
 
 
 def iso(s):
@@ -345,6 +395,7 @@ def coin_block(coin, cfg, now):
         if lad["start"] and lad["start"] > now: continue                    # window not open yet: not priceable from now
         groups.setdefault(lad["end"], []).append(lad)
     out_ladders, ideas_all, arbs_all, best = [], [], [], []
+    rule = best_rule(reg_cur.get("regime"), cfg)
     for end, lads in sorted(groups.items()):
         try:
             res, err = price_group(coin, end, lads, chain, now, view, wick, cfg, touched)
@@ -354,7 +405,7 @@ def coin_block(coin, cfg, now):
         rows_by = {r["key"]: r for r in (res["rows"] if res else [])}
         ns_by = {n["key"]: n for n in (res["nosell"] if res else [])}
         for lad in lads:
-            mk = []
+            mk = []; days_left = (lad["end"] - now).total_seconds() / 86400
             for r in sorted(lad["rows"], key=lambda r: (r["side"] != "reach", -r["B"] if r["side"] == "reach" else r["B"])):
                 k = r["key"]; pr = rows_by.get(k); ns = ns_by.get(k)
                 status = ("touched on Deribit perp (Polymarket not yet resolved)" if k in touched
@@ -375,8 +426,11 @@ def coin_block(coin, cfg, now):
                              edge_dn10_c=ns["edge_dn10_c"], edge_up10_c=ns["edge_up10_c"], capital_c=ns["capital_c"],
                              ret_pct=ns["ret_pct"], ret_pct_day=ns["ret_pct_day"], pass_market=ns["pass_market"], pass_view=ns["pass_view"],
                              pass_both=ns["pass_both"], robust=ns["robust"])
-                    # best bet: passes both hurdles, by at least min_edge_c, and not a near touch
-                    d["best_bet"] = bool(ns["pass_both"] and "near_touch_pct" not in r and ns["edge_view_c"] >= cfg["min_edge_c"])
+                    # market edge: YES bid - taker fee - local-vol fair (no view), and its return on capital per day
+                    d["market_edge_c"] = r2(ns["bid_c"] - ns["fee_c"] - ns["fair_c"], 3)
+                    d["market_ret_pct_day"] = r2(d["market_edge_c"] / ns["capital_c"] * 100 / max(days_left, 1e-6), 3)
+                    # best bet: the regime's rule (config best_bet_rules; default two hurdles), never a near touch
+                    apply_best_rule(d, rule, "near_touch_pct" in r, days_left, lad["kind"])
                     if d["best_bet"]:
                         best.append(dict(coin=coin, ladder=lad["title"], kind=lad["kind"], event=lad["slug"], url=r["url"], **d))
                 mk.append(d)
@@ -389,18 +443,88 @@ def coin_block(coin, cfg, now):
                                     forward=r2(res["F"]) if res else None, otm_quotes=res["n_quotes"] if res else None,
                                     atm_iv=res["srow"]["atm_iv"] if res else None, calib_rmse_pts=res["srow"]["calib_rmse_pts"] if res else None,
                                     passes_both=sum(1 for m in mk if m.get("pass_both")),
+                                    near_best=sum(1 for m in mk if not m.get("best_bet") and (m.get("best_edge_c") or 0) > 0
+                                                  and (m.get("pass_both") if rule["rule"] != "market_edge" else
+                                                       days_left <= (rule.get("max_days") or 1e9) + 1e-9)),
                                     best_bets=sum(1 for m in mk if m.get("best_bet")), closed_markets=lad["n_closed"], markets=mk))
         if res:
             ideas_all += [dict(coin=coin, **i) for i in res["ideas"][:30]]
             arbs_all += [dict(coin=coin, **a) for a in res["arbs"]]
-    best.sort(key=lambda d: -(d.get("ret_pct_day") or 0))
+    best.sort(key=lambda d: -(d.get("best_ret_pct_day") or 0))
     return dict(index=r2(tick["index"], 4), perp_mark=r2(tick["mark"], 4), atm30=r2(a30), atm30_how=a30_how, view_vol=r2(view),
-                view_source=view_src, wick_pct=wick, regime=reg_cur, ladders=out_ladders, best=best,
+                view_source=view_src, wick_pct=wick, regime=reg_cur, best_rule=rule, ladders=out_ladders, best=best,
                 ideas=sorted(ideas_all, key=lambda i: -i["edge_per_risk"])[:40], arbs=arbs_all, errors=errors), reg_hist
 
 
 # ---------------------------------------------------------------- backtest summary for the site
-def backtest_json():
+GH_REPORTS = "https://github.com/tm01001/strat_dev/blob/main/reports/"
+# Backtests of the live rules (config best_bet_rules[...]["backtest"]): the rule's own trades on Polymarket monthly
+# ladders at mid - 1c (P&L per $1, t clustered by month).
+BACKTESTS = {
+    "R3c:stressed": dict(table="vf_by_rule.csv", rule="R3c", where={"regime_filter": "stressed"},
+                         report="view_free_rules.md", days="Stressed days"),
+    "E14:trend": dict(table="trend_by_rule.csv", rule="E14", where={"direction": "Both trends"},
+                      report="trend_rules.md", days="trending days, up and down"),
+}
+# $10,000 accounts (1% of the account per signal, no leverage) that run exactly a given set of live rules, keyed by
+# the sorted backtest ids joined with "+".
+BOOKS = {
+    "R3c:stressed": dict(table="vf_equity_summary.csv", rule="R3c", where={"regime_filter": "stressed"},
+                         report="view_free_rules.md", label="the Stressed rule"),
+    "E14:trend+R3c:stressed": dict(table="trend_equity_summary.csv", rule="E14", where={"book": "live book"},
+                                   report="trend_rules.md", label="the Stressed and trending rules together"),
+}
+
+
+def _rows(R, spec):
+    try:
+        t = pd.read_csv(os.path.join(R, spec["table"]))
+    except OSError:
+        return None
+    t = t[t["rule"] == spec["rule"]]
+    for k, v in spec["where"].items(): t = t[t[k] == v]
+    return t
+
+
+def _num(v, d=2):
+    return None if v is None or pd.isna(v) else round(float(v), d)
+
+
+def strategy_backtest(R, sid):
+    """A live rule's backtest by coin from its results table (BACKTESTS[sid]): monthly ladders at mid - 1c."""
+    spec = BACKTESTS.get(sid)
+    if spec is None: return dict(id=sid, by_coin={})
+    out = dict(id=sid, report_url=GH_REPORTS + spec["report"], days=spec["days"],
+               sample="Polymarket monthly ladders settling Dec 2024 - Nov 2026, filled at mid - 1c", by_coin={})
+    t = _rows(R, spec)
+    if t is None: return out
+    t = t[(t["kind"] == "monthly") & (t["half_spread_c"] == 1)]
+    for coin in ["BTC", "ETH", "SOL", "All coins"]:
+        a = t[t["coin"] == coin]
+        if a.empty: continue
+        a = a.iloc[0]
+        out["by_coin"][coin] = dict(trades=int(a["trades"]), months=int(a["clusters"]), pnl_c=_num(a["pnl_c"]),
+                                    t_stat=_num(a["t_stat"]), hit_pct=_num(a["hit_pct"], 1))
+    return out
+
+
+def book_backtest(R, key):
+    """The $10,000 account that runs exactly the live rules (BOOKS[key]), by coin; None if that set was never run."""
+    spec = BOOKS.get(key)
+    if spec is None: return None
+    t = _rows(R, spec)
+    if t is None or t.empty: return None
+    out = dict(id=key, label=spec["label"], report_url=GH_REPORTS + spec["report"], by_coin={})
+    for coin in ["BTC", "ETH", "SOL", "All coins"]:
+        b = t[t["coin"] == coin]
+        if b.empty: continue
+        b = b.iloc[0]
+        out["by_coin"][coin] = dict(final_usd=_num(b["final_usd"], 0), years=_num(b["years"]), ann_return_pct=_num(b["ann_return_pct"], 1),
+                                    sharpe=_num(b["sharpe"]), max_drawdown_pct=_num(b["max_drawdown_pct"], 1))
+    return out
+
+
+def backtest_json(cfg=None):
     R = os.path.join(ROOT, "reports")
     def rows(name, q=None, cols=None):
         p = os.path.join(R, name)
@@ -413,7 +537,10 @@ def backtest_json():
           "worst_month", "worst_month_pnl_c", "pnl_flat_c", "lv_minus_flat_c", "lv_minus_atm_c"]
     c4 = ["coin", "kind", "regime", "side", "dist_bucket", "trades", "windows", "ess", "pnl_c", "se_c", "t_stat", "hit_pct", "mid_c",
           "obs", "pm_mid_c", "smile_fair_c", "rich_c", "realised_pct"]
-    return dict(report_url="https://github.com/tm01001/strat_dev/blob/main/reports/backtest_v2.md",
+    ids = sorted({r["backtest"] for r in ((cfg or {}).get("best_bet_rules") or {}).values() if r.get("backtest")})
+    strategies = {i: strategy_backtest(R, i) for i in ids}
+    live_book = book_backtest(R, "+".join(ids)) if ids else None
+    return dict(report_url="https://github.com/tm01001/strat_dev/blob/main/reports/backtest_v2.md", strategies=strategies, live_book=live_book,
                 period="trade days 21 Nov 2024 - 30 Nov 2026 (Step 3); Polymarket events ending by 30 Nov 2026 (Step 4)",
                 step3_by_regime=rows("v2_by_regime.csv", cols=c3), step3_by_regime_side=rows("v2_by_regime_side.csv", cols=c3),
                 step3_by_dte=rows("v2_by_dte.csv", cols=c3 + ["dte_bucket"]),
@@ -456,20 +583,23 @@ def main(coins=None, out=None, config=None):
         pb = prev.get("coins", {}).get(coin, {})
         changes += [dict(coin=coin, type="new best bet", key=x["key"], ladder=x["ladder"], market=f"{x['side']} {x['label']}",
                          url=x["url"], bid_c=x["bid_c"], fair_c=x.get("fair_c"), q_view_c=x.get("q_view_c"),
-                         edge_view_c=x.get("edge_view_c"), ret_pct_day=x.get("ret_pct_day"))
+                         edge_view_c=x.get("edge_view_c"), ret_pct_day=x.get("ret_pct_day"), rule=x.get("best_rule"),
+                         edge_c=x.get("best_edge_c"), market_edge_c=x.get("market_edge_c"), rule_ret_pct_day=x.get("best_ret_pct_day"), rule_note=x.get("rule_note"))
                     for x in b.get("best", []) if f"{coin}|{x['key']}" not in seen]
         seen.update({f"{coin}|{x['key']}": stamp for x in b.get("best", [])})
         r_old, r_new = (pb.get("regime") or {}).get("regime"), (b.get("regime") or {}).get("regime")
         if r_old and r_new and r_old != r_new: changes.append(dict(coin=coin, type="regime change", old=r_old, new=r_new))
-    best = sorted([x for b in blocks.values() for x in b.get("best", [])], key=lambda d: -(d.get("ret_pct_day") or 0))
+    rank = lambda d: d.get("best_ret_pct_day") if d.get("best_ret_pct_day") is not None else (d.get("ret_pct_day") or 0)
+    best = sorted([x for b in blocks.values() for x in b.get("best", [])], key=lambda d: -rank(d))
     latest = dict(asof=now.strftime("%Y-%m-%dT%H:%M:%SZ"), runtime_s=round(time.time() - t0), coins=blocks, best=best[:40],
                   changes=changes, seen=seen, config={k: v for k, v in cfg.items() if not k.startswith("_")},
+                  regime_rules={g: best_rule(g, cfg) for g in REGIMES},
                   notes=["Polymarket bid/ask and Deribit quotes: reported at asof. Fair values, hurdles, regime: derived.",
                          "View vol defaults to the HAR realised-vol forecast (derived) unless set in config/monitor.json.",
                          "Read-only market data. Not advice; no orders are placed."])
     json.dump(latest, open(os.path.join(out, "latest.json"), "w"), separators=(",", ":"))
     json.dump(regimes, open(os.path.join(out, "regime.json"), "w"), separators=(",", ":"))
-    json.dump(backtest_json(), open(os.path.join(out, "backtest.json"), "w"), separators=(",", ":"))
+    json.dump(backtest_json(cfg), open(os.path.join(out, "backtest.json"), "w"), separators=(",", ":"))
     hist = load_json(os.path.join(out, "history.json"), [])
     cut = (now - timedelta(days=cfg.get("history_days", 45))).strftime("%Y-%m-%dT%H:%M:%SZ")
     hist = [h for h in hist if h["asof"] >= cut]
@@ -477,7 +607,7 @@ def main(coins=None, out=None, config=None):
         lads = b.get("ladders", [])
         hist.append(dict(asof=latest["asof"], coin=coin, index=b.get("index"), atm30=b.get("atm30"), view_vol=b.get("view_vol"),
                          regime=(b.get("regime") or {}).get("regime"), markets=sum(len(l["markets"]) for l in lads),
-                         passes_both=sum(l.get("passes_both", 0) for l in lads), best_bets=len(b.get("best", [])), best_ret_pct_day=(b.get("best") or [{}])[0].get("ret_pct_day")))
+                         passes_both=sum(l.get("passes_both", 0) for l in lads), best_bets=len(b.get("best", [])), best_ret_pct_day=(b.get("best") or [{}])[0].get("best_ret_pct_day")))
     json.dump(hist, open(os.path.join(out, "history.json"), "w"), separators=(",", ":"))
     print(f"wrote {out} in {time.time() - t0:.0f}s; {len(best)} best bets; changes: {len(changes)}")
     return latest

@@ -1,11 +1,16 @@
 {
-  "_doc": "Settings for model/monitor.py (hourly live monitor). view_vol_pct: your realised-vol view per coin in vol points; null = the HAR realised-vol forecast from Deribit perp daily bars (regime_core). wick_pct: allowance for Binance-vs-Deribit wicks, % of spot, applied through the market's 1% delta. kinds: which Polymarket ladders to price. min_edge_c: a market that passes both hurdles is a best bet (and alerted) only if its view edge is at least this many cents.",
+  "_doc": "Settings for model/monitor.py (hourly live monitor). view_vol_pct: your realised-vol view per coin in vol points; null = the HAR realised-vol forecast from Deribit perp daily bars (regime_core). wick_pct: allowance for Binance-vs-Deribit wicks, % of spot, applied through the market's 1% delta. kinds: which Polymarket ladders to price. min_edge_c: a market that passes both hurdles is a best bet (and alerted) only if its view edge is at least this many cents. best_bet_rules: per regime, how best bets are chosen. rule 'market_edge': YES bid - taker fee - smile local-vol fair >= min_edge_c, with no vol view and no wick allowance (Stressed: reports/view_free_rules.md, rule R3c); max_days adds 'and the window ends within max_days' (Trending up and down: reports/trend_rules.md, rule E14). backtest: the rule's id in monitor.BACKTESTS, shown on the page. tested_kinds: ladder kinds the backtest covered; best bets on other kinds (weekly) are flagged as untested. Regimes not listed keep the two hurdles and min_edge_c.",
   "coins": ["BTC", "ETH", "SOL"],
   "kinds": ["weekly", "monthly", "yearly", "by-date"],
   "view_vol_pct": {"BTC": null, "ETH": null, "SOL": null},
   "wick_pct": {"BTC": 0.2, "ETH": 0.3, "SOL": 0.5},
   "taker_fee_rate": 0.01,
   "min_edge_c": 0.25,
+  "best_bet_rules": {
+    "Stressed": {"rule": "market_edge", "min_edge_c": 1.0, "backtest": "R3c:stressed", "tested_kinds": ["monthly", "yearly", "by-date"]},
+    "Trending up": {"rule": "market_edge", "min_edge_c": 1.0, "max_days": 14, "backtest": "E14:trend", "tested_kinds": ["monthly", "yearly", "by-date"]},
+    "Trending down": {"rule": "market_edge", "min_edge_c": 1.0, "max_days": 14, "backtest": "E14:trend", "tested_kinds": ["monthly", "yearly", "by-date"]}
+  },
   "min_otm_quotes": 8,
   "max_pde_steps": 2000,
   "history_days": 45

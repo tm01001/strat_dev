@@ -1,0 +1,353 @@
+coin,kind,half_spread_c,month_dir,rule,regime_filter,label,trades,share_pct,markets,clusters,pnl_c,se_c,t_stat,ess,hit_pct,edge_c,mid_c,worst_cluster,worst_cluster_pnl_c
+BTC,monthly,0.5,down month,R0,all,Sell everything (reference),3412,100,224,11,-2.575,2.498,-1.031,163.4,17.38,-1.057,15.39,what-price-will-bitcoin-hit-in-october-985,-12.24
+BTC,monthly,0.5,down month,R0,stressed,Sell everything (reference),1304,38.22,158,10,-2.565,2.733,-0.9384,151.4,17.41,-0.5794,15.43,what-price-will-bitcoin-hit-in-january-2026,-34.09
+BTC,monthly,0.5,down month,R1,all,Market hurdle: net > fair,1198,35.11,162,11,3.861,2.893,1.334,73.74,7.93,1.086,12.37,what-price-will-bitcoin-hit-in-november-2026,-6.094
+BTC,monthly,0.5,down month,R1,stressed,Market hurdle: net > fair,598,17.53,106,10,1.288,3.636,0.3542,61.34,10.37,1.347,12.23,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,993,29.1,152,11,4.484,2.954,1.518,63.32,6.747,1.278,11.81,what-price-will-bitcoin-hit-in-november-2026,-5.427
+BTC,monthly,0.5,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,521,15.27,101,10,1.81,3.901,0.464,50.58,9.597,1.522,11.98,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,down month,R3a,all,Edge >= 0.25c,865,25.35,138,11,4.903,3.89,1.26,50.31,9.595,1.461,15.09,what-price-will-bitcoin-hit-in-november-2026,-7.167
+BTC,monthly,0.5,down month,R3a,stressed,Edge >= 0.25c,461,13.51,95,10,1.939,4.75,0.4083,43.17,12.15,1.713,14.68,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,down month,R3b,all,Edge >= 0.5c,667,19.55,122,11,6.644,4.115,1.614,45.45,9.595,1.786,16.84,what-price-will-bitcoin-hit-in-january-2026,-11.93
+BTC,monthly,0.5,down month,R3b,stressed,Edge >= 0.5c,377,11.05,82,9,3.34,4.85,0.6886,40.81,12.2,2.014,16.14,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,down month,R3c,all,Edge >= 1c,421,12.34,89,11,10.31,4.312,2.39,42.66,9.739,2.42,20.67,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,down month,R3c,stressed,Edge >= 1c,262,7.679,61,9,6.556,4.764,1.376,40.56,12.21,2.585,19.39,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,down month,R3d,all,Edge >= 2c,216,6.331,55,11,15.17,2.384,6.365,103.9,8.333,3.384,24.16,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,down month,R3d,stressed,Edge >= 2c,142,4.162,40,8,11.89,2.962,4.015,70.46,9.859,3.579,22.39,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,down month,R4a,all,Edge >= 10% of fair,781,22.89,132,11,2.89,2.651,1.09,49.49,3.201,1.269,6.641,what-price-will-bitcoin-hit-in-november-2026,-5.691
+BTC,monthly,0.5,down month,R4a,stressed,Edge >= 10% of fair,427,12.51,89,10,2.012,3.783,0.5318,36.83,5.152,1.554,7.721,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,down month,R4b,all,Edge >= 25% of fair,475,13.92,111,11,2.539,1.006,2.524,124.2,1.053,1.186,4.124,what-price-will-bitcoin-hit-in-january-2026,-5.908
+BTC,monthly,0.5,down month,R4b,stressed,Edge >= 25% of fair,264,7.737,73,10,2.582,1.643,1.572,80.27,1.894,1.49,5.016,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,down month,R4c,all,Edge >= 50% of fair,272,7.972,86,11,1.483,0.4706,3.152,272,0.7353,1.027,2.74,what-price-will-bitcoin-hit-in-january-2026,-9.774
+BTC,monthly,0.5,down month,R4c,stressed,Edge >= 50% of fair,155,4.543,55,10,1.481,0.7378,2.007,155,1.29,1.294,3.297,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,down month,R5,all,Market hurdle net of wick allowance,956,28.02,145,11,3.887,2.872,1.353,63.29,5.753,1.28,10.21,what-price-will-bitcoin-hit-in-november-2026,-5.923
+BTC,monthly,0.5,down month,R5,stressed,Market hurdle net of wick allowance,507,14.86,97,10,1.223,3.695,0.3309,53.35,8.679,1.52,10.47,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,up month,R0,all,Sell everything (reference),2963,100,211,12,0.115,3.057,0.03762,95.05,16.87,-1.055,17.58,what-price-will-bitcoin-hit-in-august-2026,-14.59
+BTC,monthly,0.5,up month,R0,stressed,Sell everything (reference),540,18.22,121,10,3.815,2.967,1.286,68.65,11.67,-0.5593,16.07,what-price-will-bitcoin-hit-in-april,-10.83
+BTC,monthly,0.5,up month,R1,all,Market hurdle: net > fair,822,27.74,158,12,1.724,2.652,0.6502,97.24,13.38,0.9041,15.69,what-price-will-bitcoin-hit-in-august-2026,-13.15
+BTC,monthly,0.5,up month,R1,stressed,Market hurdle: net > fair,171,5.771,72,9,5.908,2.149,2.749,99.85,9.357,0.8984,15.85,what-price-will-bitcoin-hit-in-march-2026,-6.871
+BTC,monthly,0.5,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,656,22.14,147,12,1.969,2.326,0.8466,119.9,12.65,1.09,15.2,what-price-will-bitcoin-hit-in-march-2026,-12.23
+BTC,monthly,0.5,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,128,4.32,63,9,5.726,2.771,2.067,71.19,10.94,1.154,17.25,what-price-will-bitcoin-hit-in-march-2026,-13.54
+BTC,monthly,0.5,up month,R3a,all,Edge >= 0.25c,593,20.01,133,12,2.69,2.678,1.004,105.2,15.51,1.207,18.8,what-price-will-bitcoin-hit-in-may,-12.27
+BTC,monthly,0.5,up month,R3a,stressed,Edge >= 0.25c,117,3.949,55,8,7.213,3.066,2.353,68.34,12.82,1.266,20.64,what-price-will-bitcoin-hit-in-march-2026,-8.273
+BTC,monthly,0.5,up month,R3b,all,Edge >= 0.5c,441,14.88,123,12,3.833,2.878,1.332,103.4,17.23,1.498,21.68,what-price-will-bitcoin-hit-in-march-2026,-16.07
+BTC,monthly,0.5,up month,R3b,stressed,Edge >= 0.5c,87,2.936,44,7,8.517,4.139,2.058,46.36,14.94,1.576,24.09,what-price-will-bitcoin-hit-in-march-2026,-15.14
+BTC,monthly,0.5,up month,R3c,all,Edge >= 1c,247,8.336,92,12,3.674,4.26,0.8626,58.07,22.67,2.105,26.99,what-price-will-bitcoin-hit-in-may,-35.82
+BTC,monthly,0.5,up month,R3c,stressed,Edge >= 1c,55,1.856,31,6,8.099,6.181,1.31,28.65,21.82,2.06,30.57,what-price-will-bitcoin-hit-in-march-2026,-20.93
+BTC,monthly,0.5,up month,R3d,all,Edge >= 2c,95,3.206,50,11,3.542,7.752,0.4569,22.89,30.53,3.209,34.74,what-price-will-bitcoin-hit-in-march-2026,-48.8
+BTC,monthly,0.5,up month,R3d,stressed,Edge >= 2c,21,0.7087,12,5,7.809,12.86,0.6073,10.2,33.33,3.087,41.83,what-price-will-bitcoin-hit-in-march-2026,-40.75
+BTC,monthly,0.5,up month,R4a,all,Edge >= 10% of fair,463,15.63,118,12,1.037,2.281,0.4547,65.96,3.672,0.9647,5.249,what-price-will-bitcoin-hit-in-august-2026,-14.58
+BTC,monthly,0.5,up month,R4a,stressed,Edge >= 10% of fair,84,2.835,48,9,4.221,1.137,3.713,84,1.19,0.9419,5.958,what-price-will-bitcoin-hit-in-may,1.163
+BTC,monthly,0.5,up month,R4b,all,Edge >= 25% of fair,293,9.889,95,12,0.9186,1.315,0.6986,103.4,1.706,0.9196,3.149,what-price-will-bitcoin-hit-in-august-2026,-9.362
+BTC,monthly,0.5,up month,R4b,stressed,Edge >= 25% of fair,40,1.35,27,5,3.215,0.5704,5.636,34.86,0,0.9273,3.745,what-price-will-bitcoin-hit-in-july,1.703
+BTC,monthly,0.5,up month,R4c,all,Edge >= 50% of fair,174,5.872,74,12,-1.031,2.441,-0.4223,46.89,2.874,0.8917,2.36,what-price-will-bitcoin-hit-in-july-2026,-41.73
+BTC,monthly,0.5,up month,R4c,stressed,Edge >= 50% of fair,18,0.6075,16,5,1.769,0.3203,5.522,12.29,0,0.7463,2.286,what-price-will-bitcoin-hit-in-april,0.6931
+BTC,monthly,0.5,up month,R5,all,Market hurdle net of wick allowance,588,19.84,138,12,0.7916,2.342,0.338,97.99,10.03,1.097,11.39,what-price-will-bitcoin-hit-in-august-2026,-13.36
+BTC,monthly,0.5,up month,R5,stressed,Market hurdle net of wick allowance,111,3.746,60,9,4.836,2.427,1.993,70.5,8.108,1.139,13.52,what-price-will-bitcoin-hit-in-march-2026,-11.81
+ETH,monthly,0.5,down month,R0,all,Sell everything (reference),4290,100,263,15,0.08591,2.008,0.04278,212.6,15.31,-1.042,15.99,what-price-will-ethereum-hit-in-january-2026,-22.04
+ETH,monthly,0.5,down month,R0,stressed,Sell everything (reference),1608,37.48,189,15,2.427,1.573,1.543,225.9,8.644,-0.4889,11.64,what-price-will-ethereum-hit-in-january-2026,-24.73
+ETH,monthly,0.5,down month,R1,all,Market hurdle: net > fair,1389,32.38,181,15,6.524,2.466,2.645,90.75,7.559,1.086,14.67,what-price-will-ethereum-hit-in-january-2026,-19.68
+ETH,monthly,0.5,down month,R1,stressed,Market hurdle: net > fair,711,16.57,116,15,4.805,1.349,3.562,166.3,4.079,1.058,9.447,what-price-will-ethereum-hit-in-january-2026,-35.95
+ETH,monthly,0.5,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,1110,25.87,166,15,6.319,2.527,2.501,78.69,7.387,1.314,14.29,what-price-will-ethereum-hit-in-january-2026,-21.53
+ETH,monthly,0.5,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,609,14.2,104,15,5.183,1.287,4.027,148.6,3.284,1.21,9.028,what-price-will-ethereum-hit-in-january-2026,-31.52
+ETH,monthly,0.5,down month,R3a,all,Edge >= 0.25c,1027,23.94,152,15,7.51,2.959,2.538,72.92,9.056,1.428,17.16,what-price-will-ethereum-hit-in-january-2026,-31.45
+ETH,monthly,0.5,down month,R3a,stressed,Edge >= 0.25c,538,12.54,96,14,6.009,1.707,3.52,111.7,4.461,1.361,11.04,what-price-will-ethereum-hit-in-january-2026,-38.01
+ETH,monthly,0.5,down month,R3b,all,Edge >= 0.5c,809,18.86,130,15,8.801,3.451,2.55,54.42,9.642,1.715,19.05,what-price-will-ethereum-hit-in-january-2026,-31.24
+ETH,monthly,0.5,down month,R3b,stressed,Edge >= 0.5c,425,9.907,78,12,7.599,1.973,3.851,78.49,4.471,1.627,12.65,what-price-will-ethereum-hit-in-january,3.194
+ETH,monthly,0.5,down month,R3c,all,Edge >= 1c,514,11.98,101,13,10.89,4.224,2.578,39.89,10.31,2.277,21.82,what-price-will-ethereum-hit-in-may-2026,-21.17
+ETH,monthly,0.5,down month,R3c,stressed,Edge >= 1c,269,6.27,58,10,8.715,2.698,3.23,46.5,5.204,2.139,14.52,what-price-will-ethereum-hit-in-november-2026,2.42
+ETH,monthly,0.5,down month,R3d,all,Edge >= 2c,241,5.618,69,12,14.94,5.272,2.833,30.54,11.62,3.27,27.2,what-price-will-ethereum-hit-in-april,-13.29
+ETH,monthly,0.5,down month,R3d,stressed,Edge >= 2c,119,2.774,39,9,12.82,2.832,4.528,45.04,6.723,3.055,20.17,what-price-will-ethereum-hit-in-april,3.87
+ETH,monthly,0.5,down month,R4a,all,Edge >= 10% of fair,857,19.98,143,15,4.269,1.556,2.744,98.65,1.984,1.28,6.804,what-price-will-ethereum-hit-in-january-2026,-21.53
+ETH,monthly,0.5,down month,R4a,stressed,Edge >= 10% of fair,527,12.28,96,15,4.705,0.9368,5.022,134.9,0.759,1.202,6.011,what-price-will-ethereum-hit-in-january-2026,-31.52
+ETH,monthly,0.5,down month,R4b,all,Edge >= 25% of fair,530,12.35,119,15,2.671,0.9307,2.87,124.9,0.9434,1.203,4.147,what-price-will-ethereum-hit-in-january-2026,-9.149
+ETH,monthly,0.5,down month,R4b,stressed,Edge >= 25% of fair,349,8.135,76,14,3.112,0.6365,4.889,107.1,0.2865,1.155,3.93,what-price-will-ethereum-hit-in-june,0.4703
+ETH,monthly,0.5,down month,R4c,all,Edge >= 50% of fair,311,7.249,91,14,1.515,0.418,3.624,311,0.6431,1.021,2.679,what-price-will-ethereum-hit-in-january-2026,-15.78
+ETH,monthly,0.5,down month,R4c,stressed,Edge >= 50% of fair,218,5.082,56,12,2.12,0.1428,14.84,215.9,0,0.9983,2.64,what-price-will-ethereum-hit-in-june-2026,0.4455
+ETH,monthly,0.5,down month,R5,all,Market hurdle net of wick allowance,1063,24.78,157,15,5.703,2.421,2.356,73.41,4.986,1.309,11.26,what-price-will-ethereum-hit-in-january-2026,-19.98
+ETH,monthly,0.5,down month,R5,stressed,Market hurdle net of wick allowance,600,13.99,101,14,4.618,1.229,3.758,138.4,2.833,1.192,8.008,what-price-will-ethereum-hit-in-january-2026,-31.52
+ETH,monthly,0.5,up month,R0,all,Sell everything (reference),2052,100,175,9,-1.295,3.915,-0.3307,69.18,18.66,-1.241,17.96,what-price-will-ethereum-hit-in-august-2026,-14.55
+ETH,monthly,0.5,up month,R0,stressed,Sell everything (reference),494,24.07,110,7,7.207,1.03,6.997,385.9,7.49,-0.7849,15.28,what-price-will-ethereum-hit-in-july,3.532
+ETH,monthly,0.5,up month,R1,all,Market hurdle: net > fair,392,19.1,116,9,-2.621,3.924,-0.6679,65.53,20.15,0.9873,18.12,what-price-will-ethereum-hit-in-july,-24.92
+ETH,monthly,0.5,up month,R1,stressed,Market hurdle: net > fair,135,6.579,50,7,9.272,2.898,3.199,44.57,6.667,0.9354,16.53,what-price-will-ethereum-hit-in-july,-25.8
+ETH,monthly,0.5,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,273,13.3,101,9,-1.661,3.551,-0.4677,74.08,19.78,1.342,18.71,what-price-will-ethereum-hit-in-july,-39.23
+ETH,monthly,0.5,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,98,4.776,39,7,9.27,4.443,2.086,23.41,8.163,1.22,18.03,what-price-will-ethereum-hit-in-july,-37.47
+ETH,monthly,0.5,up month,R3a,all,Edge >= 0.25c,272,13.26,89,9,-1.416,4.128,-0.343,60.68,22.43,1.375,21.62,what-price-will-ethereum-hit-in-july,-31.99
+ETH,monthly,0.5,up month,R3a,stressed,Edge >= 0.25c,101,4.922,43,7,10.14,3.749,2.706,33.93,8.911,1.212,19.66,what-price-will-ethereum-hit-in-july,-25.8
+ETH,monthly,0.5,up month,R3b,all,Edge >= 0.5c,193,9.405,76,9,-1.446,5.038,-0.287,48.5,26.94,1.785,26.12,what-price-will-ethereum-hit-in-april-2026,-63.23
+ETH,monthly,0.5,up month,R3b,stressed,Edge >= 0.5c,73,3.558,32,6,12.57,5.112,2.458,23.34,10.96,1.539,24.15,what-price-will-ethereum-hit-in-july,-37.47
+ETH,monthly,0.5,up month,R3c,all,Edge >= 1c,110,5.361,56,9,-4.747,6.24,-0.7607,41.5,36.36,2.588,32.27,what-price-will-ethereum-hit-in-july,-63.55
+ETH,monthly,0.5,up month,R3c,stressed,Edge >= 1c,43,2.096,22,5,12.31,7.631,1.614,14.74,16.28,2.101,29.24,what-price-will-ethereum-hit-in-july,-51.19
+ETH,monthly,0.5,up month,R3d,all,Edge >= 2c,49,2.388,29,8,-0.7336,8.053,-0.0911,26.35,38.78,4.088,38.72,what-price-will-ethereum-hit-in-july,-66.86
+ETH,monthly,0.5,up month,R3d,stressed,Edge >= 2c,17,0.8285,10,3,11.63,,,,35.29,3.224,47.61,what-price-will-ethereum-hit-in-july,-75.19
+ETH,monthly,0.5,up month,R4a,all,Edge >= 10% of fair,187,9.113,75,9,-1.168,3.645,-0.3205,46.08,8.021,1.298,7.406,what-price-will-ethereum-hit-in-july,-29.29
+ETH,monthly,0.5,up month,R4a,stressed,Edge >= 10% of fair,65,3.168,29,7,4.714,2.814,1.675,28.02,3.077,1.123,8.352,what-price-will-ethereum-hit-in-july,-75.19
+ETH,monthly,0.5,up month,R4b,all,Edge >= 25% of fair,93,4.532,49,9,-0.3098,3.063,-0.1011,29.25,4.301,1.347,4.524,what-price-will-ethereum-hit-in-august-2026,-14.78
+ETH,monthly,0.5,up month,R4b,stressed,Edge >= 25% of fair,27,1.316,14,4,2.894,,,,0,0.7919,3.422,what-price-will-ethereum-hit-in-september-2026,2.658
+ETH,monthly,0.5,up month,R4c,all,Edge >= 50% of fair,46,2.242,29,8,1.1,0.6305,1.744,46,2.174,1.482,3.799,what-price-will-ethereum-hit-in-august-2026,-0.9555
+ETH,monthly,0.5,up month,R4c,stressed,Edge >= 50% of fair,8,0.3899,5,3,1.108,,,,0,0.4963,1.619,what-price-will-ethereum-hit-in-march-2026,1.04
+ETH,monthly,0.5,up month,R5,all,Market hurdle net of wick allowance,235,11.45,86,9,-2.563,3.623,-0.7073,63.43,14.89,1.363,12.9,what-price-will-ethereum-hit-in-july,-38.85
+ETH,monthly,0.5,up month,R5,stressed,Market hurdle net of wick allowance,87,4.24,35,7,6.678,3.649,1.83,28.85,6.897,1.222,14.15,what-price-will-ethereum-hit-in-july,-51.19
+SOL,monthly,0.5,down month,R0,all,Sell everything (reference),3709,100,224,15,1.532,2.463,0.622,141.1,12.11,-0.5749,14.22,what-price-will-solana-hit-in-january-2026,-17.33
+SOL,monthly,0.5,down month,R0,stressed,Sell everything (reference),1889,50.93,180,14,3.577,1.898,1.884,159.1,8.947,-0.2778,13.1,what-price-will-solana-hit-in-january-2026,-60.17
+SOL,monthly,0.5,down month,R1,all,Market hurdle: net > fair,1699,45.81,189,15,6.18,1.886,3.277,152.2,5.709,1.176,12.46,what-price-will-solana-hit-in-january-2026,-14.69
+SOL,monthly,0.5,down month,R1,stressed,Market hurdle: net > fair,935,25.21,148,14,5.92,1.696,3.49,149.5,4.813,1.245,11.31,what-price-will-solana-hit-in-january-2026,-95.94
+SOL,monthly,0.5,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,1534,41.36,185,15,6.237,1.953,3.194,137.1,5.28,1.288,12.09,what-price-will-solana-hit-in-january-2026,-15.59
+SOL,monthly,0.5,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,850,22.92,143,14,5.641,1.83,3.083,130.4,4.941,1.358,11.15,what-price-will-solana-hit-in-january-2026,-95.94
+SOL,monthly,0.5,down month,R3a,all,Edge >= 0.25c,1337,36.05,177,15,7.212,2.183,3.304,128.7,6.657,1.459,14.45,what-price-will-solana-hit-in-january-2026,-14.15
+SOL,monthly,0.5,down month,R3a,stressed,Edge >= 0.25c,749,20.19,131,14,6.413,2.042,3.141,120.7,5.874,1.523,12.87,what-price-will-solana-hit-in-january-2026,-95.94
+SOL,monthly,0.5,down month,R3b,all,Edge >= 0.5c,1037,27.96,159,15,8.68,2.635,3.295,102.4,7.425,1.774,16.7,what-price-will-solana-hit-in-january-2026,-16.7
+SOL,monthly,0.5,down month,R3b,stressed,Edge >= 0.5c,595,16.04,121,13,7.728,2.536,3.048,92.13,6.723,1.821,15.05,what-price-will-solana-hit-in-may-2026,-5.231
+SOL,monthly,0.5,down month,R3c,all,Edge >= 1c,670,18.06,130,15,10.63,3.116,3.411,83.85,8.358,2.342,19.6,what-price-will-solana-hit-in-january-2026,-20.74
+SOL,monthly,0.5,down month,R3c,stressed,Edge >= 1c,414,11.16,97,13,9.362,3.023,3.097,76.96,7.729,2.296,17.71,what-price-will-solana-hit-in-november-2026,-0.2383
+SOL,monthly,0.5,down month,R3d,all,Edge >= 2c,320,8.628,92,15,14.08,4.589,3.069,43.01,9.375,3.352,24.1,what-price-will-solana-hit-in-november-2026,-1.801
+SOL,monthly,0.5,down month,R3d,stressed,Edge >= 2c,195,5.257,65,12,10.84,4.165,2.601,49.45,9.744,3.287,21.22,what-price-will-solana-hit-in-november-2026,-2.507
+SOL,monthly,0.5,down month,R4a,all,Edge >= 10% of fair,1199,32.33,166,15,2.678,1.057,2.534,207.9,2.252,1.257,5.471,what-price-will-solana-hit-in-january-2026,-19.49
+SOL,monthly,0.5,down month,R4a,stressed,Edge >= 10% of fair,684,18.44,127,14,3.025,1.138,2.659,187.4,2.485,1.363,6.057,what-price-will-solana-hit-in-january-2026,-95.94
+SOL,monthly,0.5,down month,R4b,all,Edge >= 25% of fair,906,24.43,158,15,1.738,0.7846,2.216,201.1,1.214,1.186,3.48,what-price-will-solana-hit-in-january-2026,-25.81
+SOL,monthly,0.5,down month,R4b,stressed,Edge >= 25% of fair,502,13.53,115,13,2.474,0.4705,5.258,380.9,0.7968,1.273,3.801,what-price-will-solana-hit-in-february,0.3271
+SOL,monthly,0.5,down month,R4c,all,Edge >= 50% of fair,667,17.98,142,15,1.08,0.6945,1.555,193.4,0.8996,1.087,2.498,what-price-will-solana-hit-in-january-2026,-27.54
+SOL,monthly,0.5,down month,R4c,stressed,Edge >= 50% of fair,369,9.949,97,13,1.505,0.3826,3.933,367.6,0.542,1.114,2.566,what-price-will-solana-hit-in-february,-4.133
+SOL,monthly,0.5,down month,R5,all,Market hurdle net of wick allowance,1333,35.94,175,15,4.956,1.771,2.798,116.8,3.376,1.35,8.889,what-price-will-solana-hit-in-january-2026,-15.95
+SOL,monthly,0.5,down month,R5,stressed,Market hurdle net of wick allowance,771,20.79,135,13,4.973,1.778,2.796,104.1,3.632,1.411,9.167,what-price-will-solana-hit-in-november-2026,-1.307
+SOL,monthly,0.5,up month,R0,all,Sell everything (reference),2104,100,143,10,-1.702,3.803,-0.4476,78.78,20.96,-0.8051,19.86,what-price-will-solana-hit-in-august-2026,-17.03
+SOL,monthly,0.5,up month,R0,stressed,Sell everything (reference),483,22.96,107,9,0.5556,2.118,0.2623,151.5,14.08,-0.1682,15.22,what-price-will-solana-hit-in-april,-6.154
+SOL,monthly,0.5,up month,R1,all,Market hurdle: net > fair,870,41.35,131,10,-8.965,3.578,-2.505,86.73,27.36,1.587,18.99,what-price-will-solana-hit-in-january,-24.99
+SOL,monthly,0.5,up month,R1,stressed,Market hurdle: net > fair,274,13.02,85,9,-0.4529,1.925,-0.2352,159.3,13.87,1.519,14,what-price-will-solana-hit-in-august,-6.201
+SOL,monthly,0.5,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,774,36.79,128,10,-9.035,3.59,-2.517,84.15,27.13,1.764,18.69,what-price-will-solana-hit-in-january,-21.72
+SOL,monthly,0.5,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,250,11.88,82,9,-0.8121,1.752,-0.4636,196.6,14.4,1.653,14.17,what-price-will-solana-hit-in-august,-8.22
+SOL,monthly,0.5,up month,R3a,all,Edge >= 0.25c,698,33.17,123,10,-10.52,3.947,-2.665,80.21,31.38,1.947,21.46,what-price-will-solana-hit-in-january,-26.18
+SOL,monthly,0.5,up month,R3a,stressed,Edge >= 0.25c,213,10.12,72,9,-0.9038,2.17,-0.4165,155.5,16.9,1.917,16.59,what-price-will-solana-hit-in-august,-6.936
+SOL,monthly,0.5,up month,R3b,all,Edge >= 0.5c,541,25.71,111,10,-11.83,4.298,-2.753,73.39,35.67,2.404,24.47,what-price-will-solana-hit-in-july-717,-26.55
+SOL,monthly,0.5,up month,R3b,stressed,Edge >= 0.5c,172,8.175,64,9,-0.8367,2.336,-0.3582,149.6,19.19,2.285,18.96,what-price-will-solana-hit-in-august,-8.531
+SOL,monthly,0.5,up month,R3c,all,Edge >= 1c,377,17.92,103,10,-12.14,4.448,-2.729,71.15,40.32,3.129,28.82,what-price-will-solana-hit-in-july-717,-30.65
+SOL,monthly,0.5,up month,R3c,stressed,Edge >= 1c,121,5.751,50,9,-2.056,3.566,-0.5766,79.66,24.79,2.937,23.37,what-price-will-solana-hit-in-august,-15.41
+SOL,monthly,0.5,up month,R3d,all,Edge >= 2c,198,9.411,74,9,-17.34,4.636,-3.739,78.93,52.02,4.649,35.37,what-price-will-solana-hit-in-january,-51.06
+SOL,monthly,0.5,up month,R3d,stressed,Edge >= 2c,71,3.375,34,9,-5.273,4.267,-1.236,71,35.21,4.003,30.61,what-price-will-solana-hit-in-august,-16.52
+SOL,monthly,0.5,up month,R4a,all,Edge >= 10% of fair,532,25.29,107,10,-4.4,3.642,-1.208,59.78,11.28,1.838,7.43,what-price-will-solana-hit-in-january,-14.64
+SOL,monthly,0.5,up month,R4a,stressed,Edge >= 10% of fair,195,9.268,68,9,2.645,1.668,1.586,103.9,4.103,1.623,7.301,what-price-will-solana-hit-in-august,-5.148
+SOL,monthly,0.5,up month,R4b,all,Edge >= 25% of fair,374,17.78,86,10,-3.01,3.662,-0.822,43.94,6.684,1.808,4.205,what-price-will-solana-hit-in-january,-14.75
+SOL,monthly,0.5,up month,R4b,stressed,Edge >= 25% of fair,140,6.654,55,9,2.271,1.197,1.898,87.71,1.429,1.485,4.232,what-price-will-solana-hit-in-august-2026,-0.07482
+SOL,monthly,0.5,up month,R4c,all,Edge >= 50% of fair,289,13.74,74,10,-2.986,4.059,-0.7355,33.18,5.882,1.868,3.42,what-price-will-solana-hit-in-august-2026,-12.56
+SOL,monthly,0.5,up month,R4c,stressed,Edge >= 50% of fair,104,4.943,47,8,2.308,0.339,6.808,104,0,1.298,2.828,what-price-will-solana-hit-in-august,0.495
+SOL,monthly,0.5,up month,R5,all,Market hurdle net of wick allowance,607,28.85,122,10,-7.367,3.121,-2.36,96.12,19.77,1.976,12.98,what-price-will-solana-hit-in-january,-19.23
+SOL,monthly,0.5,up month,R5,stressed,Market hurdle net of wick allowance,205,9.743,75,9,0.3725,2.211,0.1685,90.02,9.756,1.783,10.7,what-price-will-solana-hit-in-august,-12.28
+All coins,monthly,0.5,down month,R0,all,Sell everything (reference),11411,100,711,19,-0.2397,1.888,-0.127,254.7,14.89,-0.8947,15.23,2026-02-01T04:59:59+00:00,-16.83
+All coins,monthly,0.5,down month,R0,stressed,Sell everything (reference),4801,42.07,527,19,1.523,1.498,1.017,323.5,11.14,-0.4304,13.24,2026-02-01T04:59:59+00:00,-27.99
+All coins,monthly,0.5,down month,R1,all,Market hurdle: net > fair,4286,37.56,532,19,5.644,2.045,2.76,135.6,6.93,1.122,13.15,2026-02-01T04:59:59+00:00,-11.75
+All coins,monthly,0.5,down month,R1,stressed,Market hurdle: net > fair,2244,19.67,370,19,4.332,1.879,2.306,140.1,6.061,1.213,10.96,2026-02-01T04:59:59+00:00,-43.3
+All coins,monthly,0.5,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,3637,31.87,503,19,5.784,2.072,2.792,122.4,6.324,1.293,12.68,2026-02-01T04:59:59+00:00,-12.55
+All coins,monthly,0.5,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,1980,17.35,348,19,4.492,1.88,2.389,132.3,5.657,1.356,10.72,2026-02-01T04:59:59+00:00,-41.98
+All coins,monthly,0.5,down month,R3a,all,Edge >= 0.25c,3229,28.3,467,19,6.688,2.483,2.693,107.3,8.207,1.45,15.49,2026-02-01T04:59:59+00:00,-14.99
+All coins,monthly,0.5,down month,R3a,stressed,Edge >= 0.25c,1748,15.32,322,19,5.109,2.311,2.21,107.7,7.094,1.523,12.79,2026-02-01T04:59:59+00:00,-54.14
+All coins,monthly,0.5,down month,R3b,all,Edge >= 0.5c,2513,22.02,411,19,8.178,2.833,2.886,88.01,8.715,1.758,17.5,2026-02-01T04:59:59+00:00,-17.11
+All coins,monthly,0.5,down month,R3b,stressed,Edge >= 0.5c,1397,12.24,281,18,6.504,2.52,2.581,95.58,7.516,1.814,14.62,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,down month,R3c,all,Edge >= 1c,1605,14.07,320,19,10.63,3.277,3.243,72.18,9.346,2.342,20.59,2026-02-01T04:59:59+00:00,-26.76
+All coins,monthly,0.5,down month,R3c,stressed,Edge >= 1c,945,8.281,216,17,8.4,2.837,2.961,81.96,8.254,2.331,17.27,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,down month,R3d,all,Edge >= 2c,777,6.809,216,19,14.65,3.594,4.077,61.84,9.781,3.335,25.08,2025-05-01T03:59:59+00:00,-13.29
+All coins,monthly,0.5,down month,R3d,stressed,Edge >= 2c,456,3.996,144,15,11.68,2.474,4.722,106.4,8.991,3.318,21.31,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,down month,R4a,all,Edge >= 10% of fair,2837,24.86,441,19,3.217,1.431,2.248,130,2.432,1.267,6.196,2026-02-01T04:59:59+00:00,-14.49
+All coins,monthly,0.5,down month,R4a,stressed,Edge >= 10% of fair,1638,14.35,312,19,3.301,1.466,2.252,129.1,2.625,1.361,6.476,2026-02-01T04:59:59+00:00,-41.98
+All coins,monthly,0.5,down month,R4b,all,Edge >= 25% of fair,1911,16.75,388,19,2.196,0.7224,3.04,230,1.099,1.191,3.825,2026-02-01T04:59:59+00:00,-16.13
+All coins,monthly,0.5,down month,R4b,stressed,Edge >= 25% of fair,1115,9.771,264,19,2.699,0.6877,3.925,217.2,0.8969,1.287,4.129,2026-02-01T04:59:59+00:00,-14.95
+All coins,monthly,0.5,down month,R4c,all,Edge >= 50% of fair,1250,10.95,319,19,1.276,0.5428,2.351,280.6,0.8,1.058,2.596,2026-02-01T04:59:59+00:00,-19.59
+All coins,monthly,0.5,down month,R4c,stressed,Edge >= 50% of fair,742,6.502,208,18,1.68,0.2448,6.863,742,0.5391,1.118,2.741,2026-02-01T04:59:59+00:00,-18.13
+All coins,monthly,0.5,down month,R5,all,Market hurdle net of wick allowance,3352,29.38,477,19,4.888,2.058,2.375,101.8,4.564,1.317,10.02,2026-02-01T04:59:59+00:00,-12.06
+All coins,monthly,0.5,down month,R5,stressed,Market hurdle net of wick allowance,1878,16.46,333,19,3.847,1.908,2.016,110,4.739,1.37,9.148,2026-02-01T04:59:59+00:00,-35.24
+All coins,monthly,0.5,up month,R0,all,Sell everything (reference),7119,100,529,13,-0.8284,3.009,-0.2753,111.8,18.6,-1.035,18.36,2026-09-01T03:59:59+00:00,-15.21
+All coins,monthly,0.5,up month,R0,stressed,Sell everything (reference),1517,21.31,338,11,3.882,1.401,2.772,291.1,11.07,-0.5082,15.54,2025-05-01T03:59:59+00:00,-8.983
+All coins,monthly,0.5,up month,R1,all,Market hurdle: net > fair,2084,29.27,405,13,-3.555,2.817,-1.262,119.1,20.49,1.205,17.52,2025-09-01T03:59:59+00:00,-15.43
+All coins,monthly,0.5,up month,R1,stressed,Market hurdle: net > fair,580,8.147,207,11,3.686,1.006,3.663,510.9,10.86,1.2,15.13,2025-09-01T03:59:59+00:00,-5.599
+All coins,monthly,0.5,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,1703,23.92,376,13,-3.614,2.671,-1.353,128.6,20.38,1.437,17.35,2025-08-01T03:59:59+00:00,-16.95
+All coins,monthly,0.5,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,476,6.686,184,11,3.022,1.06,2.85,476,12.18,1.43,15.79,2025-09-01T03:59:59+00:00,-7.608
+All coins,monthly,0.5,up month,R3a,all,Edge >= 0.25c,1563,21.96,345,13,-3.924,2.932,-1.338,123.3,23.8,1.567,20.48,2025-08-01T03:59:59+00:00,-17.24
+All coins,monthly,0.5,up month,R3a,stressed,Edge >= 0.25c,431,6.054,170,11,3.889,1.204,3.23,431,13.92,1.575,18.41,2025-09-01T03:59:59+00:00,-6.641
+All coins,monthly,0.5,up month,R3b,all,Edge >= 0.5c,1175,16.51,310,13,-4.247,3.193,-1.33,117.5,27.32,1.963,23.69,2025-08-01T03:59:59+00:00,-23.54
+All coins,monthly,0.5,up month,R3b,stressed,Edge >= 0.5c,332,4.664,140,11,4.562,1.668,2.735,285.6,16.27,1.935,21.44,2025-09-01T03:59:59+00:00,-8.531
+All coins,monthly,0.5,up month,R3c,all,Edge >= 1c,734,10.31,251,13,-5.711,3.457,-1.652,114.4,33.79,2.703,28.72,2025-08-01T03:59:59+00:00,-27.33
+All coins,monthly,0.5,up month,R3c,stressed,Edge >= 1c,219,3.076,103,11,3.315,2.986,1.11,115.7,22.37,2.553,26.33,2025-09-01T03:59:59+00:00,-15.41
+All coins,monthly,0.5,up month,R3d,all,Edge >= 2c,342,4.804,153,13,-9.158,4.829,-1.896,72.62,44.15,4.168,35.67,2026-04-01T03:59:59+00:00,-43.91
+All coins,monthly,0.5,up month,R3d,stressed,Edge >= 2c,109,1.531,56,10,-0.1162,4.331,-0.02684,84.79,34.86,3.705,35.42,2026-04-01T03:59:59+00:00,-40.75
+All coins,monthly,0.5,up month,R4a,all,Edge >= 10% of fair,1182,16.6,300,13,-1.759,3.093,-0.5686,62.04,7.783,1.411,6.572,2026-09-01T03:59:59+00:00,-14.52
+All coins,monthly,0.5,up month,R4a,stressed,Edge >= 10% of fair,344,4.832,145,11,3.421,0.8331,4.106,344,3.198,1.362,7.172,2025-09-01T03:59:59+00:00,-4.393
+All coins,monthly,0.5,up month,R4b,all,Edge >= 25% of fair,760,10.68,230,13,-1.165,2.74,-0.4253,52.64,4.474,1.409,3.837,2026-09-01T03:59:59+00:00,-11.86
+All coins,monthly,0.5,up month,R4b,stressed,Edge >= 25% of fair,207,2.908,96,10,2.535,0.8398,3.018,124.3,0.9662,1.287,4.032,2026-09-01T03:59:59+00:00,0.706
+All coins,monthly,0.5,up month,R4c,all,Edge >= 50% of fair,509,7.15,177,13,-1.948,3.215,-0.6059,39.83,4.519,1.499,3.092,2026-09-01T03:59:59+00:00,-12.9
+All coins,monthly,0.5,up month,R4c,stressed,Edge >= 50% of fair,130,1.826,68,10,2.159,0.2848,7.581,130,0,1.172,2.679,2025-09-01T03:59:59+00:00,0.495
+All coins,monthly,0.5,up month,R5,all,Market hurdle net of wick allowance,1430,20.09,346,13,-3.223,2.503,-1.287,122.6,14.97,1.514,12.31,2025-09-01T03:59:59+00:00,-14.06
+All coins,monthly,0.5,up month,R5,stressed,Market hurdle net of wick allowance,403,5.661,170,11,2.963,1.206,2.458,293.4,8.685,1.485,12.22,2025-09-01T03:59:59+00:00,-11.74
+BTC,monthly,1,down month,R0,all,Sell everything (reference),2915,100,212,11,-3.569,2.936,-1.216,138.3,20.34,-1.694,17.87,what-price-will-bitcoin-hit-in-january-2026,-15.89
+BTC,monthly,1,down month,R0,stressed,Sell everything (reference),1120,38.42,149,10,-3.537,3.177,-1.113,130.3,20.27,-1.147,17.83,what-price-will-bitcoin-hit-in-january-2026,-57.41
+BTC,monthly,1,down month,R1,all,Market hurdle: net > fair,669,22.95,121,11,6.134,4.1,1.496,45.65,9.567,1.286,16.8,what-price-will-bitcoin-hit-in-january-2026,-12.42
+BTC,monthly,1,down month,R1,stressed,Market hurdle: net > fair,378,12.97,82,9,2.837,4.835,0.5867,40.96,12.17,1.513,16.11,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,507,17.39,103,11,7.431,3.771,1.971,47.87,8.679,1.635,17.21,what-price-will-bitcoin-hit-in-january-2026,-29.16
+BTC,monthly,1,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,307,10.53,70,9,4.504,4.465,1.009,40.83,10.75,1.817,16.35,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3a,all,Edge >= 0.25c,505,17.32,103,11,7.994,4.418,1.809,42.14,10.5,1.665,19.61,what-price-will-bitcoin-hit-in-january-2026,-29.16
+BTC,monthly,1,down month,R3a,stressed,Edge >= 0.25c,305,10.46,69,9,3.932,5.078,0.7743,38.92,13.11,1.845,18.16,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3b,all,Edge >= 0.5c,423,14.51,89,11,9.848,4.274,2.304,43.22,9.693,1.917,20.67,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3b,stressed,Edge >= 0.5c,263,9.022,61,9,6.117,4.709,1.299,41.4,12.17,2.082,19.4,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3c,all,Edge >= 1c,290,9.949,68,11,13.55,2.787,4.861,77.89,8.621,2.462,23.31,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3c,stressed,Edge >= 1c,185,6.346,47,8,9.818,2.874,3.416,77.42,9.73,2.648,20.67,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3d,all,Edge >= 2c,142,4.871,40,11,18.29,1.597,11.45,142,6.338,3.493,25.78,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R3d,stressed,Edge >= 2c,95,3.259,32,8,15.13,2.696,5.613,71.32,8.421,3.765,24.7,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R4a,all,Edge >= 10% of fair,365,12.52,80,11,6.34,2.981,2.127,39.73,3.014,1.733,10.43,what-price-will-bitcoin-hit-in-january-2026,-29.16
+BTC,monthly,1,down month,R4a,stressed,Edge >= 10% of fair,237,8.13,57,9,5.795,3.842,1.508,31.37,4.219,1.95,11.09,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R4b,all,Edge >= 25% of fair,184,6.312,58,11,4.593,1.523,3.016,60.71,1.087,1.696,6.731,what-price-will-bitcoin-hit-in-january-2026,-45.96
+BTC,monthly,1,down month,R4b,stressed,Edge >= 25% of fair,128,4.391,42,9,4.46,1.847,2.415,56.03,1.562,1.864,7.077,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R4c,all,Edge >= 50% of fair,86,2.95,36,10,2.309,1.427,1.618,58.65,1.163,1.469,4.504,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R4c,stressed,Edge >= 50% of fair,67,2.298,30,7,2.088,1.796,1.162,46.4,1.493,1.554,4.614,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,down month,R5,all,Market hurdle net of wick allowance,479,16.43,94,11,7.102,3.797,1.871,43.45,6.889,1.658,15.09,what-price-will-bitcoin-hit-in-january-2026,-29.16
+BTC,monthly,1,down month,R5,stressed,Market hurdle net of wick allowance,292,10.02,63,9,3.957,4.365,0.9064,39.19,9.247,1.846,14.29,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,up month,R0,all,Sell everything (reference),2506,100,197,12,-0.1411,3.404,-0.04146,88.22,19.67,-1.691,20.63,what-price-will-bitcoin-hit-in-august-2026,-16.3
+BTC,monthly,1,up month,R0,stressed,Sell everything (reference),460,18.36,107,10,3.924,3.458,1.135,59.12,13.7,-1.093,18.71,what-price-will-bitcoin-hit-in-april,-13.42
+BTC,monthly,1,up month,R1,all,Market hurdle: net > fair,440,17.56,123,12,3.344,2.879,1.162,103.5,17.27,1.003,21.73,what-price-will-bitcoin-hit-in-march-2026,-16.56
+BTC,monthly,1,up month,R1,stressed,Market hurdle: net > fair,87,3.472,44,7,8.02,4.139,1.937,46.36,14.94,1.078,24.09,what-price-will-bitcoin-hit-in-march-2026,-15.64
+BTC,monthly,1,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,321,12.81,105,12,3.018,2.809,1.074,104.5,16.82,1.301,20.95,what-price-will-bitcoin-hit-in-may,-31.06
+BTC,monthly,1,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,64,2.554,37,7,9.227,4.133,2.232,44.2,15.62,1.385,25.98,what-price-will-bitcoin-hit-in-march-2026,-16.39
+BTC,monthly,1,up month,R3a,all,Edge >= 0.25c,332,13.25,105,12,3.923,3.383,1.159,79.09,18.67,1.291,23.72,what-price-will-bitcoin-hit-in-march-2026,-24.63
+BTC,monthly,1,up month,R3a,stressed,Edge >= 0.25c,71,2.833,38,7,8.027,5.089,1.577,36.92,18.31,1.294,27.48,what-price-will-bitcoin-hit-in-march-2026,-21.43
+BTC,monthly,1,up month,R3b,all,Edge >= 0.5c,249,9.936,92,12,3.185,4.225,0.7538,58.54,22.49,1.598,26.81,what-price-will-bitcoin-hit-in-may,-36.32
+BTC,monthly,1,up month,R3b,stressed,Edge >= 0.5c,57,2.275,32,6,7.482,5.928,1.262,30.05,21.05,1.525,29.68,what-price-will-bitcoin-hit-in-march-2026,-21.43
+BTC,monthly,1,up month,R3c,all,Edge >= 1c,153,6.105,69,11,3.445,4.824,0.7143,48.79,26.14,2.14,30.74,what-price-will-bitcoin-hit-in-march-2026,-26.26
+BTC,monthly,1,up month,R3c,stressed,Edge >= 1c,35,1.397,21,6,9.208,6.413,1.436,26.99,25.71,2.038,36.09,what-price-will-bitcoin-hit-in-july-2026,-25.69
+BTC,monthly,1,up month,R3d,all,Edge >= 2c,60,2.394,37,11,2.563,9.11,0.2814,18.48,36.67,3.273,40.42,what-price-will-bitcoin-hit-in-march-2026,-46.2
+BTC,monthly,1,up month,R3d,stressed,Edge >= 2c,15,0.5986,9,5,20.35,9.728,2.092,10.51,26.67,2.918,48.22,what-price-will-bitcoin-hit-in-march-2026,-26.04
+BTC,monthly,1,up month,R4a,all,Edge >= 10% of fair,183,7.302,77,12,2.609,1.838,1.42,101.8,3.825,1.211,7.488,what-price-will-bitcoin-hit-in-august-2026,-7.618
+BTC,monthly,1,up month,R4a,stressed,Edge >= 10% of fair,29,1.157,24,5,3.495,3.187,1.097,29,3.448,1.165,8.003,what-price-will-bitcoin-hit-in-august-2026,-1.574
+BTC,monthly,1,up month,R4b,all,Edge >= 25% of fair,92,3.671,54,12,0.4743,2.29,0.2071,62.75,3.261,1.254,4.77,what-price-will-bitcoin-hit-in-august-2026,-17.75
+BTC,monthly,1,up month,R4b,stressed,Edge >= 25% of fair,11,0.4389,10,5,4.135,0.8902,4.644,11,0,1.073,5.173,what-price-will-bitcoin-hit-in-january,2.377
+BTC,monthly,1,up month,R4c,all,Edge >= 50% of fair,43,1.716,27,10,-1.705,3.623,-0.4705,33.17,4.651,1.401,3.973,what-price-will-bitcoin-hit-in-july-2026,-88.4
+BTC,monthly,1,up month,R4c,stressed,Edge >= 50% of fair,2,0.07981,1,1,2.451,,,,0,0.944,3.475,what-price-will-bitcoin-hit-in-july,2.451
+BTC,monthly,1,up month,R5,all,Market hurdle net of wick allowance,263,10.49,95,12,3.182,2.667,1.193,87.14,11.79,1.359,16.06,what-price-will-bitcoin-hit-in-march-2026,-18.22
+BTC,monthly,1,up month,R5,stressed,Market hurdle net of wick allowance,47,1.875,33,7,5.31,4.13,1.286,40.73,14.89,1.473,21.31,what-price-will-bitcoin-hit-in-march-2026,-12.93
+ETH,monthly,1,down month,R0,all,Sell everything (reference),3755,100,252,15,-0.4493,2.294,-0.1959,186.1,17.5,-1.641,18.14,what-price-will-ethereum-hit-in-january-2026,-25.84
+ETH,monthly,1,down month,R0,stressed,Sell everything (reference),1370,36.48,173,15,2.288,1.848,1.238,191.7,10.15,-1.035,13.51,what-price-will-ethereum-hit-in-january-2026,-30.71
+ETH,monthly,1,down month,R1,all,Market hurdle: net > fair,810,21.57,130,15,8.303,3.43,2.421,55.04,9.63,1.216,19.04,what-price-will-ethereum-hit-in-january-2026,-31.73
+ETH,monthly,1,down month,R1,stressed,Market hurdle: net > fair,426,11.34,79,12,7.101,1.957,3.629,79.6,4.46,1.127,12.64,what-price-will-ethereum-hit-in-january,2.699
+ETH,monthly,1,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,610,16.25,113,14,8.616,3.647,2.362,46.91,8.852,1.541,18.57,what-price-will-ethereum-hit-in-january-2026,-49.28
+ETH,monthly,1,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,338,9.001,68,11,6.701,2.269,2.953,53.3,4.438,1.368,12.22,what-price-will-ethereum-hit-in-november-2026,1.755
+ETH,monthly,1,down month,R3a,all,Edge >= 0.25c,645,17.18,108,14,9.549,4.078,2.342,41.54,9.767,1.496,20.43,what-price-will-ethereum-hit-in-may-2026,-21.67
+ETH,monthly,1,down month,R3a,stressed,Edge >= 0.25c,343,9.134,64,12,7.451,2.444,3.049,57.42,5.248,1.371,13.79,what-price-will-ethereum-hit-in-november-2026,1.972
+ETH,monthly,1,down month,R3b,all,Edge >= 0.5c,517,13.77,102,13,10.35,4.203,2.462,40.08,10.25,1.772,21.72,what-price-will-ethereum-hit-in-may-2026,-21.67
+ETH,monthly,1,down month,R3b,stressed,Edge >= 0.5c,270,7.19,58,10,8.194,2.704,3.03,46.14,5.185,1.638,14.47,what-price-will-ethereum-hit-in-november-2026,1.92
+ETH,monthly,1,down month,R3c,all,Edge >= 1c,344,9.161,77,12,12.76,4.837,2.639,35.4,10.76,2.306,24.65,what-price-will-ethereum-hit-in-april,-7.041
+ETH,monthly,1,down month,R3c,stressed,Edge >= 1c,178,4.74,45,9,10.04,2.737,3.667,49.1,6.18,2.12,17.32,what-price-will-ethereum-hit-in-november-2026,3.468
+ETH,monthly,1,down month,R3d,all,Edge >= 2c,155,4.128,47,12,19.84,4.21,4.713,41.69,8.387,3.358,29.39,what-price-will-ethereum-hit-in-november-2026,-7.382
+ETH,monthly,1,down month,R3d,stressed,Edge >= 2c,76,2.024,29,9,16.17,2.513,6.434,68.77,6.579,3.05,23.89,what-price-will-ethereum-hit-in-november-2026,6.192
+ETH,monthly,1,down month,R4a,all,Edge >= 10% of fair,416,11.08,88,13,6.536,2.747,2.379,37.37,1.923,1.581,9.527,what-price-will-ethereum-hit-in-january-2026,-49.28
+ETH,monthly,1,down month,R4a,stressed,Edge >= 10% of fair,267,7.111,55,9,6.477,1.811,3.576,27.24,0.3745,1.375,7.91,what-price-will-ethereum-hit-in-january,1.337
+ETH,monthly,1,down month,R4b,all,Edge >= 25% of fair,216,5.752,71,12,3.352,1.915,1.75,56.64,1.852,1.577,6.25,what-price-will-ethereum-hit-in-january-2026,-49.28
+ETH,monthly,1,down month,R4b,stressed,Edge >= 25% of fair,147,3.915,41,8,4.55,1.188,3.83,14.18,0,1.407,5.591,what-price-will-ethereum-hit-in-november-2026,2.952
+ETH,monthly,1,down month,R4c,all,Edge >= 50% of fair,92,2.45,34,8,2.693,0.5169,5.21,24.48,0,1.281,3.719,what-price-will-ethereum-hit-in-september,0.2475
+ETH,monthly,1,down month,R4c,stressed,Edge >= 50% of fair,68,1.811,24,5,2.542,0.3067,8.29,49.2,0,1.173,3.567,what-price-will-ethereum-hit-in-february-2026,2.071
+ETH,monthly,1,down month,R5,all,Market hurdle net of wick allowance,572,15.23,109,13,7.652,3.389,2.258,45.35,6.469,1.559,15.21,what-price-will-ethereum-hit-in-april,-3.712
+ETH,monthly,1,down month,R5,stressed,Market hurdle net of wick allowance,329,8.762,65,11,7.003,1.637,4.278,70.36,2.736,1.349,10.81,what-price-will-ethereum-hit-in-january,1.337
+ETH,monthly,1,up month,R0,all,Sell everything (reference),1744,100,160,9,-1.794,4.388,-0.4089,63.34,21.67,-1.866,20.98,what-price-will-ethereum-hit-in-august-2026,-16.19
+ETH,monthly,1,up month,R0,stressed,Sell everything (reference),407,23.34,97,7,8.178,1.049,7.796,407,9.091,-1.347,18.37,what-price-will-ethereum-hit-in-july,4.237
+ETH,monthly,1,up month,R1,all,Market hurdle: net > fair,195,11.18,76,9,-1.915,4.99,-0.3836,48.92,26.67,1.275,25.88,what-price-will-ethereum-hit-in-april-2026,-63.73
+ETH,monthly,1,up month,R1,stressed,Market hurdle: net > fair,73,4.186,32,6,12.07,5.112,2.361,23.34,10.96,1.042,24.15,what-price-will-ethereum-hit-in-july,-37.98
+ETH,monthly,1,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,125,7.167,62,9,-4.957,5.319,-0.9318,46.84,31.2,1.862,27.37,what-price-will-ethereum-hit-in-july,-64.05
+ETH,monthly,1,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,47,2.695,24,5,9.945,6.934,1.434,16.12,14.89,1.49,25.96,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,up month,R3a,all,Edge >= 0.25c,145,8.314,66,9,-2.771,5.498,-0.5041,45.58,29.66,1.674,28.02,what-price-will-ethereum-hit-in-april-2026,-63.73
+ETH,monthly,1,up month,R3a,stressed,Edge >= 0.25c,58,3.326,25,5,12.35,5.843,2.114,19.75,12.07,1.287,25.55,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,up month,R3b,all,Edge >= 0.5c,110,6.307,56,9,-5.245,6.24,-0.8405,41.5,36.36,2.09,32.27,what-price-will-ethereum-hit-in-july,-64.05
+ETH,monthly,1,up month,R3b,stressed,Edge >= 0.5c,43,2.466,22,5,11.81,7.631,1.548,14.74,16.28,1.604,29.24,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,up month,R3c,all,Edge >= 1c,67,3.842,40,9,-4.309,5.37,-0.8024,57.59,40.3,2.957,37.15,what-price-will-ethereum-hit-in-april-2026,-63.73
+ETH,monthly,1,up month,R3c,stressed,Edge >= 1c,24,1.376,15,5,10.65,11.98,0.889,10.17,29.17,2.296,40.99,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,up month,R3d,all,Edge >= 2c,32,1.835,20,7,3.017,5.056,0.5968,32,37.5,4.535,41.7,what-price-will-ethereum-hit-in-july,-75.68
+ETH,monthly,1,up month,R3d,stressed,Edge >= 2c,11,0.6307,8,3,12.05,,,,36.36,3.221,49.6,what-price-will-ethereum-hit-in-july,-75.68
+ETH,monthly,1,up month,R4a,all,Edge >= 10% of fair,66,3.784,39,8,0.1783,4.637,0.03846,39.3,12.12,2.251,13.39,what-price-will-ethereum-hit-in-july,-79.66
+ETH,monthly,1,up month,R4a,stressed,Edge >= 10% of fair,23,1.319,13,5,7.44,6.031,1.234,12.86,4.348,1.425,12.88,what-price-will-ethereum-hit-in-july,-75.68
+ETH,monthly,1,up month,R4b,all,Edge >= 25% of fair,27,1.548,20,7,0.7255,3.63,0.1998,17.82,7.407,2.738,9.191,what-price-will-ethereum-hit-in-august-2026,-8.596
+ETH,monthly,1,up month,R4b,stressed,Edge >= 25% of fair,2,0.1147,2,2,4.978,,,,0,1.173,6.025,what-price-will-ethereum-hit-in-may,1.535
+ETH,monthly,1,up month,R4c,all,Edge >= 50% of fair,17,0.9748,15,5,0.6837,1.59,0.4299,17,5.882,2.694,7.612,what-price-will-ethereum-hit-in-august-2026,-2.793
+ETH,monthly,1,up month,R4c,stressed,Edge >= 50% of fair,0,0,0,0,,,,,,,,,
+ETH,monthly,1,up month,R5,all,Market hurdle net of wick allowance,104,5.963,55,9,-4.305,5.782,-0.7444,38.38,24.04,1.979,20.84,what-price-will-ethereum-hit-in-july,-75.91
+ETH,monthly,1,up month,R5,stressed,Market hurdle net of wick allowance,40,2.294,22,5,10.06,4.709,2.136,26.57,7.5,1.401,18.66,what-price-will-ethereum-hit-in-july,-75.68
+SOL,monthly,1,down month,R0,all,Sell everything (reference),3099,100,212,15,1.334,2.913,0.458,119.9,14.42,-1.145,16.85,what-price-will-solana-hit-in-january-2026,-20.7
+SOL,monthly,1,down month,R0,stressed,Sell everything (reference),1570,50.66,169,14,3.737,2.294,1.629,130.6,10.76,-0.7903,15.59,what-price-will-solana-hit-in-january-2026,-91.05
+SOL,monthly,1,down month,R1,all,Market hurdle: net > fair,1019,32.88,159,15,8.328,2.662,3.129,101.9,7.556,1.299,16.98,what-price-will-solana-hit-in-january-2026,-17.2
+SOL,monthly,1,down month,R1,stressed,Market hurdle: net > fair,584,18.84,121,13,7.369,2.565,2.873,91.56,6.849,1.349,15.31,what-price-will-solana-hit-in-may-2026,-6.209
+SOL,monthly,1,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,896,28.91,151,15,8.444,2.656,3.179,99.34,6.92,1.457,16.46,what-price-will-solana-hit-in-january-2026,-20.8
+SOL,monthly,1,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,523,16.88,117,13,7.156,2.498,2.865,94.14,6.692,1.488,14.94,what-price-will-solana-hit-in-may-2026,-0.5772
+SOL,monthly,1,down month,R3a,all,Edge >= 0.25c,837,27.01,148,15,9.401,2.856,3.292,91.82,7.646,1.553,18.15,what-price-will-solana-hit-in-january-2026,-20.92
+SOL,monthly,1,down month,R3a,stressed,Edge >= 0.25c,497,16.04,115,13,7.907,2.745,2.881,83.78,7.243,1.563,16.25,what-price-will-solana-hit-in-may-2026,-0.5772
+SOL,monthly,1,down month,R3b,all,Edge >= 0.5c,672,21.68,131,15,10.11,3.104,3.256,84.27,8.333,1.841,19.55,what-price-will-solana-hit-in-january-2026,-21.23
+SOL,monthly,1,down month,R3b,stressed,Edge >= 0.5c,416,13.42,98,13,8.831,3.004,2.94,77.55,7.692,1.793,17.63,what-price-will-solana-hit-in-november-2026,-0.7348
+SOL,monthly,1,down month,R3c,all,Edge >= 1c,460,14.84,110,15,13.11,3.727,3.518,59,8.261,2.359,22.5,what-price-will-solana-hit-in-november-2026,0.2087
+SOL,monthly,1,down month,R3c,stressed,Edge >= 1c,280,9.035,76,12,10.89,3.614,3.013,55.8,7.857,2.316,19.87,what-price-will-solana-hit-in-november-2026,-0.9291
+SOL,monthly,1,down month,R3d,all,Edge >= 2c,234,7.551,78,14,13.89,5.038,2.757,35.13,9.829,3.262,24.86,what-price-will-solana-hit-in-may-2026,-4.098
+SOL,monthly,1,down month,R3d,stressed,Edge >= 2c,149,4.808,54,12,10.83,3.811,2.842,55.42,9.396,3.116,21.36,what-price-will-solana-hit-in-november-2026,-3.25
+SOL,monthly,1,down month,R4a,all,Edge >= 10% of fair,607,19.59,130,15,4.009,1.447,2.771,142.8,2.801,1.55,7.866,what-price-will-solana-hit-in-january-2026,-36.66
+SOL,monthly,1,down month,R4a,stressed,Edge >= 10% of fair,372,12,99,13,4.447,1.727,2.575,101.8,2.957,1.62,8.466,what-price-will-solana-hit-in-november-2026,-3.297
+SOL,monthly,1,down month,R4b,all,Edge >= 25% of fair,410,13.23,116,15,2.094,0.9931,2.109,191.4,1.951,1.494,5.082,what-price-will-solana-hit-in-january-2026,-58.43
+SOL,monthly,1,down month,R4b,stressed,Edge >= 25% of fair,245,7.906,82,13,2.659,0.872,3.049,209.2,1.633,1.516,5.33,what-price-will-solana-hit-in-february,-2.196
+SOL,monthly,1,down month,R4c,all,Edge >= 50% of fair,276,8.906,103,15,1.292,0.9518,1.357,165.7,1.449,1.393,3.767,what-price-will-solana-hit-in-january-2026,-65.35
+SOL,monthly,1,down month,R4c,stressed,Edge >= 50% of fair,162,5.227,67,13,1.411,0.7674,1.838,162,1.235,1.329,3.67,what-price-will-solana-hit-in-february,-5.856
+SOL,monthly,1,down month,R5,all,Market hurdle net of wick allowance,714,23.04,140,15,6.487,2.774,2.338,66.17,4.762,1.62,12.33,what-price-will-solana-hit-in-january-2026,-31.54
+SOL,monthly,1,down month,R5,stressed,Market hurdle net of wick allowance,446,14.39,108,13,5.69,2.724,2.089,65.3,5.381,1.606,12.15,what-price-will-solana-hit-in-november-2026,-4.603
+SOL,monthly,1,up month,R0,all,Sell everything (reference),1832,100,135,10,-2.12,4.146,-0.5114,73.95,23.69,-1.371,22.68,what-price-will-solana-hit-in-august-2026,-20.14
+SOL,monthly,1,up month,R0,stressed,Sell everything (reference),405,22.11,93,9,0.09849,2.522,0.03905,127.4,16.79,-0.6856,17.98,what-price-will-solana-hit-in-april,-7.546
+SOL,monthly,1,up month,R1,all,Market hurdle: net > fair,533,29.09,110,10,-12.68,4.382,-2.893,72.05,36.4,1.934,24.84,what-price-will-solana-hit-in-january,-27.93
+SOL,monthly,1,up month,R1,stressed,Market hurdle: net > fair,170,9.279,62,9,-1.35,2.366,-0.5707,147.6,19.41,1.809,19.17,what-price-will-solana-hit-in-august,-9.03
+SOL,monthly,1,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,475,25.93,110,10,-12.25,4.174,-2.935,76.21,35.58,2.15,24.45,what-price-will-solana-hit-in-july-717,-27.17
+SOL,monthly,1,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,156,8.515,59,9,-1.735,2.899,-0.5984,94.57,19.87,1.958,19.24,what-price-will-solana-hit-in-august,-15.91
+SOL,monthly,1,up month,R3a,all,Edge >= 0.25c,455,24.84,109,10,-12.96,4.536,-2.857,68.34,38.46,2.243,26.64,what-price-will-solana-hit-in-july-717,-29.17
+SOL,monthly,1,up month,R3a,stressed,Edge >= 0.25c,145,7.915,56,9,-1.486,2.92,-0.5087,102.4,21.38,2.096,21.01,what-price-will-solana-hit-in-august,-12.32
+SOL,monthly,1,up month,R3b,all,Edge >= 0.5c,378,20.63,103,10,-12.6,4.435,-2.841,71.41,40.21,2.626,28.75,what-price-will-solana-hit-in-july-717,-31.15
+SOL,monthly,1,up month,R3b,stressed,Edge >= 0.5c,122,6.659,50,9,-2.522,3.54,-0.7124,80.16,24.59,2.423,23.2,what-price-will-solana-hit-in-august,-15.91
+SOL,monthly,1,up month,R3c,all,Edge >= 1c,277,15.12,86,9,-14.6,4.329,-3.373,82.07,45.49,3.323,32.05,what-price-will-solana-hit-in-january,-38.26
+SOL,monthly,1,up month,R3c,stressed,Edge >= 1c,88,4.803,40,9,-4.143,3.896,-1.063,80.14,29.55,3.072,26.55,what-price-will-solana-hit-in-august,-17.02
+SOL,monthly,1,up month,R3d,all,Edge >= 2c,139,7.587,66,9,-15.96,4.47,-3.57,88.34,49.64,5.163,34.86,what-price-will-solana-hit-in-january,-54.25
+SOL,monthly,1,up month,R3d,stressed,Edge >= 2c,55,3.002,31,8,-3.579,6.048,-0.5918,36.93,32.73,4.004,30.32,what-price-will-solana-hit-in-august,-15.93
+SOL,monthly,1,up month,R4a,all,Edge >= 10% of fair,273,14.9,85,10,-5.894,5.319,-1.108,38.92,15.75,2.599,10.93,what-price-will-solana-hit-in-august-2026,-21.6
+SOL,monthly,1,up month,R4a,stressed,Edge >= 10% of fair,105,5.731,45,9,4.548,2.198,2.069,73.63,4.762,2.092,10.38,what-price-will-solana-hit-in-august-2026,-0.9388
+SOL,monthly,1,up month,R4b,all,Edge >= 25% of fair,174,9.498,66,10,-4.804,5.948,-0.8076,25.86,10.34,2.783,6.584,what-price-will-solana-hit-in-august-2026,-19.1
+SOL,monthly,1,up month,R4b,stressed,Edge >= 25% of fair,67,3.657,34,8,2.532,2.318,1.092,47.56,2.985,2.057,6.563,what-price-will-solana-hit-in-august-2026,-1.305
+SOL,monthly,1,up month,R4c,all,Edge >= 50% of fair,125,6.823,58,10,-3.892,5.852,-0.6651,23.56,8.8,3.177,5.944,what-price-will-solana-hit-in-august-2026,-17.35
+SOL,monthly,1,up month,R4c,stressed,Edge >= 50% of fair,45,2.456,27,6,3.502,1.322,2.649,23.65,0,1.873,4.532,what-price-will-solana-hit-in-september,1.443
+SOL,monthly,1,up month,R5,all,Market hurdle net of wick allowance,345,18.83,99,10,-10.88,4.531,-2.4,62.92,27.83,2.566,18.05,what-price-will-solana-hit-in-july-717,-27.3
+SOL,monthly,1,up month,R5,stressed,Market hurdle net of wick allowance,120,6.55,53,9,1.046,3.969,0.2636,37.68,13.33,2.198,15.47,what-price-will-solana-hit-in-august,-15.91
+All coins,monthly,1,down month,R0,all,Sell everything (reference),9769,100,676,19,-0.8144,2.193,-0.3714,220.1,17.37,-1.499,17.65,2026-02-01T04:59:59+00:00,-20.98
+All coins,monthly,1,down month,R0,stressed,Sell everything (reference),4060,41.56,491,19,1.241,1.776,0.6992,272.2,13.18,-0.9712,15.51,2026-02-01T04:59:59+00:00,-36.14
+All coins,monthly,1,down month,R1,all,Market hurdle: net > fair,2498,25.57,410,19,7.732,2.836,2.726,88.31,8.767,1.269,17.6,2026-02-01T04:59:59+00:00,-17.6
+All coins,monthly,1,down month,R1,stressed,Market hurdle: net > fair,1388,14.21,282,18,6.052,2.53,2.393,95.45,7.565,1.326,14.71,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,2013,20.61,367,19,8.241,2.759,2.987,88.3,7.948,1.527,17.29,2026-02-01T04:59:59+00:00,-24.08
+All coins,monthly,1,down month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,1168,11.96,255,18,6.327,2.443,2.59,93.25,7.106,1.54,14.52,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R3a,all,Edge >= 0.25c,1987,20.34,359,19,9.092,3.133,2.901,76.23,9.059,1.563,19.26,2026-02-01T04:59:59+00:00,-22.3
+All coins,monthly,1,down month,R3a,stressed,Edge >= 0.25c,1145,11.72,248,18,6.712,2.738,2.451,86.11,8.21,1.58,16.02,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R3b,all,Edge >= 0.5c,1612,16.5,322,19,10.12,3.258,3.105,72.7,9.305,1.839,20.54,2026-02-01T04:59:59+00:00,-27.25
+All coins,monthly,1,down month,R3b,stressed,Edge >= 0.5c,949,9.714,217,17,7.898,2.816,2.805,82.87,8.219,1.829,17.22,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R3c,all,Edge >= 1c,1094,11.2,255,19,13.12,3.33,3.939,68.9,9.141,2.37,23.39,2025-05-01T03:59:59+00:00,-7.041
+All coins,monthly,1,down month,R3c,stressed,Edge >= 1c,643,6.582,168,15,10.34,2.502,4.134,96.07,7.932,2.357,19.4,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R3d,all,Edge >= 2c,531,5.436,165,19,16.8,3.46,4.856,61.58,8.475,3.352,26.43,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R3d,stressed,Edge >= 2c,320,3.276,115,15,13.38,2.155,6.206,136.5,8.438,3.293,22.95,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R4a,all,Edge >= 10% of fair,1388,14.21,298,19,5.38,1.97,2.731,79.66,2.594,1.607,9.038,2026-02-01T04:59:59+00:00,-36.84
+All coins,monthly,1,down month,R4a,stressed,Edge >= 10% of fair,876,8.967,211,18,5.43,1.948,2.788,74.24,2.511,1.635,9.007,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R4b,all,Edge >= 25% of fair,810,8.292,245,19,2.997,1.108,2.705,149.5,1.728,1.562,5.768,2026-02-01T04:59:59+00:00,-53.62
+All coins,monthly,1,down month,R4b,stressed,Edge >= 25% of fair,520,5.323,165,17,3.637,0.8617,4.221,172.5,1.154,1.571,5.834,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R4c,all,Edge >= 50% of fair,454,4.647,173,19,1.768,0.7874,2.246,185.8,1.101,1.385,3.897,2026-02-01T04:59:59+00:00,-72.38
+All coins,monthly,1,down month,R4c,stressed,Edge >= 50% of fair,297,3.04,121,17,1.823,0.5196,3.507,297,1.01,1.344,3.86,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,down month,R5,all,Market hurdle net of wick allowance,1765,18.07,343,19,7.031,2.852,2.465,66.92,5.892,1.611,14.01,2026-02-01T04:59:59+00:00,-28.92
+All coins,monthly,1,down month,R5,stressed,Market hurdle net of wick allowance,1067,10.92,236,18,5.62,2.311,2.432,87.12,5.623,1.593,12.32,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,up month,R0,all,Sell everything (reference),6082,100,492,13,-1.211,3.281,-0.3692,107.2,21.46,-1.645,21.35,2026-09-01T03:59:59+00:00,-17.17
+All coins,monthly,1,up month,R0,stressed,Sell everything (reference),1272,20.91,297,11,4.067,1.681,2.42,240.1,13.21,-1.044,18.37,2025-05-01T03:59:59+00:00,-11.05
+All coins,monthly,1,up month,R1,all,Market hurdle: net > fair,1168,19.2,309,13,-4.846,3.217,-1.506,117,27.57,1.473,23.84,2025-08-01T03:59:59+00:00,-24.04
+All coins,monthly,1,up month,R1,stressed,Market hurdle: net > fair,330,5.426,138,11,4.089,1.679,2.435,283.5,16.36,1.446,21.57,2025-09-01T03:59:59+00:00,-9.03
+All coins,monthly,1,up month,R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,921,15.14,277,13,-5.939,3.106,-1.912,124.2,28.45,1.815,23.63,2025-08-01T03:59:59+00:00,-25.13
+All coins,monthly,1,up month,R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,267,4.39,120,11,2.949,2.492,1.183,129.9,17.98,1.738,22.04,2025-09-01T03:59:59+00:00,-15.91
+All coins,monthly,1,up month,R3a,all,Edge >= 0.25c,932,15.32,280,13,-5.359,3.324,-1.612,115.9,30.04,1.815,25.81,2025-08-01T03:59:59+00:00,-26.2
+All coins,monthly,1,up month,R3a,stressed,Edge >= 0.25c,274,4.505,119,11,3.908,2.201,1.775,181.9,18.61,1.717,23.65,2025-09-01T03:59:59+00:00,-12.32
+All coins,monthly,1,up month,R3b,all,Edge >= 0.5c,737,12.12,251,13,-6.17,3.447,-1.79,114.7,33.65,2.199,28.62,2025-08-01T03:59:59+00:00,-27.83
+All coins,monthly,1,up month,R3b,stressed,Edge >= 0.5c,222,3.65,104,11,2.824,2.952,0.9564,116.8,22.07,2.034,26.03,2025-09-01T03:59:59+00:00,-15.91
+All coins,monthly,1,up month,R3c,all,Edge >= 1c,497,8.172,195,13,-7.658,3.724,-2.057,107.6,38.83,2.909,32.33,2025-08-01T03:59:59+00:00,-24.97
+All coins,monthly,1,up month,R3c,stressed,Edge >= 1c,147,2.417,76,11,1.451,3.516,0.4127,102,28.57,2.699,31.18,2026-08-01T03:59:59+00:00,-25.69
+All coins,monthly,1,up month,R3d,all,Edge >= 2c,231,3.798,123,13,-8.519,5.031,-1.693,70.87,44.59,4.585,37.25,2026-04-01T03:59:59+00:00,-46.2
+All coins,monthly,1,up month,R3d,stressed,Edge >= 2c,81,1.332,48,9,2.974,5.432,0.5476,50.14,32.1,3.697,36.25,2026-04-01T03:59:59+00:00,-26.04
+All coins,monthly,1,up month,R4a,all,Edge >= 10% of fair,522,8.583,201,13,-2.145,3.964,-0.5412,51.95,11.11,2.068,10.03,2026-09-01T03:59:59+00:00,-16.3
+All coins,monthly,1,up month,R4a,stressed,Edge >= 10% of fair,157,2.581,82,10,4.777,1.852,2.58,107,4.459,1.823,10.31,2025-08-01T03:59:59+00:00,-6.137
+All coins,monthly,1,up month,R4b,all,Edge >= 25% of fair,293,4.817,140,13,-2.637,4.671,-0.5645,30.82,7.85,2.299,6.255,2026-09-01T03:59:59+00:00,-17.9
+All coins,monthly,1,up month,R4b,stressed,Edge >= 25% of fair,80,1.315,46,8,2.813,2.098,1.341,49.24,2.5,1.9,6.359,2026-09-01T03:59:59+00:00,-1.041
+All coins,monthly,1,up month,R4c,all,Edge >= 50% of fair,185,3.042,100,12,-2.963,4.667,-0.6349,30.24,7.568,2.72,5.639,2026-09-01T03:59:59+00:00,-16.23
+All coins,monthly,1,up month,R4c,stressed,Edge >= 50% of fair,47,0.7728,28,6,3.458,1.27,2.723,24.55,0,1.834,4.487,2025-10-01T03:59:59+00:00,1.443
+All coins,monthly,1,up month,R5,all,Market hurdle net of wick allowance,712,11.71,249,13,-4.723,3.294,-1.434,99.62,21.35,2.034,17.72,2025-08-01T03:59:59+00:00,-24.04
+All coins,monthly,1,up month,R5,stressed,Market hurdle net of wick allowance,207,3.403,108,11,3.755,2.536,1.481,96.71,12.56,1.88,17.41,2025-09-01T03:59:59+00:00,-15.91

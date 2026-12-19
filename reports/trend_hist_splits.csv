@@ -1,0 +1,253 @@
+coin,period,regime,subset,trades,days,months,pnl_c,se_c,t_stat,ess,hit_pct,premium_c,worst_month,worst_month_pnl_c
+BTC,May 2021-Nov 2026,Trending up,all,3623,406,39,7.582,2.26,3.355,220.3,22.36,30.07,2024-02,-19.24
+BTC,May 2021-Nov 2026,Trending up,with trend,1789,406,39,5.613,4.394,1.277,64.01,24.82,30.57,2024-02,-60.85
+BTC,May 2021-Nov 2026,Trending up,against trend,1834,406,39,9.503,3.634,2.615,76.48,19.96,29.58,2022-06,-54.97
+BTC,May 2021-Nov 2026,Trending up,<= 7 days,868,99,20,4.248,2.331,1.822,115.9,9.677,13.99,2024-02,-24.26
+BTC,May 2021-Nov 2026,Trending up,<= 14 days,1730,193,26,6.655,2.609,2.551,123.9,13.99,20.74,2024-02,-18.65
+BTC,May 2021-Nov 2026,Trending up,> 14 days,1893,213,25,8.429,2.46,3.427,228.3,30.01,38.59,2024-02,-20.59
+BTC,May 2021-Nov 2026,Trending up,"with trend, <= 14 days",858,193,26,5.28,5.525,0.9557,32.67,15.97,21.35,2024-02,-57.17
+BTC,May 2021-Nov 2026,Trending up,"against trend, <= 14 days",872,193,26,8.008,2.193,3.651,143.3,12.04,20.14,2022-02,-38.97
+BTC,May 2021-Nov 2026,Trending down,all,920,133,21,9.21,3.277,2.81,108.5,25.33,34.68,2023-03,-30.47
+BTC,May 2021-Nov 2026,Trending down,with trend,454,133,21,9.962,5.222,1.908,42.81,23.13,33.22,2022-06,-27.69
+BTC,May 2021-Nov 2026,Trending down,against trend,466,133,21,8.477,4.597,1.844,55.13,27.47,36.09,2023-03,-80.03
+BTC,May 2021-Nov 2026,Trending down,<= 7 days,311,44,14,6.908,1.442,4.791,243.4,10.29,17.28,2022-04,-1.235
+BTC,May 2021-Nov 2026,Trending down,<= 14 days,476,68,14,11.12,2.562,4.34,104.9,11.97,23.2,2022-04,-1.235
+BTC,May 2021-Nov 2026,Trending down,> 14 days,444,65,14,7.162,5.642,1.269,52.51,39.64,46.98,2023-03,-30.47
+BTC,May 2021-Nov 2026,Trending down,"with trend, <= 14 days",235,68,14,10.98,4.343,2.529,38.91,11.06,22.15,2022-01,-8.899
+BTC,May 2021-Nov 2026,Trending down,"against trend, <= 14 days",241,68,14,11.25,2.652,4.242,91.97,12.86,24.23,2022-04,-3.792
+BTC,May 2021-Nov 2026,Both trends,all,4543,539,49,7.912,1.981,3.993,288.7,22.96,31,2024-02,-19.24
+BTC,May 2021-Nov 2026,Both trends,with trend,2243,539,49,6.493,3.77,1.722,86.18,24.48,31.11,2024-02,-60.85
+BTC,May 2021-Nov 2026,Both trends,against trend,2300,539,49,9.295,3.07,3.028,110.5,21.48,30.9,2024-08,-48.5
+BTC,May 2021-Nov 2026,Both trends,<= 7 days,1179,143,32,4.95,1.751,2.826,195,9.839,14.86,2024-02,-24.26
+BTC,May 2021-Nov 2026,Both trends,<= 14 days,2206,261,38,7.618,2.178,3.497,171.3,13.55,21.27,2024-02,-18.65
+BTC,May 2021-Nov 2026,Both trends,> 14 days,2337,278,35,8.189,2.313,3.541,268.5,31.84,40.19,2023-03,-30.47
+BTC,May 2021-Nov 2026,Both trends,"with trend, <= 14 days",1093,261,38,6.507,4.543,1.432,45.82,14.91,21.52,2024-02,-57.17
+BTC,May 2021-Nov 2026,Both trends,"against trend, <= 14 days",1113,261,38,8.71,1.808,4.819,208.5,12.22,21.02,2022-02,-38.97
+BTC,May 2021-Nov 2026,All regimes,all,17648,2015,67,4.284,1.145,3.742,863.2,22.29,26.69,2024-02,-19.79
+BTC,May 2021-Nov 2026,All regimes,<= 7 days,4085,466,67,3.363,0.8852,3.799,698.8,8.96,12.39,2022-02,-16.34
+BTC,May 2021-Nov 2026,All regimes,<= 14 days,8106,930,67,4.876,0.9837,4.957,780.3,13.08,18.04,2024-02,-15.43
+BTC,May 2021-Nov 2026,All regimes,> 14 days,9542,1085,66,3.781,1.483,2.55,659.9,30.11,34.04,2023-10,-30.78
+BTC,May 2021-Oct 2024 (before smiles),Trending up,all,2811,331,30,8.243,2.791,2.954,158.5,24.16,32.54,2024-02,-19.24
+BTC,May 2021-Oct 2024 (before smiles),Trending up,with trend,1384,331,30,6.874,5.496,1.251,44.61,25.94,32.96,2024-02,-60.85
+BTC,May 2021-Oct 2024 (before smiles),Trending up,against trend,1427,331,30,9.57,4.534,2.111,54.59,22.42,32.12,2022-06,-54.97
+BTC,May 2021-Oct 2024 (before smiles),Trending up,<= 7 days,670,80,16,3.641,2.989,1.218,81.65,11.49,15.21,2024-02,-24.26
+BTC,May 2021-Oct 2024 (before smiles),Trending up,<= 14 days,1352,159,20,6.476,3.32,1.951,87.08,15.98,22.56,2024-02,-18.65
+BTC,May 2021-Oct 2024 (before smiles),Trending up,> 14 days,1459,172,21,9.88,2.698,3.662,204,31.73,41.78,2024-02,-20.59
+BTC,May 2021-Oct 2024 (before smiles),Trending up,"with trend, <= 14 days",669,159,20,4.073,7.018,0.5803,23.18,18.83,23.02,2024-02,-57.17
+BTC,May 2021-Oct 2024 (before smiles),Trending up,"against trend, <= 14 days",683,159,20,8.83,2.738,3.225,102.9,13.18,22.1,2022-02,-38.97
+BTC,May 2021-Oct 2024 (before smiles),Trending down,all,791,117,17,9.72,3.735,2.602,91.06,27.05,36.92,2023-03,-30.47
+BTC,May 2021-Oct 2024 (before smiles),Trending down,with trend,389,117,17,11.53,5.96,1.935,35.59,23.65,35.33,2022-06,-27.69
+BTC,May 2021-Oct 2024 (before smiles),Trending down,against trend,402,117,17,7.965,5.393,1.477,43.77,30.35,38.47,2023-03,-80.03
+BTC,May 2021-Oct 2024 (before smiles),Trending down,<= 7 days,256,37,11,7.573,1.679,4.509,193.7,10.55,18.21,2022-04,-1.235
+BTC,May 2021-Oct 2024 (before smiles),Trending down,<= 14 days,397,58,11,12.27,2.851,4.306,89.86,12.34,24.73,2022-04,-1.235
+BTC,May 2021-Oct 2024 (before smiles),Trending down,> 14 days,394,59,12,7.147,6.337,1.128,44.94,41.88,49.21,2023-03,-30.47
+BTC,May 2021-Oct 2024 (before smiles),Trending down,"with trend, <= 14 days",195,58,11,13.58,4.65,2.92,36.25,9.744,23.43,2022-01,-8.899
+BTC,May 2021-Oct 2024 (before smiles),Trending down,"against trend, <= 14 days",202,58,11,11.01,3.178,3.465,67.18,14.85,25.99,2022-04,-3.792
+BTC,May 2021-Oct 2024 (before smiles),Both trends,all,3602,448,36,8.567,2.402,3.567,215.4,24.79,33.5,2024-02,-19.24
+BTC,May 2021-Oct 2024 (before smiles),Both trends,with trend,1773,448,36,7.897,4.601,1.716,62.93,25.44,33.48,2024-02,-60.85
+BTC,May 2021-Oct 2024 (before smiles),Both trends,against trend,1829,448,36,9.217,3.768,2.446,81.38,24.17,33.52,2024-08,-48.5
+BTC,May 2021-Oct 2024 (before smiles),Both trends,<= 7 days,926,117,25,4.728,2.214,2.136,139,11.23,16.04,2024-02,-24.26
+BTC,May 2021-Oct 2024 (before smiles),Both trends,<= 14 days,1749,217,29,7.792,2.738,2.845,121.7,15.15,23.05,2024-02,-18.65
+BTC,May 2021-Oct 2024 (before smiles),Both trends,> 14 days,1853,231,29,9.299,2.613,3.559,227.5,33.89,43.36,2023-03,-30.47
+BTC,May 2021-Oct 2024 (before smiles),Both trends,"with trend, <= 14 days",864,217,29,6.218,5.724,1.086,32.84,16.78,23.11,2024-02,-57.17
+BTC,May 2021-Oct 2024 (before smiles),Both trends,"against trend, <= 14 days",885,217,29,9.329,2.23,4.183,150.8,13.56,22.99,2022-02,-38.97
+BTC,May 2021-Oct 2024 (before smiles),All regimes,all,9956,1275,43,5.383,1.71,3.148,446.4,25.71,31.23,2024-02,-19.79
+BTC,May 2021-Oct 2024 (before smiles),All regimes,<= 7 days,2259,291,42,4.156,1.336,3.112,362.4,10.71,14.94,2022-02,-16.34
+BTC,May 2021-Oct 2024 (before smiles),All regimes,<= 14 days,4496,584,43,6.18,1.494,4.136,391.7,15.35,21.63,2024-02,-15.43
+BTC,May 2021-Oct 2024 (before smiles),All regimes,> 14 days,5460,691,42,4.727,2.148,2.201,359.9,34.25,39.14,2023-10,-30.78
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,all,812,75,10,5.295,2.438,2.172,124.4,16.13,21.53,2026-09,-6.539
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,with trend,405,75,10,1.301,4.657,0.2793,38.4,20.99,22.39,2026-09,-12.62
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,against trend,407,75,10,9.27,4.353,2.13,32.57,11.3,20.66,2026-04,-8.608
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,<= 7 days,198,19,4,6.304,,,,3.535,9.891,2026-04,0.8283
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,<= 14 days,378,34,7,7.295,1.225,5.957,286.1,6.878,14.24,2025-07,3.699
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,> 14 days,434,41,4,3.554,,,,24.19,27.87,2026-09,-6.539
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,"with trend, <= 14 days",189,34,7,9.555,2.652,3.603,66.34,5.82,15.45,2025-04,3.862
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending up,"against trend, <= 14 days",189,34,7,5.034,1.75,2.877,125.2,7.937,13.04,2026-04,-8.608
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,all,129,16,4,6.08,,,,14.73,20.9,2026-06,0.1813
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,with trend,65,16,4,0.5578,,,,20,20.65,2026-06,-6.249
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,against trend,64,16,4,11.69,,,,9.375,21.17,2026-06,6.612
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,<= 7 days,55,7,3,3.813,,,,9.091,12.97,2026-06,2.14
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,<= 14 days,79,10,3,5.322,,,,10.13,15.52,2026-06,2.14
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,> 14 days,50,6,2,7.279,,,,22,29.41,2026-06,-0.7329
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,"with trend, <= 14 days",40,10,3,-1.659,,,,17.5,15.91,2026-06,-4.196
+BTC,Nov 2024-Nov 2026 (Polymarket period),Trending down,"against trend, <= 14 days",39,10,3,12.48,,,,2.564,15.12,2025-11,6.689
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,all,941,91,14,5.403,2.113,2.557,158.7,15.94,21.44,2026-09,-6.539
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,with trend,470,91,14,1.198,3.976,0.3014,49.66,20.85,22.15,2026-09,-12.62
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,against trend,471,91,14,9.598,3.665,2.619,44.54,11.04,20.73,2026-04,-8.608
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,<= 7 days,253,26,7,5.762,1.134,5.082,228.9,4.743,10.56,2026-04,0.8283
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,<= 14 days,457,44,10,6.954,1.051,6.616,390.4,7.44,14.46,2026-06,2.14
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,> 14 days,484,47,6,3.938,3.897,1.011,63.69,23.97,28.03,2026-09,-6.539
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,"with trend, <= 14 days",229,44,10,7.596,2.561,2.966,69.45,7.86,15.53,2026-06,-4.196
+BTC,Nov 2024-Nov 2026 (Polymarket period),Both trends,"against trend, <= 14 days",228,44,10,6.308,1.672,3.773,146,7.018,13.39,2026-04,-8.608
+BTC,Nov 2024-Nov 2026 (Polymarket period),All regimes,all,7692,740,25,2.861,1.407,2.034,455.8,17.85,20.81,2026-08,-15.51
+BTC,Nov 2024-Nov 2026 (Polymarket period),All regimes,<= 7 days,1826,175,25,2.382,1.099,2.167,350.6,6.791,9.221,2025-02,-14.6
+BTC,Nov 2024-Nov 2026 (Polymarket period),All regimes,<= 14 days,3610,346,25,3.251,1.142,2.847,461.2,10.25,13.57,2025-02,-13.1
+BTC,Nov 2024-Nov 2026 (Polymarket period),All regimes,> 14 days,4082,394,24,2.517,1.958,1.285,304.9,24.57,27.21,2026-08,-29.78
+ETH,May 2021-Nov 2026,Trending up,all,5113,489,45,6.975,1.504,4.637,605.4,29.47,36.6,2026-01,-22.17
+ETH,May 2021-Nov 2026,Trending up,with trend,2570,489,45,6.524,3.88,1.682,100.1,30.35,37.03,2024-02,-34.78
+ETH,May 2021-Nov 2026,Trending up,against trend,2543,489,45,7.43,3.485,2.132,101.3,28.59,36.16,2026-01,-71.39
+ETH,May 2021-Nov 2026,Trending up,<= 7 days,1110,108,22,4.282,1.14,3.754,458.6,11.89,16.25,2024-02,-8.63
+ETH,May 2021-Nov 2026,Trending up,<= 14 days,2075,202,26,7.035,1.44,4.886,425.9,16.58,23.72,2024-02,-9.588
+ETH,May 2021-Nov 2026,Trending up,> 14 days,3038,287,38,6.934,2.08,3.333,393.4,38.28,45.39,2024-02,-25.61
+ETH,May 2021-Nov 2026,Trending up,"with trend, <= 14 days",1050,202,26,4.13,3.381,1.222,86,19.9,24.15,2021-07,-28.49
+ETH,May 2021-Nov 2026,Trending up,"against trend, <= 14 days",1025,202,26,10.01,2.416,4.144,130.8,13.17,23.29,2022-02,-33.67
+ETH,May 2021-Nov 2026,Trending down,all,2015,221,28,2.372,1.98,1.198,404.8,37.52,40.05,2026-01,-19.7
+ETH,May 2021-Nov 2026,Trending down,with trend,1008,221,28,0.125,4.998,0.02502,61.76,39.19,39.46,2022-01,-58.71
+ETH,May 2021-Nov 2026,Trending down,against trend,1007,221,28,4.622,5.7,0.8108,50,35.85,40.64,2022-03,-48.62
+ETH,May 2021-Nov 2026,Trending down,<= 7 days,518,57,16,0.7789,1.736,0.4488,279.9,19.69,20.57,2026-01,-19.7
+ETH,May 2021-Nov 2026,Trending down,<= 14 days,993,107,20,3.841,2.025,1.897,277.9,25.08,29.04,2022-01,-22.89
+ETH,May 2021-Nov 2026,Trending down,> 14 days,1022,114,21,0.945,2.804,0.337,257,49.61,50.74,2021-07,-10.59
+ETH,May 2021-Nov 2026,Trending down,"with trend, <= 14 days",498,107,20,4.298,3.635,1.182,79.48,23.69,28.11,2022-01,-66.93
+ETH,May 2021-Nov 2026,Trending down,"against trend, <= 14 days",495,107,20,3.382,3.844,0.8797,83.32,26.46,29.98,2021-07,-52.17
+ETH,May 2021-Nov 2026,Both trends,all,7128,710,56,5.674,1.365,4.155,769.9,31.75,37.57,2026-01,-21.46
+ETH,May 2021-Nov 2026,Both trends,with trend,3578,710,56,4.722,3.012,1.567,168,32.84,37.72,2022-01,-58.71
+ETH,May 2021-Nov 2026,Both trends,against trend,3550,710,56,6.634,2.898,2.289,160,30.65,37.43,2026-01,-50.09
+ETH,May 2021-Nov 2026,Both trends,<= 7 days,1628,165,37,3.167,0.986,3.212,696.4,14.37,17.63,2026-01,-19.7
+ETH,May 2021-Nov 2026,Both trends,<= 14 days,3068,309,42,6.001,1.233,4.868,636.9,19.33,25.44,2022-01,-22.89
+ETH,May 2021-Nov 2026,Both trends,> 14 days,4060,401,50,5.426,1.897,2.861,497.2,41.13,46.74,2024-02,-25.61
+ETH,May 2021-Nov 2026,Both trends,"with trend, <= 14 days",1548,309,42,4.184,2.441,1.714,168.5,21.12,25.42,2022-01,-66.93
+ETH,May 2021-Nov 2026,Both trends,"against trend, <= 14 days",1520,309,42,7.852,2.008,3.911,229.4,17.5,25.47,2022-02,-31.12
+ETH,May 2021-Nov 2026,All regimes,all,20701,2015,67,4.541,1.014,4.478,1292,28.23,32.91,2026-01,-23.34
+ETH,May 2021-Nov 2026,All regimes,<= 7 days,4776,466,67,3.258,0.7196,4.528,1258,12.54,15.88,2026-01,-24.57
+ETH,May 2021-Nov 2026,All regimes,<= 14 days,9488,930,67,4.868,0.8491,5.733,1243,17.86,22.84,2026-01,-23.27
+ETH,May 2021-Nov 2026,All regimes,> 14 days,11213,1085,66,4.264,1.369,3.114,903.7,36.99,41.42,2026-01,-23.39
+ETH,May 2021-Oct 2024 (before smiles),Trending up,all,3360,332,30,8.683,1.966,4.415,366.5,30.86,39.7,2024-02,-11.86
+ETH,May 2021-Oct 2024 (before smiles),Trending up,with trend,1690,332,30,10.34,4.767,2.168,66.42,29.47,39.97,2024-02,-34.78
+ETH,May 2021-Oct 2024 (before smiles),Trending up,against trend,1670,332,30,7.009,4.704,1.49,59.61,32.28,39.44,2022-11,-50.74
+ETH,May 2021-Oct 2024 (before smiles),Trending up,<= 7 days,685,69,12,3.611,1.74,2.075,238.2,14.89,18.59,2024-02,-8.63
+ETH,May 2021-Oct 2024 (before smiles),Trending up,<= 14 days,1334,136,16,6.53,2.151,3.035,220.7,19.72,26.36,2024-02,-9.588
+ETH,May 2021-Oct 2024 (before smiles),Trending up,> 14 days,2026,196,25,10.1,2.38,4.243,295.4,38.2,48.49,2024-02,-25.61
+ETH,May 2021-Oct 2024 (before smiles),Trending up,"with trend, <= 14 days",676,136,16,1.884,4.772,0.3948,50.75,24.7,26.71,2024-11,-29.5
+ETH,May 2021-Oct 2024 (before smiles),Trending up,"against trend, <= 14 days",658,136,16,11.3,3.386,3.338,73.25,14.59,26.01,2022-02,-33.67
+ETH,May 2021-Oct 2024 (before smiles),Trending down,all,1551,174,18,2.078,2.513,0.8269,267.9,40.75,42.99,2022-01,-12.32
+ETH,May 2021-Oct 2024 (before smiles),Trending down,with trend,777,174,18,1.159,6.42,0.1805,39.59,41.18,42.5,2022-01,-58.71
+ETH,May 2021-Oct 2024 (before smiles),Trending down,against trend,774,174,18,3,7.357,0.4078,32.39,40.31,43.48,2022-03,-48.62
+ETH,May 2021-Oct 2024 (before smiles),Trending down,<= 7 days,402,45,10,1.404,1.864,0.7533,254,21.14,22.65,2022-06,-13.93
+ETH,May 2021-Oct 2024 (before smiles),Trending down,<= 14 days,756,83,12,4.503,2.506,1.797,194.1,26.98,31.62,2022-01,-22.89
+ETH,May 2021-Oct 2024 (before smiles),Trending down,> 14 days,795,91,15,-0.2282,3.373,-0.06765,187.5,53.84,53.8,2021-07,-10.59
+ETH,May 2021-Oct 2024 (before smiles),Trending down,"with trend, <= 14 days",379,83,12,3.982,4.622,0.8614,53.87,26.65,30.76,2022-01,-66.93
+ETH,May 2021-Oct 2024 (before smiles),Trending down,"against trend, <= 14 days",377,83,12,5.027,4.548,1.105,62.41,27.32,32.49,2021-07,-52.17
+ETH,May 2021-Oct 2024 (before smiles),Both trends,all,4911,506,35,6.597,1.863,3.54,435.8,33.98,40.74,2022-01,-12.32
+ETH,May 2021-Oct 2024 (before smiles),Both trends,with trend,2467,506,35,7.446,3.652,2.039,117.4,33.16,40.77,2022-01,-58.71
+ETH,May 2021-Oct 2024 (before smiles),Both trends,against trend,2444,506,35,5.739,3.806,1.508,100.8,34.82,40.72,2022-02,-32.58
+ETH,May 2021-Oct 2024 (before smiles),Both trends,<= 7 days,1087,114,21,2.795,1.3,2.149,461.9,17.2,20.09,2022-06,-13.93
+ETH,May 2021-Oct 2024 (before smiles),Both trends,<= 14 days,2090,219,25,5.797,1.719,3.372,369.9,22.34,28.27,2022-01,-22.89
+ETH,May 2021-Oct 2024 (before smiles),Both trends,> 14 days,2821,287,32,7.189,2.469,2.912,299.3,42.61,49.98,2024-02,-25.61
+ETH,May 2021-Oct 2024 (before smiles),Both trends,"with trend, <= 14 days",1055,219,25,2.638,3.299,0.7994,106,25.4,28.17,2022-01,-66.93
+ETH,May 2021-Oct 2024 (before smiles),Both trends,"against trend, <= 14 days",1035,219,25,9.017,2.605,3.461,149.1,19.23,28.37,2022-02,-31.12
+ETH,May 2021-Oct 2024 (before smiles),All regimes,all,12697,1275,43,5.287,1.277,4.139,821.9,29.24,34.67,2024-02,-17.94
+ETH,May 2021-Oct 2024 (before smiles),All regimes,<= 7 days,2889,291,42,3.26,0.6934,4.701,1377,13.88,17.22,2022-06,-9.876
+ETH,May 2021-Oct 2024 (before smiles),All regimes,<= 14 days,5755,584,43,4.987,0.9713,5.134,984.1,19.36,24.45,2024-02,-10.39
+ETH,May 2021-Oct 2024 (before smiles),All regimes,> 14 days,6942,691,42,5.536,1.73,3.2,562.4,37.44,43.14,2024-02,-23.2
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,all,1753,157,16,3.701,1.676,2.209,449.6,26.81,30.65,2026-01,-22.17
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,with trend,880,157,16,-0.797,6.069,-0.1313,38.57,32.05,31.39,2025-05,-32.52
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,against trend,873,157,16,8.236,4.896,1.682,44.37,21.53,29.9,2026-01,-71.39
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,<= 7 days,425,39,10,5.362,0.997,5.378,397.2,7.059,12.49,2025-10,0.04846
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,<= 14 days,741,66,11,7.945,1.239,6.414,413,10.93,18.97,2025-10,0.04846
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,> 14 days,1012,91,13,0.5946,2.385,0.2493,299.2,38.44,39.2,2026-01,-22.17
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,"with trend, <= 14 days",374,66,11,8.189,3.568,2.295,50.83,11.23,19.52,2025-08,-9.145
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,"against trend, <= 14 days",367,66,11,7.695,2.817,2.732,78.28,10.63,18.41,2024-12,-22.82
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,all,464,47,10,3.356,2.177,1.542,261.7,26.72,30.21,2026-01,-19.7
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,with trend,231,47,10,-3.353,4.667,-0.7185,56.58,32.47,29.24,2026-01,-42.56
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,against trend,233,47,10,10.01,4.445,2.252,58.95,21.03,31.18,2025-12,-29.4
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,<= 7 days,116,12,6,-1.387,4.444,-0.3121,35.89,14.66,13.33,2026-01,-19.7
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,<= 14 days,237,24,8,1.731,2.785,0.6214,113.9,18.99,20.82,2026-01,-19.7
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,> 14 days,227,23,6,5.054,3.217,1.571,155.8,34.8,40.03,2026-11,-1.913
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,"with trend, <= 14 days",119,24,8,5.306,5.006,1.06,29.37,14.29,19.68,2026-01,-42.56
+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,"against trend, <= 14 days",118,24,8,-1.874,6.935,-0.2702,21.09,23.73,21.96,2026-02,-21.51
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,all,2217,204,22,3.629,1.407,2.58,635.2,26.79,30.56,2026-01,-21.46
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,with trend,1111,204,22,-1.328,4.84,-0.2744,58.96,32.13,30.94,2025-05,-32.52
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,against trend,1106,204,22,8.609,3.978,2.164,68.52,21.43,30.17,2026-01,-50.09
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,<= 7 days,541,51,16,3.915,1.414,2.768,234.3,8.688,12.67,2026-01,-19.7
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,<= 14 days,978,90,18,6.439,1.297,4.964,416.3,12.88,19.41,2026-01,-19.7
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,> 14 days,1239,114,18,1.411,2.057,0.6863,398.8,37.77,39.35,2026-01,-22.17
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,"with trend, <= 14 days",493,90,18,7.493,2.853,2.626,82.16,11.97,19.56,2026-01,-42.56
+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,"against trend, <= 14 days",485,90,18,5.367,2.997,1.791,81.45,13.81,19.27,2024-12,-22.82
+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,all,8004,740,25,3.357,1.672,2.008,467.4,26.61,30.1,2026-01,-23.34
+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,<= 7 days,1887,175,25,3.255,1.502,2.167,281.4,10.49,13.82,2026-01,-24.57
+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,<= 14 days,3733,346,25,4.685,1.581,2.964,338.9,15.56,20.34,2026-01,-23.27
+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,> 14 days,4271,394,24,2.197,2.221,0.989,345.8,36.27,38.63,2026-01,-23.39
+BTC+ETH,May 2021-Nov 2026,Trending up,all,8736,617,52,7.227,1.611,4.486,488.7,26.52,33.89,2026-01,-22.17
+BTC+ETH,May 2021-Nov 2026,Trending up,with trend,4359,617,52,6.15,3.569,1.723,109.5,28.08,34.38,2024-02,-50.97
+BTC+ETH,May 2021-Nov 2026,Trending up,against trend,4377,617,52,8.299,3.335,2.489,102.5,24.97,33.4,2026-01,-71.39
+BTC+ETH,May 2021-Nov 2026,Trending up,<= 7 days,1978,141,28,4.267,1.507,2.831,268.8,10.92,15.26,2024-02,-15.33
+BTC+ETH,May 2021-Nov 2026,Trending up,<= 14 days,3805,272,34,6.862,1.799,3.815,267.3,15.4,22.37,2024-02,-14.81
+BTC+ETH,May 2021-Nov 2026,Trending up,> 14 days,4931,345,42,7.508,1.903,3.945,436.1,35.1,42.78,2026-01,-22.17
+BTC+ETH,May 2021-Nov 2026,Trending up,"with trend, <= 14 days",1908,272,34,4.647,3.728,1.247,71.18,18.13,22.89,2024-02,-44.78
+BTC+ETH,May 2021-Nov 2026,Trending up,"against trend, <= 14 days",1897,272,34,9.09,2.069,4.393,170.5,12.65,21.84,2022-02,-36.26
+BTC+ETH,May 2021-Nov 2026,Trending down,all,2935,262,31,4.516,2.117,2.133,326.9,33.7,38.36,2023-03,-30.47
+BTC+ETH,May 2021-Nov 2026,Trending down,with trend,1462,262,31,3.18,4.669,0.681,66.33,34.2,37.52,2026-01,-42.56
+BTC+ETH,May 2021-Nov 2026,Trending down,against trend,1473,262,31,5.841,4.921,1.187,61.17,33.2,39.2,2023-03,-80.03
+BTC+ETH,May 2021-Nov 2026,Trending down,<= 7 days,829,71,19,3.078,1.265,2.433,452.8,16.16,19.33,2026-01,-19.7
+BTC+ETH,May 2021-Nov 2026,Trending down,<= 14 days,1469,127,22,6.2,1.85,3.351,293.5,20.83,27.15,2026-01,-19.7
+BTC+ETH,May 2021-Nov 2026,Trending down,> 14 days,1466,135,22,2.828,3.25,0.87,181.9,46.59,49.6,2023-03,-30.47
+BTC+ETH,May 2021-Nov 2026,Trending down,"with trend, <= 14 days",733,127,22,6.442,3.309,1.947,87.45,19.65,26.2,2026-01,-42.56
+BTC+ETH,May 2021-Nov 2026,Trending down,"against trend, <= 14 days",736,127,22,5.959,2.666,2.235,148,22.01,28.1,2021-07,-52.17
+BTC+ETH,May 2021-Nov 2026,Both trends,all,11671,871,61,6.545,1.415,4.627,659,28.33,35.02,2026-01,-21.46
+BTC+ETH,May 2021-Nov 2026,Both trends,with trend,5821,871,61,5.404,2.879,1.877,170,29.62,35.17,2024-02,-50.97
+BTC+ETH,May 2021-Nov 2026,Both trends,against trend,5850,871,61,7.68,2.753,2.79,161.8,27.04,34.86,2026-01,-50.09
+BTC+ETH,May 2021-Nov 2026,Both trends,<= 7 days,2807,209,44,3.916,1.119,3.498,514.2,12.47,16.46,2026-01,-19.7
+BTC+ETH,May 2021-Nov 2026,Both trends,<= 14 days,5274,396,50,6.678,1.419,4.707,448.9,16.91,23.7,2026-01,-19.7
+BTC+ETH,May 2021-Nov 2026,Both trends,> 14 days,6397,475,53,6.435,1.79,3.595,518.4,37.74,44.35,2023-03,-30.47
+BTC+ETH,May 2021-Nov 2026,Both trends,"with trend, <= 14 days",2641,396,50,5.145,2.839,1.812,121.7,18.55,23.81,2024-02,-44.78
+BTC+ETH,May 2021-Nov 2026,Both trends,"against trend, <= 14 days",2633,396,50,8.215,1.653,4.971,300.9,15.27,23.59,2022-02,-34.67
+BTC+ETH,May 2021-Nov 2026,All regimes,all,38349,2015,67,4.423,0.9915,4.461,1259,25.49,30.04,2024-02,-18.91
+BTC+ETH,May 2021-Nov 2026,All regimes,<= 7 days,8861,466,67,3.307,0.7143,4.629,1183,10.89,14.27,2026-01,-17.86
+BTC+ETH,May 2021-Nov 2026,All regimes,<= 14 days,17594,930,67,4.872,0.8196,5.944,1237,15.66,20.63,2026-01,-16.77
+BTC+ETH,May 2021-Nov 2026,All regimes,> 14 days,20755,1085,66,4.042,1.296,3.12,942.8,33.83,38.03,2026-08,-25.49
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,all,6171,432,35,8.482,2.092,4.055,304.9,27.81,36.44,2024-02,-16.49
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,with trend,3074,432,35,8.778,4.529,1.938,70.16,27.88,36.81,2024-02,-50.97
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,against trend,3097,432,35,8.189,4.504,1.818,60.61,27.74,36.07,2022-06,-54.97
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,<= 7 days,1355,96,18,3.626,2.166,1.674,154.4,13.21,16.92,2024-02,-15.33
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,<= 14 days,2686,190,23,6.503,2.54,2.56,153.4,17.83,24.45,2024-02,-14.81
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,> 14 days,3485,242,28,10.01,2.128,4.702,351.9,35.49,45.68,2024-02,-21.68
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,"with trend, <= 14 days",1345,190,23,2.973,5.176,0.5743,42.89,21.78,24.87,2024-02,-44.78
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending up,"against trend, <= 14 days",1341,190,23,10.04,2.777,3.617,104.5,13.87,24.02,2022-02,-36.26
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,all,2342,208,21,4.659,2.642,1.763,223.7,36.12,40.94,2023-03,-30.47
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,with trend,1166,208,21,4.62,5.836,0.7917,44.99,35.33,40.11,2022-01,-39.64
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,against trend,1176,208,21,4.698,6.199,0.7577,41.46,36.9,41.77,2023-03,-80.03
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,<= 7 days,658,57,13,3.804,1.399,2.72,388.3,17.02,20.92,2022-02,-5.612
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,<= 14 days,1153,98,14,7.178,2.211,3.247,217.6,21.94,29.25,2022-01,-8.716
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,> 14 days,1189,110,16,2.216,3.957,0.56,129.9,49.87,52.28,2023-03,-30.47
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,"with trend, <= 14 days",574,98,14,7.242,4.065,1.781,63.25,20.91,28.27,2022-01,-34.37
+BTC+ETH,May 2021-Oct 2024 (before smiles),Trending down,"against trend, <= 14 days",579,98,14,7.116,3.051,2.332,116.4,22.97,30.22,2021-07,-52.17
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,all,8513,632,39,7.43,1.846,4.024,410.5,30.1,37.68,2024-02,-16.49
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,with trend,4240,632,39,7.634,3.567,2.14,115.4,29.93,37.72,2024-02,-50.97
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,against trend,4273,632,39,7.228,3.628,1.992,101.2,30.26,37.64,2024-08,-48.5
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,<= 7 days,2013,150,28,3.684,1.508,2.443,323.6,14.46,18.23,2024-02,-15.33
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,<= 14 days,3839,285,32,6.706,1.931,3.472,271.3,19.07,25.89,2024-02,-14.81
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,> 14 days,4674,347,34,8.026,2.221,3.613,348.1,39.15,47.36,2023-03,-30.47
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,"with trend, <= 14 days",1919,285,32,4.25,3.85,1.104,75.65,21.52,25.89,2024-02,-44.78
+BTC+ETH,May 2021-Oct 2024 (before smiles),Both trends,"against trend, <= 14 days",1920,285,32,9.161,2.125,4.311,197.3,16.61,25.89,2022-02,-34.67
+BTC+ETH,May 2021-Oct 2024 (before smiles),All regimes,all,22653,1275,43,5.329,1.358,3.926,719.2,27.69,33.16,2024-02,-18.91
+BTC+ETH,May 2021-Oct 2024 (before smiles),All regimes,<= 7 days,5148,291,42,3.653,0.8657,4.22,874.4,12.49,16.22,2024-02,-12.49
+BTC+ETH,May 2021-Oct 2024 (before smiles),All regimes,<= 14 days,10251,584,43,5.51,1.085,5.078,768.6,17.6,23.21,2024-02,-13.31
+BTC+ETH,May 2021-Oct 2024 (before smiles),All regimes,> 14 days,12402,691,42,5.18,1.741,2.976,552.2,36.03,41.38,2024-02,-23.78
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,all,2565,185,18,4.206,1.468,2.864,509,23.43,27.76,2026-01,-22.17
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,with trend,1285,185,18,-0.1358,4.976,-0.02729,49.91,28.56,28.56,2025-07,-17.84
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,against trend,1280,185,18,8.565,3.606,2.375,70.87,18.28,26.96,2026-01,-71.39
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,<= 7 days,623,45,10,5.661,0.9044,6.26,441.2,5.939,11.66,2025-10,0.04846
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,<= 14 days,1119,82,12,7.725,0.8368,9.232,805.6,9.562,17.37,2025-10,0.04846
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,> 14 days,1446,103,14,1.483,1.999,0.7416,373.7,34.16,35.8,2026-01,-22.17
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,"with trend, <= 14 days",563,82,12,8.648,2.279,3.795,112.8,9.414,18.15,2025-08,-9.145
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending up,"against trend, <= 14 days",556,82,12,6.791,1.901,3.573,149.8,9.712,16.58,2024-12,-22.82
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,all,593,54,10,3.949,1.598,2.472,424.3,24.11,28.19,2026-01,-19.7
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,with trend,296,54,10,-2.494,4.05,-0.6158,65.26,29.73,27.35,2026-01,-42.56
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,against trend,297,54,10,10.37,3.07,3.378,107.8,18.52,29.02,2025-06,-11.06
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,<= 7 days,171,14,6,0.2857,2.558,0.1117,89.45,12.87,13.22,2026-01,-19.7
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,<= 14 days,316,29,8,2.629,1.551,1.695,316,16.77,19.49,2026-01,-19.7
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,> 14 days,277,25,6,5.455,2.937,1.858,166.3,32.49,38.11,2026-11,-1.913
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,"with trend, <= 14 days",159,29,8,3.554,4.237,0.8387,35.35,15.09,18.73,2026-01,-42.56
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Trending down,"against trend, <= 14 days",157,29,8,1.692,4.982,0.3396,37.05,18.47,20.26,2025-04,-18.4
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,all,3158,239,23,4.158,1.233,3.371,719.5,23.56,27.84,2026-01,-21.46
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,with trend,1581,239,23,-0.5773,4.053,-0.1425,73.36,28.78,28.33,2025-07,-17.84
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,against trend,1577,239,23,8.905,2.974,2.995,106.2,18.33,27.35,2026-01,-50.09
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,<= 7 days,794,59,16,4.504,1.1,4.094,341.6,7.431,12,2026-01,-19.7
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,<= 14 days,1435,111,19,6.603,0.892,7.402,772.2,11.15,17.84,2026-01,-19.7
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,> 14 days,1723,128,19,2.121,1.787,1.187,465.1,33.89,36.17,2026-01,-22.17
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,"with trend, <= 14 days",722,111,19,7.526,1.916,3.929,163.6,10.66,18.28,2026-01,-42.56
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),Both trends,"against trend, <= 14 days",713,111,19,5.668,1.858,3.05,181.8,11.64,17.39,2024-12,-22.82
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,all,15696,740,25,3.114,1.418,2.196,551.4,22.32,25.55,2026-01,-16.11
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,<= 7 days,3713,175,25,2.826,1.229,2.3,351.9,8.672,11.56,2026-01,-17.86
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,<= 14 days,7343,346,25,3.98,1.255,3.172,461.6,12.95,17.01,2026-01,-16.77
+BTC+ETH,Nov 2024-Nov 2026 (Polymarket period),All regimes,> 14 days,8353,394,24,2.353,1.908,1.234,396.7,30.55,33.05,2026-08,-25.49

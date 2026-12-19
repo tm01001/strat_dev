@@ -1,0 +1,19 @@
+coin,regime,subset,price,trades,days,months,pnl_c,se_c,t_stat,ess,hit_pct,premium_c,worst_month,worst_month_pnl_c
+BTC+ETH,Trending up,all,smile (q_lv),2541,183,18,3.624,1.466,2.472,507.8,23.46,27.2,2026-01,-24.08
+BTC+ETH,Trending up,all,flat DVOL (q_flat),2541,183,18,4.21,1.461,2.881,512.3,23.46,27.79,2026-01,-22.17
+BTC+ETH,Trending up,with trend,smile (q_lv),1273,183,18,-0.8301,4.956,-0.1675,50.47,28.44,27.74,2025-07,-18.99
+BTC+ETH,Trending up,with trend,flat DVOL (q_flat),1273,183,18,0.02497,4.972,0.005023,49.81,28.44,28.59,2025-07,-18.85
+BTC+ETH,Trending up,against trend,smile (q_lv),1268,183,18,8.096,3.641,2.223,68.15,18.45,26.67,2026-01,-72.48
+BTC+ETH,Trending up,against trend,flat DVOL (q_flat),1268,183,18,8.412,3.636,2.314,69.7,18.45,26.98,2026-01,-71.39
+BTC+ETH,Trending down,all,smile (q_lv),575,52,10,3.527,1.632,2.161,414.3,24.17,27.83,2026-01,-20.83
+BTC+ETH,Trending down,all,flat DVOL (q_flat),575,52,10,3.947,1.661,2.376,399.4,24.17,28.25,2026-01,-19.7
+BTC+ETH,Trending down,with trend,smile (q_lv),287,52,10,-2.148,4.367,-0.4919,59.6,29.97,27.95,2026-01,-43.49
+BTC+ETH,Trending down,with trend,flat DVOL (q_flat),287,52,10,-2.727,4.142,-0.6585,63.38,29.97,27.36,2026-01,-42.56
+BTC+ETH,Trending down,against trend,smile (q_lv),288,52,10,9.182,2.952,3.111,116,18.4,27.71,2025-06,-11.15
+BTC+ETH,Trending down,against trend,flat DVOL (q_flat),288,52,10,10.6,3.151,3.364,104,18.4,29.13,2025-06,-11.06
+BTC+ETH,Both trends,all,smile (q_lv),3116,235,23,3.606,1.24,2.907,710.6,23.59,27.32,2026-01,-23.15
+BTC+ETH,Both trends,all,flat DVOL (q_flat),3116,235,23,4.162,1.234,3.371,718.8,23.59,27.87,2026-01,-21.46
+BTC+ETH,Both trends,with trend,smile (q_lv),1560,235,23,-1.073,4.077,-0.2631,73.41,28.72,27.78,2025-07,-18.99
+BTC+ETH,Both trends,with trend,flat DVOL (q_flat),1560,235,23,-0.4814,4.063,-0.1185,73.01,28.72,28.36,2025-07,-18.85
+BTC+ETH,Both trends,against trend,smile (q_lv),1556,235,23,8.297,3.018,2.749,101.4,18.44,26.86,2026-01,-51.24
+BTC+ETH,Both trends,against trend,flat DVOL (q_flat),1556,235,23,8.817,3.007,2.932,104.2,18.44,27.38,2026-01,-50.09

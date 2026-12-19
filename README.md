@@ -85,7 +85,13 @@ with `lv_touch.run` on the first Deribit expiry at or after that window end. Hos
 gamma-api.polymarket.com only (Binance's API is geo-blocked from US-hosted runners).
 
 - Settings: `config/monitor.json`. `view_vol_pct` null means the HAR realised-vol forecast; set a number for your own
-  view. `min_edge_c`: a market that passes both hurdles is a best bet only if its view edge is at least this.
+  view. Best bets follow each coin's regime. `best_bet_rules` lists the regimes with their own rule, all `market_edge`
+  (YES bid − taker fee − smile local-vol fair ≥ 1c; no vol view, no wick allowance): Stressed uses it as is
+  (`reports/view_free_rules.md`, id `R3c:stressed`); Trending up and down add `max_days: 14`, the window must end
+  within 14 days (`reports/trend_rules.md`, id `E14:trend`). Post-shock decay and Calm keep the two hurdles, where
+  `min_edge_c` is the minimum view edge. `tested_kinds`: best bets on other ladder kinds (weekly) are flagged as
+  untested. The page's top panel shows each coin's regime, why, the rule in use, that rule's backtest and the $10,000
+  account running exactly the live rules (`monitor.BACKTESTS` and `monitor.BOOKS` say which report table each comes from).
   `max_pde_steps` caps PDE time steps for long windows (300 steps against the uncapped 96 per day moved fair values
   by at most 0.01c on the 18 Dec snapshot).
 - Resolved markets (Gamma `closed`) are dropped. Re-listed markets count from their own start date, as their rules say.
@@ -97,9 +103,33 @@ gamma-api.polymarket.com only (Binance's API is geo-blocked from US-hosted runne
   which the job appends once a day on the first run after 08:00 UTC (it matches the smiles' 08:00 snapshot).
 - Outputs: `latest.json` (everything on the page, plus `changes`: new best bets and regime changes since the previous
   run, for alerts; a best bet is not re-alerted within 24 hours), `regime.json` (400 days of regime features),
-  `history.json` (45 days of per-run summaries), `backtest.json` (summary of `reports/` CSVs).
+  `history.json` (45 days of per-run summaries), `backtest.json` (summary of `reports/` CSVs, including
+  `strategies`: the backtest of each live rule, and `live_book`: the account running them). `latest.json["regime_rules"]` maps every regime to its rule.
 - The workflow reads the previous run's JSON back from the published site instead of committing it every hour, so
   main does not grow by about 300 KB an hour. It commits only `data/live/*.csv`, at most once a day; that commit also
   keeps the repository active, so GitHub does not pause the schedule after 60 quiet days.
 - One-off setup: make the repository public (GitHub Pages on the Free plan needs it), set Settings → Pages → Source to
   "GitHub Actions", and merge to main (schedules run on the default branch only). `tests.yml` runs pytest on every push.
+
+## View-free selling rules (added 19 Dec 2026)
+
+Backtest of selling rules that use no vol forecast, on the Step 4 Polymarket panel, with a $10,000 equity curve per
+rule. Plan fixed before running: `reports/view_free_rules_spec.md`. Results and recommendation:
+`reports/view_free_rules.md` (all tables: `reports/view_free_rules_tables.md`).
+
+    python3 model/deribit_spreads.py                  # Deribit quoted half-spread -> data/derived/deribit_spreads.json
+    python3 model/viewfree_bt.py                      # ask-smile + delta repricing (~25 min) -> reports/vf_*.csv
+    python3 model/viewfree_bt.py --tables-only        # from the saved data/derived/pm_panel_band.parquet (seconds)
+    python3 model/report_vf.py                        # reports/fig_vf_*.png, reports/view_free_rules_tables.md
+
+## Trending-regime rules (added 19 Dec 2026)
+
+Four ideas for best bets on Trending up / Trending down days (sell only against the trend, a higher edge bar with the
+trend, buy YES where the ask is below smile fair, shorter expiries only), backtested on the Polymarket panel with
+$10,000 accounts, plus a five-year BTC/ETH check of their premises at flat DVOL. Plan fixed before running:
+`reports/trend_rules_spec.md`. Results and recommendation: `reports/trend_rules.md` (all tables:
+`reports/trend_rules_tables.md`).
+
+    python3 model/trend_history.py                    # Part B: Deribit bars + DVOL, Binance 1h klines -> reports/trend_hist_*.csv
+    python3 model/trend_bt.py                         # Part A: rules, decision rule, accounts -> reports/trend_*.csv
+    python3 model/report_trend.py                     # reports/fig_trend_*.png, reports/trend_rules_tables.md

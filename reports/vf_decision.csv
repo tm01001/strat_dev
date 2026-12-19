@@ -1,0 +1,21 @@
+rule,regime_filter,label,coins_better,better_in,both_halves_better,min_trades_per_coin,qualifies,pooled_pnl_c,pooled_t
+R1,all,Market hurdle: net > fair,,baseline,,1005,,3.725,1.635
+R1,stressed,Market hurdle: net > fair,2,ETH SOL,True,465,True,5.675,2.867
+R2,all,Ask-smile hurdle: net > fair on Deribit ask vols,2,BTC SOL,False,735,False,3.79,1.652
+R2,stressed,Ask-smile hurdle: net > fair on Deribit ask vols,3,BTC ETH SOL,True,371,True,5.699,2.972
+R3a,all,Edge >= 0.25c,3,BTC ETH SOL,True,790,True,4.478,1.815
+R3a,stressed,Edge >= 0.25c,2,ETH SOL,True,376,True,6.17,2.898
+R3b,all,Edge >= 0.5c,3,BTC ETH SOL,True,627,True,5.006,1.906
+R3b,stressed,Edge >= 0.5c,3,BTC ETH SOL,True,313,True,6.936,3.186
+R3c,all,Edge >= 1c,3,BTC ETH SOL,True,411,True,6.628,2.2
+R3c,stressed,Edge >= 1c,3,BTC ETH SOL,True,202,True,8.69,4.425
+R3d,all,Edge >= 2c,3,BTC ETH SOL,True,187,True,9.128,2.481
+R3d,stressed,Edge >= 2c,3,BTC ETH SOL,True,87,False,11.27,5.316
+R4a,all,Edge >= 10% of fair,1,BTC,False,482,False,3.323,1.79
+R4a,stressed,Edge >= 10% of fair,3,BTC ETH SOL,True,266,True,5.331,3.243
+R4b,all,Edge >= 25% of fair,0,,False,243,False,1.5,0.9014
+R4b,stressed,Edge >= 25% of fair,1,SOL,True,139,False,3.527,4.585
+R4c,all,Edge >= 50% of fair,0,,False,109,False,0.3986,0.2315
+R4c,stressed,Edge >= 50% of fair,1,SOL,False,68,False,2.046,4.218
+R5,all,Market hurdle net of wick allowance,1,BTC,False,676,False,3.653,1.633
+R5,stressed,Market hurdle net of wick allowance,2,ETH SOL,True,339,True,5.317,2.791
