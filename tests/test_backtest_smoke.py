@@ -29,7 +29,7 @@ def test_pipeline_on_synthetic_world():
         for Td in (7, 30, 90):
             T = Td / 365
             smile_rows.append(dict(date=d, window="06-10", expiry=0, T=T, F=1.0, S=1.0, a=sig * sig * T, b=1e-6, rho=0.0, m=0.0, sig=0.1,
-                                   fit="full", day_quality="good"))
+                                   fit="full", rmse_pts=0.5, day_quality="good"))
     sdf = pd.DataFrame(smile_rows)
     specs, skipped = bt.trade_specs("BTC", sdf, m, f, start, end)
     assert len(specs) > 150

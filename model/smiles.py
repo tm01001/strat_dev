@@ -6,15 +6,17 @@ Per coin and day D (snapshot time 08:00 UTC):
      the whole day 00:00-24:00 (the last widening uses trades after 08:00: flagged `window='00-24'`).
   2. Per trade: forward implied from Deribit's own trade iv and price (inverse: p_coin = Black(F,K,T,iv)/F;
      linear SOL_USDC: p_usd = Black(F,K,T,iv)); per expiry F = amount-weighted median over near-ATM trades.
-  3. Drop expiries < 0.95 day, deep-ITM trades (|Black delta| > 0.8), sub-tick prices (premium < 2.5e-4 F), ivs
+  3. Drop expiries < 2 days (with lv_touch's butterfly grid on k in [-2, 2], 1-day slices cannot be fitted: 1% of
+     fits had RMSE > 12 vol pts, nearly all 1-day), deep-ITM trades (|Black delta| > 0.8), sub-tick prices (premium < 2.5e-4 F), ivs
      outside 1-400%, and per-strike outliers (> max(5 vol pts, 3 MAD) from the strike's median).
   4. Size-weight by strike: amount-weighted mean iv per strike; SVI weights sqrt(amount), capped at 4x the mean.
   5. Raw SVI per expiry, same objective as lv_touch.fit_svi (fit error / mean(w)^2 + 1e3 x butterfly penalty
      + 1e3 x Lee-wing penalty), minimised by bounded least squares from several starts (incl. yesterday's fit).
      >= 5 strikes: full SVI; 3-4 strikes: reduced SVI (m = 0, sigma fixed), flagged. Strike points with residual
      > max(3 pts, 4 x RMSE) are dropped and the expiry refitted once.
-  6. Quality per day: number of fitted expiries/strikes, max fit RMSE, wing coverage z = k / (ATM vol sqrt(T)) of the
-     expiry nearest 30 days. 'good': >= 2 full fits, RMSE <= 2.5 pts, z covers [-1, +1]; 'thin': some fit; 'none'.
+  6. Quality per day (day_quality): judged on the 3-120 day expiries. 'good': >= 2 full fits, RMSE <= 2.5 vol pts,
+     the expiry nearest 30 days covers z = k / (ATM vol sqrt(T)) in [-1, +1]; 'thin': >= 1 full fit within 60 days with
+     RMSE <= 5 pts (usable, lower confidence); 'unusable': not traded in the backtests.
 Interpolation: total variance linear in T at fixed k = ln(K/F) between fitted expiries (after enforcing w increasing
 in T on a k grid); before the first / after the last expiry the nearest slice is scaled flat (w ~ T): EXTRAPOLATED.
 
@@ -37,8 +39,9 @@ OUT = os.path.join(ROOT, "data", "smiles")
 H = 3600000
 WINDOWS = {"06-10": [(6, 10)], "00-10": [(0, 6), (6, 10)], "00-24": [(0, 6), (6, 10), (10, 24)]}
 GRID = np.linspace(-2.0, 2.0, 201)
-MIN_T_DAYS, MIN_FULL, MIN_REDUCED = 0.95, 5, 3
-DEFAULT_START = {"BTC": date(2021, 4, 1), "ETH": date(2021, 4, 1), "SOL": date(2022, 1, 1)}
+MIN_T_DAYS, MIN_FULL, MIN_REDUCED, MAX_RMSE_SURFACE = 2.0, 5, 3, 5.0
+# history.deribit.com (free) serves option trades from 2024-11-21 onwards (checked 18 Dec 2026)
+DEFAULT_START = {"BTC": date(2024, 11, 21), "ETH": date(2024, 11, 21), "SOL": date(2024, 11, 21)}
 
 
 # ---------------------------------------------------------------- Black, vectorised
@@ -98,15 +101,16 @@ def fit_svi_ls(k, w_mkt, wts=None, warm=None, reduced=None):
     span = max(0.05, float(k.max() - k.min()))
     lb = [-2.0, 1e-6, -0.995, float(k.min()) - span, 1e-4]
     ub = [wmax * 2 + 1e-3, 5.0, 0.995, float(k.max()) + span, 3.0]
-    starts = [[max(wmin * 0.5, 1e-5), 0.1, r0, 0.0, s0] for r0 in (-0.5, -0.1, 0.3) for s0 in (0.05, 0.2, 0.6)]
-    if warm is not None: starts.insert(0, list(warm))
+    if warm is None:
+        starts = [[max(wmin * 0.5, 1e-5), 0.1, r0, 0.0, s0] for r0 in (-0.5, -0.1, 0.3) for s0 in (0.05, 0.2, 0.6)]
+    else:                                   # warm start (yesterday's fit of the same expiry) plus three generic starts
+        starts = [list(warm)] + [[max(wmin * 0.5, 1e-5), 0.1, r0, 0.0, s0] for r0, s0 in ((-0.5, 0.2), (0.0, 0.05), (-0.1, 0.6))]
     best = None
     for q0 in starts:
         q0 = np.clip(np.asarray(q0, float), np.array(lb) + 1e-9, np.array(ub) - 1e-9)
         try: r = least_squares(fun, q0, bounds=(lb, ub), method="trf", max_nfev=600, x_scale="jac")
         except ValueError: continue
         if best is None or r.cost < best.cost: best = r
-        if warm is not None and best.cost * 2 < 1e-6: break
     return best.x, float(2 * best.cost)
 
 
@@ -135,7 +139,7 @@ def strike_points(trades, t0_ms, unit):
         if g["und"].notna().any():
             F = float(g["und"].dropna().median()); fsrc = "underlying"
         else:
-            near = g[np.abs(np.log(g.K / g.S)) < np.maximum(0.05, 0.6 * g.iv * math.sqrt(T))]
+            near = g[np.abs(np.log(g.K / g.S)) < np.maximum(0.05, 0.6 * g.iv * math.sqrt(T))].nlargest(40, "amount")
             Fs, ws = [], []
             for r in near.itertuples():
                 Fi = implied_forward(r.price, r.K, r.T, r.iv, r.call, unit, r.S)
@@ -198,20 +202,21 @@ def fit_day(pts, warm=None):
                 res = (fitted - ivs) * 100; rmse = float(np.sqrt(np.mean(res ** 2)))
         atm = math.sqrt(max(svi(0.0, p)[0], 1e-10) / T)
         z = k / (atm * math.sqrt(T))
-        but_ok = bool(np.all(density_g(GRID, p) >= -1e-6))
+        kr = max(0.3, 6 * atm * math.sqrt(T)); gk = np.linspace(-kr, kr, 121)
+        g_min = float(np.min(density_g(gk, p))); but_ok = g_min >= -1e-3       # density check on |k| <= max(0.3, 6 sd)
         out.append(dict(expiry=int(exp), T=T, F=float(g.F.iloc[0]), S=float(g.S.iloc[0]), a=p[0], b=p[1], rho=p[2], m=p[3], sig=p[4],
                         fit="full" if full else "reduced", n_strikes=int(len(k)), n_dropped=dropped, n_trades=int(g.n.sum()),
                         amount=float(g.amount.sum()), rmse_pts=rmse, k_min=float(k.min()), k_max=float(k.max()),
-                        z_min=float(z.min()), z_max=float(z.max()), atm_iv=atm * 100, butterfly_ok=but_ok, objective=obj))
+                        z_min=float(z.min()), z_max=float(z.max()), atm_iv=atm * 100, butterfly_ok=but_ok, g_min=g_min, objective=obj))
     return out
 
 
 # ---------------------------------------------------------------- surface / interpolation
 class Surface:
-    """Fitted expiries for one day -> total variance at any (k, T)."""
+    """Fitted expiries for one day -> total variance at any (k, T). Expiries with fit RMSE > 5 vol pts are left out."""
 
     def __init__(self, rows):
-        rows = sorted([r for r in rows if r["fit"] in ("full", "reduced")], key=lambda r: r["T"])
+        rows = sorted([r for r in rows if r["fit"] in ("full", "reduced") and r["rmse_pts"] <= MAX_RMSE_SURFACE], key=lambda r: r["T"])
         # prefer full fits; keep a reduced one only if no full fit lies within 2 days of it
         fulls = [r for r in rows if r["fit"] == "full"]
         keep = list(fulls)
@@ -265,13 +270,17 @@ class Surface:
 
 
 def day_quality(rows):
-    """Day-level quality from per-expiry fit rows."""
-    full = [r for r in rows if r["fit"] == "full"]
-    if not rows: return dict(quality="none", n_expiries=0, n_full=0, n_strikes=0, max_rmse=None, z_min30=None, z_max30=None)
+    """Day-level quality from per-expiry fit rows, judged on the maturities that price month-end touches (3-120 days).
+    good: >= 2 full fits in 3-120 d, all with RMSE <= 2.5 vol pts, and the expiry nearest 30 d covers z in [-1, +1];
+    thin: usable but not good (>= 1 full fit within 60 days, RMSE <= 5 pts); unusable: anything else (not traded)."""
+    if not rows: return dict(quality="unusable", n_expiries=0, n_full=0, n_strikes=0, max_rmse=None, z_min30=None, z_max30=None)
+    rel = [r for r in rows if 3 <= r["T"] * 365 <= 120 and r["fit"] == "full"]
     near = min(rows, key=lambda r: abs(r["T"] * 365 - 30))
-    good = (len(full) >= 2 and max(r["rmse_pts"] for r in full) <= 2.5 and near["z_min"] <= -1 and near["z_max"] >= 1)
-    return dict(quality="good" if good else "thin", n_expiries=len(rows), n_full=len(full), n_strikes=int(sum(r["n_strikes"] for r in rows)),
-                max_rmse=float(max(r["rmse_pts"] for r in rows)), z_min30=near["z_min"], z_max30=near["z_max"])
+    full60 = [r for r in rows if r["fit"] == "full" and r["T"] * 365 <= 60 and r["rmse_pts"] <= 5]
+    good = (len(rel) >= 2 and max(r["rmse_pts"] for r in rel) <= 2.5 and near["z_min"] <= -1 and near["z_max"] >= 1)
+    q = "good" if good else "thin" if full60 else "unusable"
+    return dict(quality=q, n_expiries=len(rows), n_full=sum(r["fit"] == "full" for r in rows), n_strikes=int(sum(r["n_strikes"] for r in rows)),
+                max_rmse=float(max(r["rmse_pts"] for r in rel)) if rel else None, z_min30=near["z_min"], z_max30=near["z_max"])
 
 
 # ---------------------------------------------------------------- pipeline
@@ -307,8 +316,29 @@ def fetch(coin, start, end, log_every=30):
     return wins
 
 
+CHUNK_VERSION = "v3"     # bump when the fit changes, so cached chunks are recomputed
+
+
+def _chunk_cache(coin, days):
+    return os.path.join(ROOT, "data", "raw", "smile_chunks", coin, f"{CHUNK_VERSION}_{days[0]}_{days[-1]}.pkl")
+
+
 def _fit_chunk(args):
+    """Fit a run of consecutive days (warm-starting each day from the previous one). Cached under data/raw/ so an
+    interrupted run resumes where it stopped."""
+    import pickle
     coin, days, unit = args
+    cp = _chunk_cache(coin, days)
+    if os.path.exists(cp):
+        with open(cp, "rb") as fh: return pickle.load(fh)
+    res = _fit_chunk_compute(coin, days, unit)
+    os.makedirs(os.path.dirname(cp), exist_ok=True)
+    with open(cp + ".tmp", "wb") as fh: pickle.dump(res, fh)
+    os.replace(cp + ".tmp", cp)
+    return res
+
+
+def _fit_chunk_compute(coin, days, unit):
     rows, prow, warm = [], [], {}
     for d in days:
         win, pts = choose_window(coin, d, unit)

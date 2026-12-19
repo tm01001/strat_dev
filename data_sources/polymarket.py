@@ -2,8 +2,9 @@
 
 Discovery of "What price will Bitcoin/Ethereum/Solana hit ..." ladders: candidate slugs per month/year, plus Gamma's
 public search; every hit is re-read by slug so all markets come with clobTokenIds, outcomes and resolution.
-Price history: GET clob /prices-history?market=<YES token id>; resolved markets sometimes return an empty history for
-interval=max, so several parameter sets are tried in order and the one that worked is recorded.
+Price history: the CLOB /prices-history endpoint now answers 410 "retired"; its replacement is data-api
+/v2/prices-history?tokenId=<YES token>&start=<epoch s>&end=<epoch s>&bucketSeconds=3600 (span <= 15 days, so long
+windows are chunked), or &interval=max for 12-hour buckets. The method that worked is recorded per market.
 """
 import json, re
 from datetime import date, datetime, timedelta, timezone
@@ -11,6 +12,8 @@ import requests
 from .http import Client, cache_path, load_cached, save_cached, key_of
 
 GAMMA, CLOB = "https://gamma-api.polymarket.com", "https://clob.polymarket.com"
+# CLOB /prices-history was retired (HTTP 410, Dec 2026); its replacement is data-api /v2/prices-history
+PRICES_URLS = ["https://data-api.polymarket.com/v2/prices-history", "https://clob.polymarket.com/prices-history"]
 NAMES = {"BTC": "bitcoin", "ETH": "ethereum", "SOL": "solana"}
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 TITLE = re.compile(r"what price will (bitcoin|ethereum|solana|btc|eth|sol) (?:hit|reach)", re.I)
@@ -66,30 +69,36 @@ def search(query, pages=5):
     return slugs
 
 
+MON = "|".join(MONTHS)
+RX_MONTHLY = re.compile(rf"^what price will (bitcoin|ethereum|solana) hit in ({MON})(?: (20\d\d))?\??$")
+RX_YEARLY = re.compile(r"^what price will (bitcoin|ethereum|solana) hit (?:in|before) (20\d\d)\??$")
+RX_BYDATE = re.compile(rf"^what price will (bitcoin|ethereum|solana) hit by ({MON}) (\d{{1,2}})(?:, (20\d\d))?\??$")
+
+
 def classify(ev):
-    t = (ev.get("title") or "").lower()
-    if not TITLE.search(t): return None
-    if any(mn in t for mn in MONTHS): return "monthly"
-    if re.search(r"\b(20\d\d)\b", t) or "before" in t: return "yearly"
-    if "week" in t or "today" in t: return None
+    """'monthly', 'yearly', 'by-date' (e.g. 'by March 31', a multi-month ladder) or None (weekly/daily/other)."""
+    t = (ev.get("title") or "").lower().strip()
+    if RX_MONTHLY.match(t): return "monthly"
+    if RX_YEARLY.match(t): return "yearly"
+    if RX_BYDATE.match(t): return "by-date"
     return None
 
 
 def discover(coin, start, end):
-    """All monthly/yearly 'What price will <coin> hit' events touching [start, end]. Returns (events, log)."""
-    seen, out, log = set(), [], dict(slug_hits=0, search_hits=0, searched=0)
+    """All monthly / yearly / by-date 'What price will <coin> hit' events touching [start, end]. Returns (events, log)."""
+    seen, out, log = set(), [], dict(slug_hits=0, search_hits=0, search_results=0)
+    def add(ev, how):
+        if ev and ev.get("slug") not in seen and classify(ev) and NAMES[coin] in (ev.get("title") or "").lower():
+            seen.add(ev["slug"]); out.append(ev); log[how] += 1
     for slug, kind in candidate_slugs(coin, start, end):
-        ev = event_by_slug(slug)
-        if ev and ev.get("slug") not in seen and classify(ev):
-            seen.add(ev["slug"]); out.append(ev); log["slug_hits"] += 1
+        add(event_by_slug(slug), "slug_hits")
     full = {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana"}[coin]
-    for q in (f"What price will {full} hit", f"what price will {full.lower()} hit in"):
-        for slug in search(q):
-            log["searched"] += 1
-            if slug in seen: continue
-            ev = event_by_slug(slug)
-            if ev and classify(ev) and NAMES[coin] in (ev.get("title") or "").lower():
-                seen.add(slug); out.append(ev); log["search_hits"] += 1
+    queries = [(f"What price will {full} hit", 20)] + [(f"What price will {full} hit in {m.title()}", 2) for m in MONTHS]
+    for q, pages in queries:
+        for slug in search(q, pages):
+            log["search_results"] += 1
+            if slug not in seen and slug.startswith(f"what-price-will-{NAMES[coin]}-hit"):
+                add(event_by_slug(slug), "search_hits")
     return out, log
 
 
@@ -131,34 +140,45 @@ def yes_token(m):
     return str(toks[i]), str(toks[1 - i]) if len(toks) > 1 else None
 
 
-def price_history(token, start_ts, end_ts):
-    """[(t, p)] for a YES token. Tries several parameter sets; returns (points, method)."""
-    p = cache_path("polymarket", "prices", f"{token[:24]}_{key_of(token)}.json")
+PRICES_V2 = PRICES_URLS[0]
+
+
+def _v2(params):
+    out, cursor = [], None
+    while True:
+        q = dict(params, **({"cursor": cursor} if cursor else {}))
+        res = _c.get(PRICES_V2, params=q)
+        out += [(int(x["timestamp"]), float(x["price"])) for x in res.get("data", []) if x.get("resolution_seconds")]
+        pg = res.get("pagination") or {}
+        if not pg.get("has_more") or not pg.get("next_cursor"): return out
+        cursor = pg["next_cursor"]
+
+
+def price_history(token, start_ts, end_ts, hourly=True):
+    """[(t, p)] YES-price history from data-api /v2/prices-history (timestamps are point-in-time: checked that the
+    12 h series equals the hourly series at the same timestamps). hourly=True: bucketSeconds=3600 over 15-day
+    start/end chunks (the API's maximum span); falls back to interval=max (12 h buckets). Points flagged
+    resolution_seconds=0 (a terminal sentinel at price 0) are dropped. Returns (points, method)."""
+    p = cache_path("polymarket", "prices_v2", f"{token[:24]}_{key_of(token, hourly)}.json")
     got = load_cached(p)
     if got is not None: return [tuple(x) for x in got["h"]], got["method"]
-    attempts = [("interval=max&fidelity=60", dict(interval="max", fidelity=60)),
-                ("startTs/endTs&fidelity=60", dict(startTs=int(start_ts), endTs=int(end_ts), fidelity=60)),
-                ("interval=max&fidelity=720", dict(interval="max", fidelity=720)),
-                ("startTs/endTs&fidelity=720", dict(startTs=int(start_ts), endTs=int(end_ts), fidelity=720)),
-                ("interval=max&fidelity=1440", dict(interval="max", fidelity=1440))]
     hist, method = [], "none"
-    for name, params in attempts:
+    if hourly:
+        t = int(start_ts)
         try:
-            res = _c.get(f"{CLOB}/prices-history", params=dict(market=token, **params))
+            while t < end_ts:
+                e = min(int(end_ts), t + 15 * 86400 - 1)
+                hist += _v2(dict(tokenId=token, start=t, end=e, bucketSeconds=3600))
+                t = e + 1
+            method = "data-api v2 start/end 15-day chunks, bucketSeconds=3600"
         except requests.HTTPError:
-            continue
-        h = res.get("history") or []
-        if h:
-            hist, method = [(int(x["t"]), float(x["p"])) for x in h], name; break
-    if not hist:                                    # last resort: 7-day chunks at hourly fidelity
-        t = int(start_ts); chunk = []
-        while t < end_ts:
-            try:
-                res = _c.get(f"{CLOB}/prices-history", params=dict(market=token, startTs=t, endTs=min(int(end_ts), t + 7 * 86400), fidelity=60))
-                chunk += [(int(x["t"]), float(x["p"])) for x in (res.get("history") or [])]
-            except requests.HTTPError:
-                pass
-            t += 7 * 86400
-        if chunk: hist, method = sorted(set(chunk)), "7-day chunks startTs/endTs&fidelity=60"
+            hist = []
+    if not hist:
+        try:
+            hist = [x for x in _v2(dict(tokenId=token, interval="max")) if start_ts <= x[0] <= end_ts]
+            method = "data-api v2 interval=max (12 h buckets)"
+        except requests.HTTPError:
+            hist = []
+    hist = sorted(set(hist)); method = method if hist else "none"
     if end_ts < datetime.now(timezone.utc).timestamp() - 86400: save_cached(p, dict(h=hist, method=method))
     return hist, method

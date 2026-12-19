@@ -3,15 +3,16 @@ polymarket_bt.py - Step 4: backtest selling Polymarket touch markets at their hi
 prices with the Step 3 smile fair value.
 
 Markets: every monthly and yearly "What price will Bitcoin/Ethereum/Solana hit" event found via Gamma (slugs + search).
-Window: monthly = 00:00 ET on the 1st to 23:59:59 ET on the last day; yearly = 1 Jan to 31 Dec 23:59:59 ET; a market
-listed after its event started counts from its own startDate.
-Daily panel at 08:00 UTC: YES price = last CLOB price-history point at or before 08:00 (max 6 h stale at hourly
-fidelity, 26 h at 12 h / daily fidelity), treated as the mid. Days after the level was already touched (Binance 1-minute
+Window: monthly = 00:00 ET on the 1st to 23:59:59 ET on the last day; yearly = 1 Jan to 31 Dec 23:59:59 ET; by-date
+ladders ("by March 31") = event start to 23:59:59 ET on that date; a market listed after its event started (e.g.
+"hit $X again") counts from its own startDate.
+Daily panel at 08:00 UTC: YES price = last data-api price-history point at or before 08:00 (hourly buckets for monthly
+ladders, max 6 h stale; 12 h buckets for yearly / by-date ladders, i.e. the 00:00 UTC point), treated as the mid. Days after the level was already touched (Binance 1-minute
 data since the window start) are dropped: the market is then resolved in substance.
 Trades: sell YES (buy NO) at mid - half-spread, half-spread 0.5c and 1c; fee 0.01 x p x (1 - p); settle on Polymarket's
 actual resolution. P&L per $1 payout.
 Fair value: lv_touch PDE on the day's Deribit smile interpolated to the market's window end (monthly: every day;
-yearly: Mondays only, to bound compute). Rich/cheap = Polymarket mid - smile fair.
+yearly and by-date: Mondays only, to bound compute). Rich/cheap = Polymarket mid - smile fair.
 
 Usage: python3 model/polymarket_bt.py [BTC ETH SOL] [--start 2024-01-01] [--end ...]
 """
@@ -52,6 +53,13 @@ def event_window(ev, kind):
         y = int(ym.group(1)) if ym else (ref.year if ref.month >= mon else ref.year - 1)
         d = date(y, mon, 1)
         return month_start_et(d), month_end_et(d)
+    if kind == "by-date":
+        mt = pmapi.RX_BYDATE.match(title.strip())
+        mon, day_ = MONTHS.index(mt.group(2)) + 1, int(mt.group(3))
+        ref = (end - timedelta(seconds=1)).astimezone(ET) if end else datetime.now(ET)
+        y = int(mt.group(4)) if mt.group(4) else ref.year
+        we = datetime(y, mon, day_, 23, 59, 59, tzinfo=ET).astimezone(UTC)
+        return (start_ev or we - timedelta(days=90)), we
     ym = re.search(r"before (20\d\d)", title)
     y = int(ym.group(1)) - 1 if ym else int(re.search(r"\b(20\d\d)\b", title).group(1))
     ws = datetime(y, 1, 1, tzinfo=ET).astimezone(UTC)
@@ -83,13 +91,14 @@ def build_markets(coins, start, end):
 
 
 def fetch_histories(mk):
-    out, methods = {}, Counter()
+    out, methods, mlist = {}, Counter(), []
     for r in mk.itertuples():
         s = datetime.fromisoformat(r.window_start).timestamp() - 2 * 86400
         e = datetime.fromisoformat(r.window_end).timestamp() + 86400
-        h, meth = pmapi.price_history(r.yes_token, s, e)
-        out[r.yes_token] = h; methods[meth] += 1
-    return out, methods
+        h, meth = pmapi.price_history(r.yes_token, s, e, hourly=(r.kind == "monthly"))
+        out[r.yes_token] = h; methods[meth] += 1; mlist.append(meth)
+        if len(mlist) % 100 == 0: print("price histories", len(mlist), "/", len(mk), dict(methods), flush=True)
+    return out, methods, mlist
 
 
 def price_at(hist, t, stale):
@@ -105,7 +114,7 @@ def build_panel(mk, hists, methods_by_token, minutes, regimes):
     for r in mk.itertuples():
         h = sorted(hists.get(r.yes_token) or [])
         if not h: continue
-        stale = 6 * 3600 if "fidelity=60" in methods_by_token.get(r.yes_token, "fidelity=60") else 26 * 3600
+        stale = 6 * 3600 if "3600" in methods_by_token.get(r.yes_token, "3600") else 13 * 3600
         m = minutes.get(r.coin); reg = regimes.get(r.coin, {})
         ws, we = datetime.fromisoformat(r.window_start), datetime.fromisoformat(r.window_end)
         up = r.side == "reach"; B = r.level
@@ -147,7 +156,7 @@ def add_fair(panel, workers=4):
         sel = g[(g.kind == "monthly") | g.monday]
         for (d, we, S0), x in sel.groupby(["date", "window_end", "S0"]):
             rows = by_date.get(d)
-            if not rows or not any(r["fit"] == "full" for r in rows): continue
+            if not rows or rows[0]["day_quality"] == "unusable" or not any(r["fit"] == "full" for r in rows): continue
             T = (datetime.fromisoformat(we) - t0_utc(date.fromisoformat(d))).total_seconds() / YEAR
             lv = list({(i, B, sd == "Reach") for i, B, sd in zip(x.index, x.B, x.side)})
             specs.append(dict(smile=rows, T=T, S0=S0, levels=lv))
@@ -210,11 +219,8 @@ def main(coins, start, end, workers=4):
     os.makedirs(DERIVED, exist_ok=True)
     mk.to_parquet(os.path.join(DERIVED, "pm_markets.parquet"), index=False)
     print("markets", len(mk), mk.groupby(["coin", "kind"]).size().to_dict(), logs, flush=True)
-    hists, methods = fetch_histories(mk)
-    tok_method = {}
-    for r in mk.itertuples():
-        got = pmapi.load_cached(pmapi.cache_path("polymarket", "prices", f"{r.yes_token[:24]}_{pmapi.key_of(r.yes_token)}.json"))
-        tok_method[r.yes_token] = got["method"] if got else "unknown"
+    hists, methods, methods_list = fetch_histories(mk)
+    tok_method = {r.yes_token: m for r, m in zip(mk.itertuples(), methods_list)}
     print("price-history methods", dict(methods), flush=True)
     minutes, regimes = {}, {}
     for coin in coins:

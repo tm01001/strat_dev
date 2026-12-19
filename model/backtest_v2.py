@@ -74,7 +74,7 @@ def trade_specs(coin, smiles_df, minutes, f, start, end, min_cov=0.98):
         ds = d.isoformat(); d0 = d; d += timedelta(days=1)
         rows = by_date.get(ds)
         if not rows: skip("no smile"); continue
-        if not any(r["fit"] == "full" for r in rows): skip("no full SVI fit"); continue
+        if rows[0]["day_quality"] == "unusable" or not any(r["fit"] == "full" for r in rows): skip("smile unusable"); continue
         i = idx.get(d0 - timedelta(days=1))
         if i is None or f["REG"][i] is None: skip("no regime"); continue
         t0 = to_ms(t0_utc(d0)); t1 = to_ms(month_end_et(d0))

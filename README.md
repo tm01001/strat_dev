@@ -32,3 +32,31 @@ Live (needs internet):
 - The ETH and SOL Polymarket slugs in `fetch_live` are assumed by analogy with the Bitcoin ones; check them on first run.
 - Daily bars (`eth_w3.py`, `sol_bars.py`, `eth_dvol.py`) cover 31 Dec 2025 to 18 Dec 2026 only; the data layer should
   pull longer history.
+
+## Backtest v2 pipeline (added 19 Dec 2026)
+
+Historical smiles from Deribit trades, month-end touches priced on the smile, Binance settlement, real Polymarket
+prices. Read-only public data; every download is cached under `data/raw/` (gitignored), so reruns don't refetch.
+Results: `reports/backtest_v2.md` (findings, method, caveats), CSVs and PNGs in `reports/`.
+
+    python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+    # Step 1: Deribit option trades -> daily SVI smiles (data/smiles/<COIN>.parquet, + _points.parquet)
+    for c in BTC ETH SOL; do python3 model/smiles.py fetch $c; python3 model/smiles.py fit $c; done
+    # Steps 2-3: Binance 1-minute klines, Deribit perp bars + DVOL, regime backtest v2
+    python3 model/backtest_v2.py BTC ETH SOL            # -> data/derived/*_touches_v2.parquet, reports/v2_*.csv
+    # Step 4: Polymarket monthly/yearly ladders (Gamma) + price history (data-api), rich/cheap vs smile
+    python3 model/polymarket_bt.py BTC ETH SOL          # -> data/derived/pm_*.parquet, reports/pm_*.csv
+    # Step 5: charts and generated tables
+    python3 model/report_v2.py                          # -> reports/fig_*.png, reports/backtest_v2_tables.md
+    python3 -m pytest -q tests
+
+Hosts used (allow them in the sandbox): www.deribit.com, history.deribit.com, data.binance.vision,
+gamma-api.polymarket.com, data-api.polymarket.com (Polymarket moved price history there from clob.polymarket.com).
+
+- `data_sources/` - throttled, retrying, cached clients: `deribit.py`, `binance.py`, `polymarket.py`.
+- `model/smiles.py` - per day at 08:00 UTC: trades 06-10 UTC (widened to 00-10, then 00-24 if sparse), forward implied
+  from trade price + iv, deep-ITM / sub-tick / outlier filters, size-weighted strike points, SVI per expiry (lv_touch's
+  objective, bounded least squares), quality flag (good / thin / unusable), total-variance interpolation in maturity.
+- `model/touchlib.py` - ET month-end windows, Polymarket-style levels, Binance settlement, local-vol and flat-vol touches.
+- `model/backtest_v2.py` - Step 3; `model/polymarket_bt.py` - Step 4; `model/report_v2.py` - Step 5.
+- Free Deribit trade history (history.deribit.com) starts 21 Nov 2024, so smiles cover 21 Nov 2024 - 17 Dec 2026.

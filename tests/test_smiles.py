@@ -65,7 +65,7 @@ def test_surface_interpolation_and_extrapolation():
     T1, T2 = 7 / 365, 35 / 365
     p1 = np.array([0.04 ** 2, 0.02, -0.2, 0.0, 0.1]); p1[0] = 0.6 ** 2 * T1
     p2 = np.array([0.55 ** 2 * T2, 0.06, -0.2, 0.0, 0.2])
-    rows = [dict(T=T, a=p[0], b=p[1], rho=p[2], m=p[3], sig=p[4], fit="full") for T, p in ((T1, p1), (T2, p2))]
+    rows = [dict(T=T, a=p[0], b=p[1], rho=p[2], m=p[3], sig=p[4], fit="full", rmse_pts=0.5) for T, p in ((T1, p1), (T2, p2))]
     s = sm.Surface(rows)
     k = np.array([-0.1, 0.0, 0.1])
     w_mid, how = s.w(k, 21 / 365)
