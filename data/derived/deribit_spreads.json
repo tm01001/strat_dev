@@ -1,0 +1,37 @@
+{
+ "asof_utc": "2026-12-19T19:02Z",
+ "definition": "relative half-spread h = (ask - bid) / 2 / vega / mark iv; ask smile = mid smile x (1 + h)",
+ "filters": "expiries 2-45 days, |delta| <= 0.8, premium >= 0.00025 x forward",
+ "coins": {
+  "BTC": {
+   "quoted_live": 0.014803336594034277,
+   "quoted_live_n": 235,
+   "quoted_snapshot": 0.01240154338245379,
+   "quoted_snapshot_n": 21,
+   "snapshot_asof_utc": "2026-12-18T14:03:00Z",
+   "trades_effective": 0.0010703991657071738,
+   "trades_days": "2026-12-08 to 2026-12-17",
+   "h_used": 0.014803336594034277
+  },
+  "ETH": {
+   "quoted_live": 0.01657765241207853,
+   "quoted_live_n": 210,
+   "quoted_snapshot": 0.013137118295008247,
+   "quoted_snapshot_n": 17,
+   "snapshot_asof_utc": "2026-12-18T19:34:00Z",
+   "trades_effective": 0.0044905378841489435,
+   "trades_days": "2026-12-08 to 2026-12-17",
+   "h_used": 0.01657765241207853
+  },
+  "SOL": {
+   "quoted_live": 0.011722010421010579,
+   "quoted_live_n": 154,
+   "quoted_snapshot": 0.009556617548391983,
+   "quoted_snapshot_n": 7,
+   "snapshot_asof_utc": "2026-12-18T19:34:00Z",
+   "trades_effective": 0.005515724891434198,
+   "trades_days": "2026-12-08 to 2026-12-17",
+   "h_used": 0.011722010421010579
+  }
+ }
+}
