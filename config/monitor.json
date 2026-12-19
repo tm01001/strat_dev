@@ -1,11 +1,12 @@
 {
-  "_doc": "Settings for model/monitor.py (hourly live monitor). view_vol_pct: your realised-vol view per coin in vol points; null = the HAR realised-vol forecast from Deribit perp daily bars (regime_core). wick_pct: allowance for Binance-vs-Deribit wicks, % of spot, applied through the market's 1% delta. kinds: which Polymarket ladders to price. min_edge_c: a market that passes both hurdles is a best bet (and alerted) only if its view edge is at least this many cents.",
+  "_doc": "Settings for model/monitor.py (hourly live monitor). view_vol_pct: your realised-vol view per coin in vol points; null = the HAR realised-vol forecast from Deribit perp daily bars (regime_core). wick_pct: allowance for Binance-vs-Deribit wicks, % of spot, applied through the market's 1% delta. kinds: which Polymarket ladders to price. min_edge_c: a market that passes both hurdles is a best bet (and alerted) only if its view edge is at least this many cents. best_bet_rules: per regime, how best bets are chosen. rule 'market_edge': YES bid - taker fee - smile local-vol fair >= min_edge_c, with no vol view and no wick allowance (picked by reports/view_free_rules.md, backtested for Stressed only). backtest: the rule's id in reports/vf_by_rule.csv (rule:regime filter), shown on the page. Regimes not listed keep the two hurdles and min_edge_c.",
   "coins": ["BTC", "ETH", "SOL"],
   "kinds": ["weekly", "monthly", "yearly", "by-date"],
   "view_vol_pct": {"BTC": null, "ETH": null, "SOL": null},
   "wick_pct": {"BTC": 0.2, "ETH": 0.3, "SOL": 0.5},
   "taker_fee_rate": 0.01,
   "min_edge_c": 0.25,
+  "best_bet_rules": {"Stressed": {"rule": "market_edge", "min_edge_c": 1.0, "backtest": "R3c:stressed"}},
   "min_otm_quotes": 8,
   "max_pde_steps": 2000,
   "history_days": 45

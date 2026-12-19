@@ -12,7 +12,7 @@
 <header class="top">
   <h1>Crypto touch monitor</h1>
   <p class="sub">Polymarket “What price will Bitcoin / Ethereum / Solana hit” ladders, priced off Deribit's option smile.
-    Selling YES (buying NO) is flagged when a market clears both hurdles.</p>
+    Selling YES (buying NO) is flagged by a rule that depends on each coin's vol regime.</p>
   <p class="sub small" id="asof">Loading…</p>
   <div id="notices"></div>
 </header>
@@ -33,8 +33,11 @@
   </div>
 
   <section id="overview" aria-labelledby="h-overview">
-    <h2 id="h-overview">Now <span class="tag">reported + derived</span></h2>
+    <h2 id="h-overview">Regime and strategy now <span class="tag">derived</span></h2>
+    <p class="sub small">Each coin's regime is set once a day from its last Deribit daily bar (bars close at 08:00 UTC).
+      The regime decides which selling rule the page uses for that coin.</p>
     <div class="grid" id="coin-cards"></div>
+    <div class="card" id="strategy-map"></div>
   </section>
 
   <section id="best" aria-labelledby="h-best">
