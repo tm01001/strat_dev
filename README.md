@@ -119,3 +119,14 @@ rule. Plan fixed before running: `reports/view_free_rules_spec.md`. Results and 
     python3 model/viewfree_bt.py                      # ask-smile + delta repricing (~25 min) -> reports/vf_*.csv
     python3 model/viewfree_bt.py --tables-only        # from the saved data/derived/pm_panel_band.parquet (seconds)
     python3 model/report_vf.py                        # reports/fig_vf_*.png, reports/view_free_rules_tables.md
+
+## Stressed-regime definitions (added 19 Dec 2026)
+
+Tests alternative definitions of the Stressed regime (inverted Deribit term structure, implied vol high in its
+90-day range, a recent large move, and combinations with HAR) against today's (HAR above implied or RV7/RV30 > 1.3),
+all with the R3c selling rule. Plan fixed before running: `reports/stress_defs_spec.md`. Results:
+`reports/stress_defs.md` (all tables: `reports/stress_defs_tables.md`). Needs `data/derived/pm_panel_band.parquet`.
+
+    python3 model/stress_defs_bt.py --overlap-only    # signals + overlap tables only (no P&L) -> reports/sd_overlap_*.csv
+    python3 model/stress_defs_bt.py                   # every definition, $10,000 accounts, bootstrap -> reports/sd_*.csv (~10 s)
+    python3 model/report_sd.py                        # reports/fig_sd_*.png, reports/stress_defs_tables.md
