@@ -1,0 +1,93 @@
+coin,kind,half_spread_c,regime,trades,markets,windows,pnl_c,se_c,t_stat,ess,hit_pct,mid_c,worst_window,worst_window_pnl_c
+BTC,by-date,0.5,Calm,38,5,1,26.66,,,,0,27.3,what-price-will-bitcoin-hit-by-march-31,26.66
+BTC,by-date,0.5,Post-shock decay,4,4,1,28.08,,,,0,28.75,what-price-will-bitcoin-hit-by-march-31,28.08
+BTC,by-date,0.5,Trending up,5,5,1,51,,,,0,51.65,what-price-will-bitcoin-hit-by-march-31,51
+BTC,by-date,0.5,Stressed,27,10,1,12.94,,,,0,13.53,what-price-will-bitcoin-hit-by-march-31,12.94
+BTC,by-date,0.5,All,74,10,1,23.37,,,,0,24,what-price-will-bitcoin-hit-by-march-31,23.37
+BTC,by-date,1,Calm,36,5,1,26.36,,,,0,27.5,what-price-will-bitcoin-hit-by-march-31,26.36
+BTC,by-date,1,Post-shock decay,4,4,1,27.58,,,,0,28.75,what-price-will-bitcoin-hit-by-march-31,27.58
+BTC,by-date,1,Trending up,5,5,1,50.5,,,,0,51.65,what-price-will-bitcoin-hit-by-march-31,50.5
+BTC,by-date,1,Stressed,15,8,1,17.03,,,,0,18.13,what-price-will-bitcoin-hit-by-march-31,17.03
+BTC,by-date,1,All,60,8,1,26.12,,,,0,27.25,what-price-will-bitcoin-hit-by-march-31,26.12
+BTC,monthly,0.5,Calm,984,221,21,3.817,2.441,1.564,102.6,9.35,13.74,what-price-will-bitcoin-hit-in-august-2026,-54.72
+BTC,monthly,0.5,Post-shock decay,75,30,6,-1.876,4.007,-0.4682,37.1,20,18.72,what-price-will-bitcoin-hit-in-march-2026,-12.22
+BTC,monthly,0.5,Trending up,158,58,10,2.015,3.339,0.6035,47.44,12.66,15.25,what-price-will-bitcoin-hit-in-september-2026,-21.84
+BTC,monthly,0.5,Trending down,34,20,2,9.677,,,,0,10.25,what-price-will-bitcoin-hit-in-february-2026,6.797
+BTC,monthly,0.5,Stressed,769,178,19,2.315,3.067,0.7549,78.25,10.14,13.04,what-price-will-bitcoin-hit-in-january-2026,-46.41
+BTC,monthly,0.5,All,2020,320,23,2.992,1.941,1.541,171.3,10.15,13.72,what-price-will-bitcoin-hit-in-august-2026,-13.15
+BTC,monthly,1,Calm,499,155,21,7.283,2.376,3.065,123.3,10.82,19.21,what-price-will-bitcoin-hit-in-august-2026,-41.24
+BTC,monthly,1,Post-shock decay,42,20,6,-5.361,6.451,-0.831,21.5,30.95,26.72,what-price-will-bitcoin-hit-in-march-2026,-21.93
+BTC,monthly,1,Trending up,87,43,10,1.807,5.218,0.3463,27.16,16.09,19,what-price-will-bitcoin-hit-in-september-2026,-23.68
+BTC,monthly,1,Trending down,16,9,2,14.91,,,,0,16.02,what-price-will-bitcoin-hit-in-february-2026,11.05
+BTC,monthly,1,Stressed,465,126,16,3.806,4.158,0.9154,53.75,12.69,17.6,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,All,1109,244,23,5.027,2.576,1.952,121.2,12.62,18.76,what-price-will-bitcoin-hit-in-march-2026,-16.56
+BTC,yearly,0.5,Calm,249,18,1,11.5,,,,11.24,23.36,what-price-will-bitcoin-hit-in-2025,11.5
+BTC,yearly,0.5,Post-shock decay,7,7,1,19.31,,,,14.29,34.24,what-price-will-bitcoin-hit-in-2025,19.31
+BTC,yearly,0.5,Trending up,48,10,1,12.73,,,,16.67,30.03,what-price-will-bitcoin-hit-in-2025,12.73
+BTC,yearly,0.5,Trending down,7,7,1,6.569,,,,0,7.121,what-price-will-bitcoin-hit-in-2025,6.569
+BTC,yearly,0.5,Stressed,126,17,1,9.156,,,,11.9,21.68,what-price-will-bitcoin-hit-in-2025,9.156
+BTC,yearly,0.5,All,437,20,1,11,,,,11.9,23.52,what-price-will-bitcoin-hit-in-2025,11
+BTC,yearly,1,Calm,235,16,1,12,,,,11.06,24.18,what-price-will-bitcoin-hit-in-2025,12
+BTC,yearly,1,Post-shock decay,7,7,1,18.81,,,,14.29,34.24,what-price-will-bitcoin-hit-in-2025,18.81
+BTC,yearly,1,Trending up,47,10,1,11.82,,,,17.02,29.97,what-price-will-bitcoin-hit-in-2025,11.82
+BTC,yearly,1,Trending down,4,4,1,10.17,,,,0,11.25,what-price-will-bitcoin-hit-in-2025,10.17
+BTC,yearly,1,Stressed,111,17,1,9.3,,,,13.51,23.94,what-price-will-bitcoin-hit-in-2025,9.3
+BTC,yearly,1,All,404,19,1,11.34,,,,12.38,24.83,what-price-will-bitcoin-hit-in-2025,11.34
+ETH,by-date,0.5,Calm,5,5,1,18.55,,,,0,19.18,what-price-will-ethereum-hit-by-march-31,18.55
+ETH,by-date,0.5,Post-shock decay,10,5,1,24.54,,,,0,25.2,what-price-will-ethereum-hit-by-march-31,24.54
+ETH,by-date,0.5,Trending down,5,5,1,14.78,,,,0,15.4,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Stressed,62,13,1,7.294,,,,3.226,11.09,what-price-will-ethereum-hit-by-march-31,7.294
+ETH,by-date,0.5,All,82,13,1,10.54,,,,2.439,13.57,what-price-will-ethereum-hit-by-march-31,10.54
+ETH,by-date,1,Calm,5,5,1,18.05,,,,0,19.18,what-price-will-ethereum-hit-by-march-31,18.05
+ETH,by-date,1,Post-shock decay,10,5,1,24.04,,,,0,25.2,what-price-will-ethereum-hit-by-march-31,24.04
+ETH,by-date,1,Trending down,5,5,1,14.29,,,,0,15.4,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Stressed,50,11,1,9.166,,,,2,12.24,what-price-will-ethereum-hit-by-march-31,9.166
+ETH,by-date,1,All,70,11,1,12.29,,,,1.429,14.82,what-price-will-ethereum-hit-by-march-31,12.29
+ETH,monthly,0.5,Calm,528,163,19,2.278,5.251,0.4337,34.16,12.69,15.55,what-price-will-ethereum-hit-in-august-2026,-46.64
+ETH,monthly,0.5,Post-shock decay,49,20,4,17.63,,,,0,18.21,what-price-will-ethereum-hit-in-october-167,2.662
+ETH,monthly,0.5,Trending up,237,84,16,4.66,6.911,0.6743,26.81,27,32.3,what-price-will-ethereum-hit-in-september-2026,-30.92
+ETH,monthly,0.5,Trending down,121,60,8,1.622,5.65,0.2871,20.53,12.4,14.6,what-price-will-ethereum-hit-in-january-2026,-98.76
+ETH,monthly,0.5,Stressed,846,166,22,5.518,1.376,4.009,167,4.492,10.58,what-price-will-ethereum-hit-in-january-2026,-35.95
+ETH,monthly,0.5,All,1781,297,24,4.511,2.072,2.177,155.2,10.33,15.43,what-price-will-ethereum-hit-in-july,-24.92
+ETH,monthly,1,Calm,263,96,19,2.141,7.412,0.2888,20.32,16.73,19.98,what-price-will-ethereum-hit-in-july,-64.83
+ETH,monthly,1,Post-shock decay,23,14,4,26.36,,,,0,27.49,what-price-will-ethereum-hit-in-october-167,3.912
+ETH,monthly,1,Trending up,153,56,11,7.628,7.937,0.9611,22.24,31.37,40.17,what-price-will-ethereum-hit-in-july,-56.29
+ETH,monthly,1,Trending down,67,35,7,1.63,8.895,0.1833,12.31,16.42,19.16,what-price-will-ethereum-hit-in-january-2026,-99.26
+ETH,monthly,1,Stressed,499,111,18,7.828,2.026,3.864,85.64,5.411,14.33,what-price-will-ethereum-hit-in-july,-37.98
+ETH,monthly,1,All,1005,206,24,6.32,2.778,2.275,100.2,12.94,20.36,what-price-will-ethereum-hit-in-april-2026,-63.73
+ETH,yearly,0.5,Calm,74,11,1,12.21,,,,4.054,16.86,what-price-will-ethereum-hit-in-2025,12.21
+ETH,yearly,0.5,Post-shock decay,7,7,1,25.33,,,,14.29,40.29,what-price-will-ethereum-hit-in-2025,25.33
+ETH,yearly,0.5,Trending up,86,12,1,10.39,,,,8.14,19.15,what-price-will-ethereum-hit-in-2025,10.39
+ETH,yearly,0.5,Trending down,48,11,1,2.427,,,,8.333,11.34,what-price-will-ethereum-hit-in-2025,2.427
+ETH,yearly,0.5,Stressed,150,11,1,6.42,,,,10.67,17.7,what-price-will-ethereum-hit-in-2025,6.42
+ETH,yearly,0.5,All,365,12,1,8.368,,,,8.493,17.47,what-price-will-ethereum-hit-in-2025,8.368
+ETH,yearly,1,Calm,70,11,1,12.38,,,,4.286,17.76,what-price-will-ethereum-hit-in-2025,12.38
+ETH,yearly,1,Post-shock decay,7,7,1,24.83,,,,14.29,40.29,what-price-will-ethereum-hit-in-2025,24.83
+ETH,yearly,1,Trending up,84,12,1,9.331,,,,8.333,18.77,what-price-will-ethereum-hit-in-2025,9.331
+ETH,yearly,1,Trending down,42,10,1,2.226,,,,9.524,12.83,what-price-will-ethereum-hit-in-2025,2.226
+ETH,yearly,1,Stressed,142,11,1,6.324,,,,10.56,18,what-price-will-ethereum-hit-in-2025,6.324
+ETH,yearly,1,All,345,12,1,8.16,,,,8.696,17.96,what-price-will-ethereum-hit-in-2025,8.16
+SOL,monthly,0.5,Calm,677,150,15,-6.337,4.735,-1.338,43.94,19.65,13.88,what-price-will-solana-hit-in-july-717,-32.44
+SOL,monthly,0.5,Post-shock decay,17,14,2,-4.406,,,,29.41,25.63,what-price-will-solana-hit-in-september,-30.46
+SOL,monthly,0.5,Trending up,396,112,12,3.285,4.355,0.7543,48.7,16.16,20.05,what-price-will-solana-hit-in-july-717,-17.72
+SOL,monthly,0.5,Trending down,172,74,11,-5.649,6.205,-0.9103,25.34,20.93,15.87,what-price-will-solana-hit-in-january-2026,-96.33
+SOL,monthly,0.5,Stressed,1209,233,23,4.476,1.495,2.994,211.8,6.865,11.92,what-price-will-solana-hit-in-january-2026,-95.94
+SOL,monthly,0.5,No regime,98,13,3,13.52,,,,14.29,28.45,what-price-will-solana-hit-in-january,-35.75
+SOL,monthly,0.5,All,2569,320,25,1.051,2.318,0.4536,146.1,13.04,14.67,what-price-will-solana-hit-in-january,-24.99
+SOL,monthly,1,Calm,366,113,15,-10.7,6.553,-1.633,31.87,29.23,19.63,what-price-will-solana-hit-in-july-717,-41.36
+SOL,monthly,1,Post-shock decay,9,8,2,-10.7,,,,44.44,34.91,what-price-will-solana-hit-in-september,-45.11
+SOL,monthly,1,Trending up,238,89,12,3.339,5.931,0.5631,33.54,21.43,25.89,what-price-will-solana-hit-in-july-717,-21.87
+SOL,monthly,1,Trending down,107,47,9,-4.055,7.805,-0.5196,16.74,23.36,20.42,what-price-will-solana-hit-in-january-2026,-93.41
+SOL,monthly,1,Stressed,754,183,22,5.403,2.151,2.511,143.7,9.682,16.18,what-price-will-solana-hit-in-august,-9.03
+SOL,monthly,1,No regime,78,12,3,16.74,,,,14.1,31.99,what-price-will-solana-hit-in-january,-38.21
+SOL,monthly,1,All,1552,269,25,1.113,3.199,0.348,102.4,17.46,19.68,what-price-will-solana-hit-in-january,-27.93
+SOL,yearly,0.5,Calm,23,9,1,18.13,,,,13.04,31.83,what-price-will-solana-hit-before-2026,18.13
+SOL,yearly,0.5,Trending up,27,10,1,20.66,,,,11.11,32.41,what-price-will-solana-hit-before-2026,20.66
+SOL,yearly,0.5,Trending down,14,8,1,4.155,,,,7.143,11.85,what-price-will-solana-hit-before-2026,4.155
+SOL,yearly,0.5,Stressed,50,11,1,8.955,,,,8,17.55,what-price-will-solana-hit-before-2026,8.955
+SOL,yearly,0.5,All,114,12,1,12.99,,,,9.649,23.25,what-price-will-solana-hit-before-2026,12.99
+SOL,yearly,1,Calm,23,9,1,17.64,,,,13.04,31.83,what-price-will-solana-hit-before-2026,17.64
+SOL,yearly,1,Trending up,24,9,1,21.38,,,,8.333,30.86,what-price-will-solana-hit-before-2026,21.38
+SOL,yearly,1,Trending down,11,8,1,4.707,,,,9.091,14.86,what-price-will-solana-hit-before-2026,4.707
+SOL,yearly,1,Stressed,45,11,1,9.221,,,,8.889,19.21,what-price-will-solana-hit-before-2026,9.221
+SOL,yearly,1,All,103,11,1,13.45,,,,9.709,24.28,what-price-will-solana-hit-before-2026,13.45

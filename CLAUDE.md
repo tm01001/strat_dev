@@ -1,0 +1,63 @@
+# BTC touch monitor — project brief for Claude Code
+
+## Goal
+An hourly monitor that prices Polymarket's Bitcoin "reach" / "dip" one-touch markets off Deribit's option smile, flags bets worth selling (buying NO), classifies the vol regime, publishes a private web page and pushes Telegram alerts.
+
+## What exists (starting point)
+- `model/lv_touch.py` — SVI fit (no-butterfly penalty) of Deribit's 1 Jan smile, Dupire local vol, Crank–Nicolson one-touch pricer, greeks, bid/ask-smile band, ranking of both sides of every market, cross-ladder arbs. Has `--live` mode (Deribit + Polymarket Gamma); written without network access, so test it first.
+- `model/regime_model.py` + `model/deribit_daily_raw.py` — regime rules on Deribit daily bars and DVOL; data was hand-transcribed, so replace it with direct API pulls.
+- `data/snapshot_20261218_1403.json` — the snapshot the model was validated on (vanilla repricing RMSE 0.37 vol pts; PDE matched Monte Carlo within 0.1¢).
+
+## Build order
+1. Repo hygiene: package layout, `requirements.txt`, pytest. Tests: SVI repricing error < 1 vol pt; PDE vs Monte Carlo within 0.2¢ on 3 barriers; reflection formula vs PDE at flat vol.
+2. Data layer (`data_sources/`): Deribit public REST (option chain for the expiry nearest the Polymarket window end, `get_tradingview_chart_data`, `get_volatility_index_data`); Polymarket Gamma events by slug (monthly, weekly and yearly "What price will Bitcoin hit" ladders); Binance BTCUSDT 1-minute klines (API for recent, data.binance.vision monthly zips for history). Throttle Deribit calls; store raw pulls as dated Parquet.
+3. Generalise expiry handling: pick the Deribit expiry after each ladder's window end; interpolate total variance in time when needed; support weekly ladders.
+4. Strike selection: two hurdles — bid ≥ local-vol fair (market hurdle) and bid − q_view − taker fee − wick allowance > 0 (view hurdle, q_view = surface scaled to the user's vol view, skew kept). Rank by edge per capital per day; flag fragility (edge at view ±10 vols).
+5. Regime job: daily, from Deribit bars + DVOL; later add Binance-based Parkinson vol and a wick study (Binance 1-min highs/lows vs Deribit index).
+6. Backtest: Polymarket historical prices (on-chain fills or CLOB price history) vs realised touches on Binance 1-min data, by regime.
+7. Scheduling: GitHub Actions cron (hourly pricing, daily regime) committing JSON to `site/data/`.
+8. Front end: static page in `site/` (GitHub Pages, private repo) reading the JSON: best bets, two-hurdle table, ladder vs fair, regime panel, heatmaps.
+9. Alerts: Telegram bot message when a strike passes both hurdles or the regime changes. Bot token in GitHub Actions secrets, never in the repo.
+
+## Conventions
+- Label figures as reported (source, time), derived, or estimate. No secrets in code. Read-only market data only; no order placement.
+
+## Added 18 Dec 2026: ETH and SOL
+Same pipeline for ETH (inverse options, DVOL) and SOL (SOL_USDC linear options, no DVOL: proxy implied = ETH DVOL x SOL/ETH
+60-day realised, label everything built on it as an estimate). Generalise the data layer and the site to a coin list.
+
+## Added 19 Dec 2026: backtest v2 (historical smiles, month-end touches, real Polymarket prices)
+Pipeline and rerun commands: README.md "Backtest v2 pipeline". Results: reports/backtest_v2.md.
+- Data layer exists: `data_sources/` (Deribit trades/instruments/perp bars/DVOL, Binance data.binance.vision 1m klines,
+  Polymarket Gamma + price history). All pulls cached under `data/raw/` (gitignored); throttled with backoff.
+- Facts learned (Dec 2026): www.deribit.com returns no option trades for time-range queries; history.deribit.com serves
+  them from 2024-11-21 only (longer history needs a paid source such as Tardis.dev: ask first). Trades carry no
+  underlying price, so `smiles.py` implies the forward from price + iv. SOL options are under currency USDC
+  (prefix SOL_USDC-). Polymarket retired CLOB /prices-history (HTTP 410); use data-api.polymarket.com/v2/prices-history.
+  data-api params that work: tokenId + start/end in epoch seconds (span <= 15 days) + bucketSeconds=3600 for hourly;
+  hourly data exists only for recent markets (from ~Sep 2026), older ones only via interval=max (12 h points at 00:00 and
+  12:00 UTC). So the Polymarket panel is observed at 12:00 UTC: an 08:00 panel would use 8-hour-stale prices.
+  Gamma slugs are irregular (e.g. `...-in-october-985`): discover via /public-search, classify by title. Ladder kinds:
+  monthly, yearly, by-date ("by March 31"). Polymarket resolutions agree with Binance 1m highs/lows on every checked market.
+  Binance spot files switched open_time to microseconds on 2025-01-01.
+- Smile quality: `day_quality` good / thin / unusable (judged on 3-120 day expiries); backtests skip unusable days and
+  report good-only results as a robustness check. Interpolated maturities are labelled (interpolated / extrapolated).
+- Regime rules are unchanged (regime_core.py, BTC rules for every coin); the regime for trade day D is bar D-1's, which
+  closes at D 08:00 UTC. SOL implied = 30-day ATM vol from the smiles (replaces the ETH-DVOL proxy).
+- Statistics: means with standard errors clustered by settlement month (Polymarket: by event); with fewer than 5
+  clusters only the mean is reported (`backtest_v2.MIN_CLUSTERS`). Treat cells under ~10 months as anecdotal.
+- Rebuild tables without repricing: `backtest_v2.py --tables-only`, `polymarket_bt.py --tables-only`.
+- Tests: `python3 -m pytest -q tests` (vanilla repricing < 0.5 vol pts, flat-vol PDE touch vs reflection < 0.1c, ...).
+
+## Added 19 Dec 2026: live monitor and web page (steps 7-8)
+Run and setup: README.md "Live monitor and web page". Code: `model/monitor.py`, `config/monitor.json`, `site/`
+(vanilla JS + inline SVG, no build step), `.github/workflows/monitor.yml` (hourly at :23 UTC, then deploys Pages) and
+`tests.yml`. The repo is public and the page is public: never commit anything private.
+- The monitor uses only www.deribit.com and gamma-api.polymarket.com (Binance's API is geo-blocked on US runners).
+  Touch checks use Deribit perp 1h bars from each market's start (1-minute bars for its first partial hour).
+- Gamma facts: event `endDate` = window end (00:00 ET); resolved markets have `closed: true`; levels are re-listed
+  mid-window with a later `startDate` and count "from the creation of this market"; weekly ladders are titled
+  "December 14-20", daily ones "on December 19" (daily is left out of `kinds` in config/monitor.json by default).
+- State between runs is read back from the published site; only `data/live/*.csv` is committed (daily).
+- Next: Telegram alerts (step 9) from `latest.json["changes"]`, with TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID as
+  Actions secrets.
