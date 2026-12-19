@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto touch monitor</title>
+<meta name="description" content="Polymarket crypto one-touch ladders priced off Deribit's option smile. Read-only market data, not advice.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Crypto touch monitor</h1>
+  <p class="sub">Polymarket “What price will Bitcoin / Ethereum / Solana hit” ladders, priced off Deribit's option smile.
+    Selling YES (buying NO) is flagged when a market clears both hurdles.</p>
+  <p class="sub small" id="asof">Loading…</p>
+  <div id="notices"></div>
+</header>
+
+<main>
+  <div class="filters" role="toolbar" aria-label="Filters">
+    <div class="seg" id="coin-filter" role="group" aria-label="Coin"></div>
+    <label>Ladder <select id="kind-filter" aria-label="Ladder kind">
+      <option value="all">All kinds</option>
+      <option value="weekly">Weekly</option>
+      <option value="monthly">Monthly</option>
+      <option value="yearly">Yearly</option>
+      <option value="by-date">By date</option>
+    </select></label>
+    <label><input type="checkbox" id="show-all"> Show every market (unpriced, touched, out of range)</label>
+    <span class="spacer"></span>
+    <button class="theme" id="theme-btn" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+
+  <section id="overview" aria-labelledby="h-overview">
+    <h2 id="h-overview">Now <span class="tag">reported + derived</span></h2>
+    <div class="grid" id="coin-cards"></div>
+  </section>
+
+  <section id="best" aria-labelledby="h-best">
+    <h2 id="h-best">Best bets: sell YES (buy NO) <span class="tag">derived</span></h2>
+    <p class="sub small" id="best-sub"></p>
+    <div class="card"><div class="table-wrap" id="best-table"></div></div>
+  </section>
+
+  <section id="regime" aria-labelledby="h-regime">
+    <h2 id="h-regime">Vol regime <span class="tag">derived</span></h2>
+    <p class="sub small">Rules (unchanged from the backtest): Stressed if VRP &lt; 0 or RATIO &gt; 1.3; else Trending down if
+      DD30 &lt; −20%; else Trending up if RU30 &gt; +20%; else Post-shock decay if RATIO &lt; 0.85 and implied in the top 40% of
+      its year; else Calm. VRP = implied − HAR realised-vol forecast. Computed on the last complete Deribit perp daily bar
+      (bars close at 08:00 UTC).</p>
+    <div id="regime-cards"></div>
+  </section>
+
+  <section id="ladders" aria-labelledby="h-ladders">
+    <h2 id="h-ladders">Ladders vs fair value <span class="tag">reported + derived</span></h2>
+    <p class="sub small">Polymarket YES bid–ask (reported) against the Deribit smile's local-vol fair value with its
+      bid/ask-smile band, and the fair value at your view vol. Market hurdle: bid ≥ local-vol fair. View hurdle:
+      bid − view fair − taker fee − wick allowance &gt; 0. Fragility: the view edge at view −10 and +10 vols.</p>
+    <div id="ladder-cards"></div>
+  </section>
+
+  <section id="arbs" aria-labelledby="h-arbs">
+    <h2 id="h-arbs">Same bet listed twice <span class="tag">derived</span></h2>
+    <p class="sub small">Two untouched markets on the same level with the same window end (for example December and
+      “in 2026”) pay the same from now on. Where one's YES bid is above the other's YES ask, net of taker fees, the gap
+      can be locked by buying YES in one and selling YES in the other.</p>
+    <div class="card"><div class="table-wrap" id="arb-table"></div></div>
+  </section>
+
+  <section id="backtest" aria-labelledby="h-backtest">
+    <h2 id="h-backtest">Backtest by regime <span class="tag">derived</span></h2>
+    <p class="sub small" id="bt-sub"></p>
+    <div class="grid" id="bt-heatmaps"></div>
+  </section>
+</main>
+
+<footer>
+  <h2>Method and labels</h2>
+  <ul>
+    <li><b>Reported</b>: Deribit option quotes, index, perp bars and DVOL; Polymarket bid / ask (Gamma API), at the time
+      shown. <b>Derived</b>: smile fits, local-vol fair values, hurdles, regime, backtest P&amp;L. <b>Estimate</b>: anything
+      extrapolated (for example a 30-day vol beyond the listed expiries), flagged where it occurs.</li>
+    <li>Fair values: SVI fit (no-butterfly penalty) to Deribit's smile on the first expiry after the ladder's window end,
+      Dupire local vol, Crank–Nicolson one-touch PDE. The band reprices with the bid and ask smiles.</li>
+    <li>View fair: the same smile scaled to the view vol, skew kept. The view defaults to the HAR realised-vol forecast;
+      set your own in <code>config/monitor.json</code>.</li>
+    <li>Polymarket resolves on Binance BTC/USDT (ETH/USDT, SOL/USDT) 1-minute candles; this page checks touches on the
+      Deribit perp, so a small basis remains. A market the perp crossed but Polymarket still trades below 90c is priced
+      and flagged as a near touch.</li>
+    <li>Updated hourly by GitHub Actions. Read-only public market data. Not advice; no orders are placed.
+      Code and full backtest: <a href="https://github.com/tm01001/strat_dev">github.com/tm01001/strat_dev</a>.</li>
+  </ul>
+</footer>
+<noscript><p style="text-align:center">This page needs JavaScript to read its data files.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

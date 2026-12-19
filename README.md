@@ -2,9 +2,13 @@
 
 Prices Polymarket Bitcoin, Ether and Solana one-touch markets off Deribit's volatility smile, classifies the vol regime, and surfaces touches worth selling.
 
-- `model/` — local-vol pricer (`lv_touch.py`) and regime model (`regime_model.py`)
-- `data/` — saved snapshots
+- `model/` — local-vol pricer (`lv_touch.py`), regime model (`regime_model.py`, `regime_core.py`), live monitor
+  (`monitor.py`), backtests
+- `site/` — the static web page (GitHub Pages), reading `site/data/*.json`
+- `data/` — saved snapshots, smiles and backtest outputs
 - `CLAUDE.md` — build plan for Claude Code
+
+Live page: https://tm01001.github.io/strat_dev/ (once Pages is enabled; see "Live monitor and web page" below).
 
 Quick start (offline, from the saved snapshot):
 
@@ -67,3 +71,35 @@ gamma-api.polymarket.com, data-api.polymarket.com (Polymarket moved price histor
   the actual resolution; Polymarket mid vs smile fair.
 - `model/report_v2.py` - Step 5: charts and generated tables.
 - Free Deribit trade history (history.deribit.com) starts 21 Nov 2024, so smiles cover 21 Nov 2024 - 17 Dec 2026.
+
+## Live monitor and web page (added 19 Dec 2026)
+
+    python3 model/monitor.py                       # all coins in config/monitor.json -> site/data/*.json (about 3 min)
+    python3 model/monitor.py --coins BTC --out /tmp/site_data
+    cd site && python3 -m http.server 8000         # then open http://localhost:8000
+
+`model/monitor.py` runs hourly in GitHub Actions (`.github/workflows/monitor.yml`) and publishes `site/` to GitHub Pages.
+Per coin it makes one Deribit option book call, finds every live Polymarket "What price will <coin> hit" ladder
+(weekly, monthly, yearly, by-date) through Gamma `/public-search`, and prices ladders that share a window end together
+with `lv_touch.run` on the first Deribit expiry at or after that window end. Hosts: www.deribit.com and
+gamma-api.polymarket.com only (Binance's API is geo-blocked from US-hosted runners).
+
+- Settings: `config/monitor.json`. `view_vol_pct` null means the HAR realised-vol forecast; set a number for your own
+  view. `min_edge_c`: a market that passes both hurdles is a best bet only if its view edge is at least this.
+  `max_pde_steps` caps PDE time steps for long windows (300 steps against the uncapped 96 per day moved fair values
+  by at most 0.01c on the 18 Dec snapshot).
+- Resolved markets (Gamma `closed`) are dropped. Re-listed markets count from their own start date, as their rules say.
+  A market whose level the Deribit perp has crossed since it started is shown as touched and not priced, unless
+  Polymarket still trades it below 90c: Polymarket settles on Binance spot, so that is a near touch through the basis,
+  priced and flagged, and never a best bet.
+- Regime: `regime_core` rules (unchanged) on the last complete Deribit perp daily bar, with DVOL for BTC and ETH and
+  the 30-day ATM vol for SOL. SOL's history is `data/smiles/SOL.parquet`, continued by `data/live/atm30_<COIN>.csv`,
+  which the job appends once a day on the first run after 08:00 UTC (it matches the smiles' 08:00 snapshot).
+- Outputs: `latest.json` (everything on the page, plus `changes`: new best bets and regime changes since the previous
+  run, for alerts; a best bet is not re-alerted within 24 hours), `regime.json` (400 days of regime features),
+  `history.json` (45 days of per-run summaries), `backtest.json` (summary of `reports/` CSVs).
+- The workflow reads the previous run's JSON back from the published site instead of committing it every hour, so
+  main does not grow by about 300 KB an hour. It commits only `data/live/*.csv`, at most once a day; that commit also
+  keeps the repository active, so GitHub does not pause the schedule after 60 quiet days.
+- One-off setup: make the repository public (GitHub Pages on the Free plan needs it), set Settings → Pages → Source to
+  "GitHub Actions", and merge to main (schedules run on the default branch only). `tests.yml` runs pytest on every push.

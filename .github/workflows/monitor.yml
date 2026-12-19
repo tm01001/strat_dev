@@ -1,0 +1,91 @@
+# Hourly live monitor: prices every live Polymarket crypto ladder off Deribit's smile (model/monitor.py), writes
+# site/data/*.json and publishes site/ to GitHub Pages. Read-only public market data; no secrets are needed.
+#
+# State between runs (the previous latest.json for alert de-duplication, regime.json, history.json) is read back from
+# the published site, so the hourly JSON is not committed to main. Only data/live/*.csv (one 30-day ATM vol per coin
+# per day, needed for SOL's regime) is committed, at most once a day.
+#
+# Repository settings needed once: Settings -> Pages -> Source: "GitHub Actions". Scheduled runs use the default branch.
+name: monitor
+
+on:
+  schedule:
+    - cron: "23 * * * *"          # hourly at :23 UTC (off the top of the hour, when GitHub queues are busiest)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "model/**", "config/**", "data_sources/**", ".github/workflows/monitor.yml"]
+
+permissions:
+  contents: write                 # commit data/live/*.csv
+  pages: write
+  id-token: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Restore the previous run's state from the published site
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          for f in latest.json regime.json history.json; do
+            if curl -fsSL --retry 3 "$BASE/data/$f" -o "/tmp/$f" && python3 -c "import json; json.load(open('/tmp/$f'))"; then
+              cp "/tmp/$f" "site/data/$f"; echo "restored $f"
+            else
+              echo "no published $f: using the committed copy"
+            fi
+          done
+
+      - name: Price ladders, regime, backtest summary
+        run: python3 model/monitor.py
+
+      - name: Commit the daily ATM-vol log
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "monitor: daily ATM vol log $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "push failed"; exit 1
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

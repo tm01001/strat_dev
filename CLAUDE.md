@@ -48,3 +48,16 @@ Pipeline and rerun commands: README.md "Backtest v2 pipeline". Results: reports/
   clusters only the mean is reported (`backtest_v2.MIN_CLUSTERS`). Treat cells under ~10 months as anecdotal.
 - Rebuild tables without repricing: `backtest_v2.py --tables-only`, `polymarket_bt.py --tables-only`.
 - Tests: `python3 -m pytest -q tests` (vanilla repricing < 0.5 vol pts, flat-vol PDE touch vs reflection < 0.1c, ...).
+
+## Added 19 Dec 2026: live monitor and web page (steps 7-8)
+Run and setup: README.md "Live monitor and web page". Code: `model/monitor.py`, `config/monitor.json`, `site/`
+(vanilla JS + inline SVG, no build step), `.github/workflows/monitor.yml` (hourly at :23 UTC, then deploys Pages) and
+`tests.yml`. The repo is public and the page is public: never commit anything private.
+- The monitor uses only www.deribit.com and gamma-api.polymarket.com (Binance's API is geo-blocked on US runners).
+  Touch checks use Deribit perp 1h bars from each market's start (1-minute bars for its first partial hour).
+- Gamma facts: event `endDate` = window end (00:00 ET); resolved markets have `closed: true`; levels are re-listed
+  mid-window with a later `startDate` and count "from the creation of this market"; weekly ladders are titled
+  "December 14-20", daily ones "on December 19" (daily is left out of `kinds` in config/monitor.json by default).
+- State between runs is read back from the published site; only `data/live/*.csv` is committed (daily).
+- Next: Telegram alerts (step 9) from `latest.json["changes"]`, with TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID as
+  Actions secrets.
