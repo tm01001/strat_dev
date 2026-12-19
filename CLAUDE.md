@@ -62,7 +62,7 @@ Run and setup: README.md "Live monitor and web page". Code: `model/monitor.py`, 
 - Next: Telegram alerts (step 9) from `latest.json["changes"]`, with TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID as
   Actions secrets.
 
-## Added 19 Dec 2026: view-free selling rules (backtest only; live monitor unchanged)
+## Added 19 Dec 2026: view-free selling rules (R3c live in Stressed)
 Plan: reports/view_free_rules_spec.md (fixed before running). Results: reports/view_free_rules.md. Code:
 `model/viewfree_bt.py`, `model/deribit_spreads.py`, `model/report_vf.py`.
 - The plan's decision rule picked "bid - fee - smile fair >= 1c, Stressed regime only" (pooled +8.7c per $1, t 4.4,
@@ -70,12 +70,14 @@ Plan: reports/view_free_rules_spec.md (fixed before running). Results: reports/v
   Hurdle rules without the Stressed filter lost money in months when the coin rose.
 - Deribit has no free historical order books: the ask smile is the mid smile x (1 + h), h = one day's quoted relative
   half-spread (BTC 1.5%, ETH 1.7%, SOL 1.2% of vol; estimate). Fills print 0.1-0.6% of vol from Deribit's mark.
-- Live page (Tim approved 19 Dec): best bets use this rule in Stressed only (`best_bet_rules` in config/monitor.json,
-  `best_rule` / `apply_best_rule` in monitor.py). Other regimes keep the two hurdles until a tested rule replaces them
-  (trending-regime rules are being backtested separately). The landing panel shows each coin's regime, why, the rule
-  in use and its backtest; a new live rule needs a `backtest` id that exists in reports/vf_by_rule.csv.
+- Live page (Tim approved 19 Dec): best bets use this rule in Stressed (`best_bet_rules` in config/monitor.json,
+  `best_rule` / `apply_best_rule` in monitor.py) and E14 in Trending up / down (next section). Post-shock decay and
+  Calm keep the two hurdles (never backtested). The landing panel shows each coin's regime, why, the rule in use, the
+  rule's backtest and the $10k account running exactly the live rules. A new live rule needs an entry in
+  `monitor.BACKTESTS` (results table + filter) and, for the account line, in `monitor.BOOKS` (keyed by the sorted
+  backtest ids joined with "+"). Best bets on ladder kinds outside `tested_kinds` (weekly) are flagged as untested.
 
-## Added 19 Dec 2026: trending-regime rules (backtest only; live monitor unchanged)
+## Added 19 Dec 2026: trending-regime rules (E14 live in Trending up / down)
 Plan: reports/trend_rules_spec.md (fixed before running). Results: reports/trend_rules.md. Code: `model/trend_bt.py`,
 `model/trend_history.py`, `model/report_trend.py`.
 - The plan's decision rule picked E14 for Trending up / down: bid - fee - smile fair >= 1c AND <= 14 days to the window
@@ -85,4 +87,5 @@ Plan: reports/trend_rules_spec.md (fixed before running). Results: reports/trend
 - Five-year check (BTC/ETH, May 2021-Nov 2026, flat DVOL, Binance 1h settlement): with- vs against-trend made no
   difference before Nov 2024; short expiries beat long ones only in the Polymarket period. `data_sources/binance.py`
   takes interval "1h" for long histories.
-- Adopting E14 on the live page waits for Tim's approval. Weekly ladders (all <= 7 days) were not tested.
+- Tim adopted E14 for the live page on 19 Dec (config `max_days: 14`). Weekly ladders (all <= 7 days) were not
+  tested: the page shows weekly E14 picks flagged as untested.

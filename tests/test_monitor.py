@@ -79,13 +79,35 @@ def test_best_bet_rule_by_regime():
 
 
 def test_strategy_backtest_for_live_rule():
-    """The page's strategy panel reads the live rule's backtest from reports/vf_*.csv by its id."""
+    """The page's strategy panel reads each live rule's backtest, and the account running exactly the live rules."""
     cfg = json.load(open(os.path.join(ROOT, "config", "monitor.json")))
-    st = mon.best_rule("Stressed", cfg)
-    assert st["backtest"] == "R3c:stressed" and st["name"].startswith("Sell YES")
-    assert mon.best_rule("Trending down", cfg)["backtest"] is None
-    S = mon.backtest_json(cfg)["strategies"]["R3c:stressed"]["by_coin"]
+    st, tu, td = (mon.best_rule(g, cfg) for g in ("Stressed", "Trending up", "Trending down"))
+    assert st["backtest"] == "R3c:stressed" and st["name"].startswith("Sell YES") and st["max_days"] is None
+    assert tu["backtest"] == td["backtest"] == "E14:trend" and tu["max_days"] == 14
+    assert mon.best_rule("Calm", cfg)["backtest"] is None
+    B = mon.backtest_json(cfg)
+    S = B["strategies"]["R3c:stressed"]["by_coin"]
     assert set(S) == {"BTC", "ETH", "SOL", "All coins"}
-    allc = S["All coins"]
-    assert allc["trades"] == 790 and abs(allc["pnl_c"] - 8.69) < 0.01 and allc["t_stat"] > 4
-    assert 13000 < allc["final_usd"] < 13500 and abs(allc["sharpe"] - 1.47) < 0.01
+    assert S["All coins"]["trades"] == 790 and abs(S["All coins"]["pnl_c"] - 8.69) < 0.01 and S["All coins"]["t_stat"] > 4
+    E = B["strategies"]["E14:trend"]["by_coin"]["All coins"]
+    assert E["trades"] == 116 and abs(E["pnl_c"] - 12.61) < 0.01
+    book = B["live_book"]["by_coin"]["All coins"]                     # R3c in Stressed + E14 in trends
+    assert abs(book["final_usd"] - 14100) < 50 and abs(book["sharpe"] - 1.70) < 0.01
+    # with only the Stressed rule live, the account is R3c's own
+    only = dict(cfg, best_bet_rules={"Stressed": cfg["best_bet_rules"]["Stressed"]})
+    assert abs(mon.backtest_json(only)["live_book"]["by_coin"]["All coins"]["final_usd"] - 13220) < 50
+
+
+def test_trending_rule_window_and_untested_kinds():
+    cfg = json.load(open(os.path.join(ROOT, "config", "monitor.json")))
+    tu = mon.best_rule("Trending up", cfg)
+    row = lambda me: dict(market_edge_c=me, market_ret_pct_day=0.1, edge_view_c=-1.0, ret_pct_day=0.0, pass_both=False, status="")
+    assert mon.apply_best_rule(row(1.5), tu, False, 13.9, "monthly")["best_bet"]
+    r = mon.apply_best_rule(row(1.5), tu, False, 14.2, "monthly")
+    assert not r["best_bet"] and "window ends in 14.2 days" in r["status"]
+    assert not mon.apply_best_rule(row(0.9), tu, False, 5, "monthly")["best_bet"]
+    assert not mon.apply_best_rule(row(1.5), tu, False, None, "monthly")["best_bet"]      # unknown window: no
+    w = mon.apply_best_rule(row(1.5), tu, False, 3, "weekly")
+    assert w["best_bet"] and w["rule_note"] == "rule untested on weekly ladders"
+    assert mon.apply_best_rule(row(1.5), tu, False, 3, "monthly")["rule_note"] is None
+    assert mon.apply_best_rule(row(1.5), mon.best_rule("Stressed", cfg), False, 40, "monthly")["best_bet"]  # no window in Stressed
