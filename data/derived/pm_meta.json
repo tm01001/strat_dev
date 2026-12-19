@@ -1,0 +1,44 @@
+{
+ "markets": 1870,
+ "by_coin_kind": {
+  "BTC by-date": 18,
+  "BTC monthly": 591,
+  "BTC yearly": 82,
+  "ETH by-date": 16,
+  "ETH monthly": 591,
+  "ETH yearly": 53,
+  "SOL monthly": 469,
+  "SOL yearly": 50
+ },
+ "discovery": {
+  "BTC": {
+   "slug_hits": 26,
+   "search_hits": 2,
+   "search_results": 437
+  },
+  "ETH": {
+   "slug_hits": 26,
+   "search_hits": 3,
+   "search_results": 432
+  },
+  "SOL": {
+   "slug_hits": 26,
+   "search_hits": 3,
+   "search_results": 413
+  }
+ },
+ "price_history_methods": {
+  "data-api v2 interval=max (12 h buckets)": 1382,
+  "none": 25,
+  "data-api v2 start/end 15-day chunks, bucketSeconds=3600": 463
+ },
+ "markets_with_history": 1845,
+ "panel_rows": 60417,
+ "panel_obs_utc": "12:00",
+ "panel_price_resolution": {
+  "12h": 55295,
+  "1h": 5122
+ },
+ "resolution_vs_binance_agree_pct": 100.0,
+ "resolution_check_markets": 1437
+}

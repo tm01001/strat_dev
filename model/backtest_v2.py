@@ -136,12 +136,16 @@ def run_coin(coin, start, end, workers=4):
 
 
 # ---------------------------------------------------------------- summaries
+MIN_CLUSTERS = 5          # fewer settlement months / windows than this: no standard error, t-stat or ESS (meaningless)
+
+
 def cluster_stats(x, clusters):
-    """Mean, cluster-robust (by settlement month) standard error, effective sample size, t-stat."""
+    """Mean, cluster-robust (by settlement month) standard error, effective sample size, t-stat.
+    With fewer than MIN_CLUSTERS clusters only the mean is returned: clustered errors need many clusters."""
     x = np.asarray(x, float); c = np.asarray(clusters); N = len(x)
-    if N < 2: return dict(n=N, mean=float(x.mean()) if N else None, se=None, ess=None, t=None, clusters=len(set(c)))
+    C = len(pd.unique(c)) if N else 0
+    if N < 2 or C < MIN_CLUSTERS: return dict(n=N, mean=float(x.mean()) if N else None, se=None, ess=None, t=None, clusters=C)
     m = x.mean(); s2 = x.var(ddof=1)
-    labs = pd.unique(c); C = len(labs)
     sums = pd.Series(x - m).groupby(c).sum().to_numpy()
     v_cl = (sums ** 2).sum() / N ** 2 * (C / (C - 1) if C > 1 else 1.0)
     v_naive = s2 / N
@@ -197,11 +201,12 @@ if __name__ == "__main__":
     ap.add_argument("coins", nargs="*", default=["BTC", "ETH", "SOL"])
     ap.add_argument("--start", default="2021-01-01"); ap.add_argument("--end", default=None)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--tables-only", action="store_true", help="rebuild reports/v2_*.csv from the saved touches, no pricing")
     a = ap.parse_args()
     end = date.fromisoformat(a.end) if a.end else datetime.now(timezone.utc).date() - timedelta(days=1)
-    frames = []
-    for c in a.coins:
-        frames.append(run_coin(c.upper(), date.fromisoformat(a.start), end, a.workers))
+    if not a.tables_only:
+        for c in a.coins:
+            run_coin(c.upper(), date.fromisoformat(a.start), end, a.workers)
     df = pd.concat([pd.read_parquet(os.path.join(DERIVED, f"{c}_touches_v2.parquet")) for c in ("BTC", "ETH", "SOL")
                     if os.path.exists(os.path.join(DERIVED, f"{c}_touches_v2.parquet"))])
     os.makedirs(REPORTS, exist_ok=True)

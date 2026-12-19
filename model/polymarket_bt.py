@@ -6,15 +6,18 @@ Markets: every monthly and yearly "What price will Bitcoin/Ethereum/Solana hit" 
 Window: monthly = 00:00 ET on the 1st to 23:59:59 ET on the last day; yearly = 1 Jan to 31 Dec 23:59:59 ET; by-date
 ladders ("by March 31") = event start to 23:59:59 ET on that date; a market listed after its event started (e.g.
 "hit $X again") counts from its own startDate.
-Daily panel at 08:00 UTC: YES price = last data-api price-history point at or before 08:00 (hourly buckets for monthly
-ladders, max 6 h stale; 12 h buckets for yearly / by-date ladders, i.e. the 00:00 UTC point), treated as the mid. Days after the level was already touched (Binance 1-minute
-data since the window start) are dropped: the market is then resolved in substance.
+Daily panel at 12:00 UTC: YES price = data-api price-history point at 12:00 UTC (at most 1 h old), treated as the mid.
+Hourly buckets exist only for recent monthly ladders; older and yearly / by-date ladders have 12 h buckets (00:00 and
+12:00 UTC), so 12:00 is the latest daily time with a fresh price for every market. (An 08:00 panel would use the 8-hour-old
+00:00 point, which biased near-the-money markets towards "cheap" by 2-3c in a first run.) Inputs known at 12:00: Binance
+spot (12:00), the day's smile (trades 06-10 UTC) and the regime of bar D-1 (closes D 08:00). Days after the level was
+already touched (Binance 1-minute data since the window start) are dropped: the market is then resolved in substance.
 Trades: sell YES (buy NO) at mid - half-spread, half-spread 0.5c and 1c; fee 0.01 x p x (1 - p); settle on Polymarket's
 actual resolution. P&L per $1 payout.
 Fair value: lv_touch PDE on the day's Deribit smile interpolated to the market's window end (monthly: every day;
 yearly and by-date: Mondays only, to bound compute). Rich/cheap = Polymarket mid - smile fair.
 
-Usage: python3 model/polymarket_bt.py [BTC ETH SOL] [--start 2024-01-01] [--end ...]
+Usage: python3 model/polymarket_bt.py [BTC ETH SOL] [--start 2024-01-01] [--end ...] [--tables-only]
 """
 import argparse, json, math, os, re, sys
 from collections import Counter
@@ -32,6 +35,8 @@ from data_sources import polymarket as pmapi                                    
 
 MONTHS = pmapi.MONTHS
 HALF_SPREADS = (0.005, 0.01)
+OBS_HOUR = 12                 # UTC hour of the daily Polymarket observation (see docstring)
+STALE_S = 3600                # max age of the price point used
 
 
 def iso(s):
@@ -114,17 +119,17 @@ def build_panel(mk, hists, methods_by_token, minutes, regimes):
     for r in mk.itertuples():
         h = sorted(hists.get(r.yes_token) or [])
         if not h: continue
-        stale = 6 * 3600 if "3600" in methods_by_token.get(r.yes_token, "3600") else 13 * 3600
+        res = "1h" if "3600" in methods_by_token.get(r.yes_token, "3600") else "12h"
         m = minutes.get(r.coin); reg = regimes.get(r.coin, {})
         ws, we = datetime.fromisoformat(r.window_start), datetime.fromisoformat(r.window_end)
         up = r.side == "reach"; B = r.level
         d = ws.date()
         while True:
-            t0 = t0_utc(d)
+            t0 = t0_utc(d, OBS_HOUR)
             if t0 >= we: break
             d0 = d; d += timedelta(days=1)
             if t0 < ws: continue
-            p = price_at(h, t0.timestamp(), stale)
+            p = price_at(h, t0.timestamp(), STALE_S)
             if p is None or m is None: continue
             S0 = m.price_at(to_ms(t0))
             if S0 is None: continue
@@ -134,7 +139,7 @@ def build_panel(mk, hists, methods_by_token, minutes, regimes):
             dist = (B / S0 - 1) * 100
             rows.append(dict(coin=r.coin, kind=r.kind, event=r.event, market_id=r.market_id, side="Reach" if up else "Dip", B=B,
                              date=d0.isoformat(), S0=S0, distance_pct=dist, dist_bucket=dist_bucket(dist), T_days=T * 365,
-                             dte_bucket=dte_bucket(T * 365), window_end=r.window_end, p_mid=p, resolution=r.resolution,
+                             dte_bucket=dte_bucket(T * 365), window_end=r.window_end, p_mid=p, price_res=res, resolution=r.resolution,
                              binance_hit_after=None if m.last_ts() < to_ms(we) - 60000 else fwd is not None,
                              regime=reg.get(d0 - timedelta(days=1)), monday=d0.weekday() == 0))
     return pd.DataFrame(rows)
@@ -157,13 +162,14 @@ def add_fair(panel, workers=4):
         for (d, we, S0), x in sel.groupby(["date", "window_end", "S0"]):
             rows = by_date.get(d)
             if not rows or rows[0]["day_quality"] == "unusable" or not any(r["fit"] == "full" for r in rows): continue
-            T = (datetime.fromisoformat(we) - t0_utc(date.fromisoformat(d))).total_seconds() / YEAR
+            T = (datetime.fromisoformat(we) - t0_utc(date.fromisoformat(d), OBS_HOUR)).total_seconds() / YEAR
             lv = list({(i, B, sd == "Reach") for i, B, sd in zip(x.index, x.B, x.side)})
             specs.append(dict(smile=rows, T=T, S0=S0, levels=lv))
     q = {}
     with Pool(workers) as pool:
-        for res in pool.imap(fair_spec, specs, chunksize=4):
+        for n, res in enumerate(pool.imap(fair_spec, specs, chunksize=4), 1):
             for r in res: q[r["key"]] = (r["q_lv"], r["slice_how"])
+            if n % 250 == 0: print("fair values", n, "/", len(specs), flush=True)
     panel = panel.copy()
     panel["q_lv"] = [q.get(i, (None, None))[0] for i in panel.index]
     panel["slice_how"] = [q.get(i, (None, None))[1] for i in panel.index]
@@ -214,7 +220,40 @@ def ordered(df, col, order):
     return df.sort_values([c for c in ("coin", "kind", "half_spread_c", col) if c in df.columns])
 
 
-def main(coins, start, end, workers=4):
+def write_tables(panel, meta):
+    tr = trades(panel)
+    tr.to_parquet(os.path.join(DERIVED, "pm_trades.parquet"), index=False)
+    # resolution vs Binance check (markets whose whole window is covered)
+    chk = panel[panel.binance_hit_after.notna() & panel.resolution.notna()].groupby("market_id").first()
+    agree = float((chk.binance_hit_after.astype(int) == chk.resolution.astype(int)).mean() * 100) if len(chk) else None
+    tr2 = tr.copy(); tr2["regime"] = tr2.regime.fillna("No regime")
+    allr = tr2.copy(); allr["regime"] = "All"
+    both = pd.concat([tr2, allr])
+    dists = ["0-5%", "5-10%", "10-15%", "15-20%", "20-30%", ">30%"]
+    T = {
+        "pm_pnl_by_regime": ordered(summarise_trades(both, ["coin", "kind", "half_spread_c", "regime"]), "regime", REG_ORDER + ["No regime", "All"]),
+        "pm_pnl_by_distance": ordered(summarise_trades(tr, ["coin", "kind", "half_spread_c", "side", "dist_bucket"]), "dist_bucket", dists),
+        "pm_pnl_rich_only": ordered(summarise_trades(both[both.q_lv.notna() & both.rich_vs_smile], ["coin", "kind", "half_spread_c", "regime"]),
+                                    "regime", REG_ORDER + ["No regime", "All"]),
+        "pm_pnl_with_fair": ordered(summarise_trades(both[both.q_lv.notna()], ["coin", "kind", "half_spread_c", "regime"]),
+                                    "regime", REG_ORDER + ["No regime", "All"]),
+    }
+    p2 = panel.copy(); p2["regime"] = p2.regime.fillna("No regime"); pa = p2.copy(); pa["regime"] = "All"
+    T["pm_rich_by_regime"] = ordered(summarise_rich(pd.concat([p2, pa]), ["coin", "kind", "regime"]), "regime", REG_ORDER + ["No regime", "All"])
+    T["pm_rich_by_distance"] = ordered(summarise_rich(panel, ["coin", "kind", "side", "dist_bucket"]), "dist_bucket", dists)
+    os.makedirs(REPORTS, exist_ok=True)
+    for name, t in T.items(): t.to_csv(os.path.join(REPORTS, f"{name}.csv"), index=False, float_format="%.4g")
+    meta.update(panel_rows=int(len(panel)), panel_obs_utc=f"{OBS_HOUR:02d}:00", panel_price_resolution=panel.price_res.value_counts().to_dict()
+                if "price_res" in panel else None, resolution_vs_binance_agree_pct=agree, resolution_check_markets=int(len(chk)))
+    json.dump(meta, open(os.path.join(DERIVED, "pm_meta.json"), "w"), indent=1)
+    print(json.dumps(meta, indent=1))
+    return T
+
+
+def main(coins, start, end, workers=4, tables_only=False):
+    if tables_only:
+        meta = json.load(open(os.path.join(DERIVED, "pm_meta.json")))
+        return write_tables(pd.read_parquet(os.path.join(DERIVED, "pm_panel.parquet")), meta)
     mk, logs = build_markets(coins, start, end)
     os.makedirs(DERIVED, exist_ok=True)
     mk.to_parquet(os.path.join(DERIVED, "pm_markets.parquet"), index=False)
@@ -229,31 +268,12 @@ def main(coins, start, end, workers=4):
         if os.path.exists(rp):
             rg = pd.read_parquet(rp); regimes[coin] = {date.fromisoformat(d): g for d, g in zip(rg.date, rg.regime)}
     panel = build_panel(mk, hists, tok_method, minutes, regimes)
+    print("panel rows", len(panel), "- pricing smile fair values", flush=True)
     panel = add_fair(panel, workers)
     panel.to_parquet(os.path.join(DERIVED, "pm_panel.parquet"), index=False)
-    tr = trades(panel)
-    tr.to_parquet(os.path.join(DERIVED, "pm_trades.parquet"), index=False)
-    # resolution vs Binance check (markets whose whole window is covered)
-    chk = panel[panel.binance_hit_after.notna() & panel.resolution.notna()].groupby("market_id").first()
-    agree = float((chk.binance_hit_after.astype(int) == chk.resolution.astype(int)).mean() * 100) if len(chk) else None
-    tr2 = tr.copy(); tr2["regime"] = tr2.regime.fillna("No regime")
-    allr = tr2.copy(); allr["regime"] = "All"
-    T = {
-        "pm_pnl_by_regime": ordered(summarise_trades(pd.concat([tr2, allr]), ["coin", "kind", "half_spread_c", "regime"]), "regime", REG_ORDER + ["No regime", "All"]),
-        "pm_pnl_by_distance": ordered(summarise_trades(tr, ["coin", "kind", "half_spread_c", "dist_bucket"]), "dist_bucket", ["0-5%", "5-10%", "10-15%", "15-20%", "20-30%", ">30%"]),
-        "pm_pnl_rich_only": ordered(summarise_trades(tr[tr.q_lv.notna() & tr.rich_vs_smile], ["coin", "kind", "half_spread_c", "regime"]), "regime", REG_ORDER + ["No regime"]),
-    }
-    p2 = panel.copy(); p2["regime"] = p2.regime.fillna("No regime"); pa = p2.copy(); pa["regime"] = "All"
-    T["pm_rich_by_regime"] = ordered(summarise_rich(pd.concat([p2, pa]), ["coin", "kind", "regime"]), "regime", REG_ORDER + ["No regime", "All"])
-    T["pm_rich_by_distance"] = ordered(summarise_rich(panel, ["coin", "kind", "side", "dist_bucket"]), "dist_bucket", ["0-5%", "5-10%", "10-15%", "15-20%", "20-30%", ">30%"])
-    os.makedirs(REPORTS, exist_ok=True)
-    for name, t in T.items(): t.to_csv(os.path.join(REPORTS, f"{name}.csv"), index=False, float_format="%.4g")
     meta = dict(markets=int(len(mk)), by_coin_kind={f"{k[0]} {k[1]}": int(v) for k, v in mk.groupby(["coin", "kind"]).size().items()},
-                discovery=logs, price_history_methods=dict(methods), markets_with_history=int(sum(1 for v in hists.values() if v)),
-                panel_rows=int(len(panel)), resolution_vs_binance_agree_pct=agree, resolution_check_markets=int(len(chk)))
-    json.dump(meta, open(os.path.join(DERIVED, "pm_meta.json"), "w"), indent=1)
-    print(json.dumps(meta, indent=1))
-    return T
+                discovery=logs, price_history_methods=dict(methods), markets_with_history=int(sum(1 for v in hists.values() if v)))
+    return write_tables(panel, meta)
 
 
 if __name__ == "__main__":
@@ -261,6 +281,7 @@ if __name__ == "__main__":
     ap.add_argument("coins", nargs="*", default=["BTC", "ETH", "SOL"])
     ap.add_argument("--start", default="2023-01-01"); ap.add_argument("--end", default=None)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--tables-only", action="store_true", help="rebuild reports/pm_*.csv from the saved panel, no fetching or pricing")
     a = ap.parse_args()
     end = date.fromisoformat(a.end) if a.end else datetime.now(timezone.utc).date() - timedelta(days=1)
-    main([c.upper() for c in a.coins], date.fromisoformat(a.start), end, a.workers)
+    main([c.upper() for c in a.coins], date.fromisoformat(a.start), end, a.workers, a.tables_only)

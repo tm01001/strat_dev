@@ -40,6 +40,9 @@ def test_cluster_ess():
     assert cluster_stats(x, c)["ess"] == pytest.approx(4000, rel=0.15)              # independent draws
     y = np.repeat(rng.normal(size=400), 10)
     assert cluster_stats(y, c)["ess"] == pytest.approx(400, rel=0.15)               # perfectly correlated within month
+    few = cluster_stats(x[:40], c[:40])                                             # 4 clusters: mean only
+    assert few["clusters"] == 4 and few["se"] is None and few["t"] is None and few["ess"] is None
+    assert few["mean"] == pytest.approx(x[:40].mean())
 
 
 def test_binance_csv_ms_and_us():
