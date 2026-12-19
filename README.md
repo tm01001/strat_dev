@@ -133,3 +133,14 @@ $10,000 accounts, plus a five-year BTC/ETH check of their premises at flat DVOL.
     python3 model/trend_history.py                    # Part B: Deribit bars + DVOL, Binance 1h klines -> reports/trend_hist_*.csv
     python3 model/trend_bt.py                         # Part A: rules, decision rule, accounts -> reports/trend_*.csv
     python3 model/report_trend.py                     # reports/fig_trend_*.png, reports/trend_rules_tables.md
+
+## Live rules at larger stakes (added 19 Dec 2026)
+
+The live book (R3c in Stressed + E14 in Trending up / down) rerun at 1%, 3%, 5% and 7% of the account per bet, per
+coin and all coins, with the no-leverage cash cap made explicit, near-ruin flags, loss clusters, a ±10% / ±20% shock
+estimate and a 1%–30% stake sweep. Two sizings: every signal day is an entry (as in the 1% backtests; reproduces
+`trend_bt`'s live book to the cent at 1%) and one entry per market. Results: `reports/stakes.md` (all tables:
+`reports/stakes_tables.md`).
+
+    python3 model/stakes_bt.py                        # seconds -> reports/stakes_*.csv
+    python3 model/report_stakes.py                    # reports/fig_stakes_*.png, reports/stakes_tables.md
