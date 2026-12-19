@@ -70,7 +70,10 @@ Plan: reports/view_free_rules_spec.md (fixed before running). Results: reports/v
   Hurdle rules without the Stressed filter lost money in months when the coin rose.
 - Deribit has no free historical order books: the ask smile is the mid smile x (1 + h), h = one day's quoted relative
   half-spread (BTC 1.5%, ETH 1.7%, SOL 1.2% of vol; estimate). Fills print 0.1-0.6% of vol from Deribit's mark.
-- Adopting the rule on the live page (best bets, wick allowance and 0.25c floor dropped) waits for Tim's approval.
+- Live page (Tim approved 19 Dec): best bets use this rule in Stressed only (`best_bet_rules` in config/monitor.json,
+  `best_rule` / `apply_best_rule` in monitor.py). Other regimes keep the two hurdles until a tested rule replaces them
+  (trending-regime rules are being backtested separately). The landing panel shows each coin's regime, why, the rule
+  in use and its backtest; a new live rule needs a `backtest` id that exists in reports/vf_by_rule.csv.
 
 ## Added 19 Dec 2026: trending-regime rules (backtest only; live monitor unchanged)
 Plan: reports/trend_rules_spec.md (fixed before running). Results: reports/trend_rules.md. Code: `model/trend_bt.py`,

@@ -85,7 +85,11 @@ with `lv_touch.run` on the first Deribit expiry at or after that window end. Hos
 gamma-api.polymarket.com only (Binance's API is geo-blocked from US-hosted runners).
 
 - Settings: `config/monitor.json`. `view_vol_pct` null means the HAR realised-vol forecast; set a number for your own
-  view. `min_edge_c`: a market that passes both hurdles is a best bet only if its view edge is at least this.
+  view. Best bets follow each coin's regime. `best_bet_rules` lists the regimes with their own rule: Stressed uses
+  `market_edge` (YES bid − taker fee − smile local-vol fair ≥ 1c; no vol view, no wick allowance; picked and
+  backtested in `reports/view_free_rules.md`, id `R3c:stressed`). Regimes not listed keep the two hurdles, where
+  `min_edge_c` is the minimum view edge. The page's top panel shows each coin's regime, why, the rule in use and that
+  rule's backtest (read from `reports/vf_by_rule.csv` and `reports/vf_equity_summary.csv` into `backtest.json`).
   `max_pde_steps` caps PDE time steps for long windows (300 steps against the uncapped 96 per day moved fair values
   by at most 0.01c on the 18 Dec snapshot).
 - Resolved markets (Gamma `closed`) are dropped. Re-listed markets count from their own start date, as their rules say.
@@ -97,7 +101,8 @@ gamma-api.polymarket.com only (Binance's API is geo-blocked from US-hosted runne
   which the job appends once a day on the first run after 08:00 UTC (it matches the smiles' 08:00 snapshot).
 - Outputs: `latest.json` (everything on the page, plus `changes`: new best bets and regime changes since the previous
   run, for alerts; a best bet is not re-alerted within 24 hours), `regime.json` (400 days of regime features),
-  `history.json` (45 days of per-run summaries), `backtest.json` (summary of `reports/` CSVs).
+  `history.json` (45 days of per-run summaries), `backtest.json` (summary of `reports/` CSVs, including
+  `strategies`: the backtest of each live rule). `latest.json["regime_rules"]` maps every regime to its rule.
 - The workflow reads the previous run's JSON back from the published site instead of committing it every hour, so
   main does not grow by about 300 KB an hour. It commits only `data/live/*.csv`, at most once a day; that commit also
   keeps the repository active, so GitHub does not pause the schedule after 60 quiet days.

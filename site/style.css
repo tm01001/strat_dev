@@ -129,6 +129,28 @@ button.theme {
 .facts span + span::before { content: " · "; }
 .regime-name { font-size: 20px; font-weight: 600; }
 
+/* landing: regime and strategy per coin */
+#coin-cards { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); margin-top: 12px; }
+@media (max-width: 440px) { #coin-cards { grid-template-columns: 1fr; } }
+.card.coin { display: flex; flex-direction: column; }
+.card.coin .tiles { margin-top: auto; padding-top: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kicker {
+  display: flex; align-items: center; gap: 4px; margin-top: 14px;
+  color: var(--text-secondary); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.kicker .tag { text-transform: none; letter-spacing: 0; }
+.regime-big { font-size: 26px; font-weight: 650; line-height: 1.2; margin-top: 2px; }
+.why { margin: 4px 0 2px; }
+.card.coin p.muted { margin: 0; }
+.strat { margin-top: 14px; padding-top: 2px; border-top: 1px solid var(--grid); }
+.strat-name { font-size: 15px; font-weight: 600; margin-top: 4px; }
+.strat-note { margin: 4px 0 0; color: var(--text-secondary); font-size: 12px; }
+.strat-note b { color: var(--text-primary); font-weight: 600; }
+.tag.tested { background: var(--best-bg); color: var(--link); border-color: transparent; }
+.tag.plain { border-style: dashed; }
+table.map td, table.map th { vertical-align: top; }
+table.map td.wrap { min-width: 180px; }
+
 /* tables */
 .table-wrap { overflow-x: auto; margin-top: 8px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
