@@ -49,6 +49,8 @@ Results: `reports/backtest_v2.md` (findings, method, caveats), CSVs and PNGs in 
     # Step 5: charts and generated tables
     python3 model/report_v2.py                          # -> reports/fig_*.png, reports/backtest_v2_tables.md
     python3 -m pytest -q tests
+    # tables only, from the saved row-level outputs (no fetching or pricing):
+    python3 model/backtest_v2.py --tables-only; python3 model/polymarket_bt.py --tables-only
 
 Hosts used (allow them in the sandbox): www.deribit.com, history.deribit.com, data.binance.vision,
 gamma-api.polymarket.com, data-api.polymarket.com (Polymarket moved price history there from clob.polymarket.com).
@@ -58,5 +60,10 @@ gamma-api.polymarket.com, data-api.polymarket.com (Polymarket moved price histor
   from trade price + iv, deep-ITM / sub-tick / outlier filters, size-weighted strike points, SVI per expiry (lv_touch's
   objective, bounded least squares), quality flag (good / thin / unusable), total-variance interpolation in maturity.
 - `model/touchlib.py` - ET month-end windows, Polymarket-style levels, Binance settlement, local-vol and flat-vol touches.
-- `model/backtest_v2.py` - Step 3; `model/polymarket_bt.py` - Step 4; `model/report_v2.py` - Step 5.
+- `model/backtest_v2.py` - Step 3: touches sold daily at 08:00 UTC to the ET month end, local-vol vs flat-vol prices,
+  Binance settlement, cluster-robust stats by settlement month.
+- `model/polymarket_bt.py` - Step 4: Polymarket monthly / yearly / by-date ladders, YES price at 12:00 UTC (the latest
+  daily time with a fresh price for every market: older histories are 12-hourly), sell at mid minus 0.5c / 1c, settle on
+  the actual resolution; Polymarket mid vs smile fair.
+- `model/report_v2.py` - Step 5: charts and generated tables.
 - Free Deribit trade history (history.deribit.com) starts 21 Nov 2024, so smiles cover 21 Nov 2024 - 17 Dec 2026.

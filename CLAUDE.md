@@ -30,14 +30,21 @@ Same pipeline for ETH (inverse options, DVOL) and SOL (SOL_USDC linear options, 
 Pipeline and rerun commands: README.md "Backtest v2 pipeline". Results: reports/backtest_v2.md.
 - Data layer exists: `data_sources/` (Deribit trades/instruments/perp bars/DVOL, Binance data.binance.vision 1m klines,
   Polymarket Gamma + price history). All pulls cached under `data/raw/` (gitignored); throttled with backoff.
-- Facts learned (Dec 2026): www.deribit.com returns no option trades older than ~7 days; history.deribit.com serves them
-  from 2024-11-21 only (longer history needs a paid source such as Tardis.dev: ask first). Trades carry no
+- Facts learned (Dec 2026): www.deribit.com returns no option trades for time-range queries; history.deribit.com serves
+  them from 2024-11-21 only (longer history needs a paid source such as Tardis.dev: ask first). Trades carry no
   underlying price, so `smiles.py` implies the forward from price + iv. SOL options are under currency USDC
   (prefix SOL_USDC-). Polymarket retired CLOB /prices-history (HTTP 410); use data-api.polymarket.com/v2/prices-history.
-  Gamma slugs are irregular (e.g. `...-in-october-985`): discover via /public-search, classify by title.
+  data-api params that work: tokenId + start/end in epoch seconds (span <= 15 days) + bucketSeconds=3600 for hourly;
+  hourly data exists only for recent markets (from ~Sep 2026), older ones only via interval=max (12 h points at 00:00 and
+  12:00 UTC). So the Polymarket panel is observed at 12:00 UTC: an 08:00 panel would use 8-hour-stale prices.
+  Gamma slugs are irregular (e.g. `...-in-october-985`): discover via /public-search, classify by title. Ladder kinds:
+  monthly, yearly, by-date ("by March 31"). Polymarket resolutions agree with Binance 1m highs/lows on every checked market.
   Binance spot files switched open_time to microseconds on 2025-01-01.
 - Smile quality: `day_quality` good / thin / unusable (judged on 3-120 day expiries); backtests skip unusable days and
   report good-only results as a robustness check. Interpolated maturities are labelled (interpolated / extrapolated).
 - Regime rules are unchanged (regime_core.py, BTC rules for every coin); the regime for trade day D is bar D-1's, which
   closes at D 08:00 UTC. SOL implied = 30-day ATM vol from the smiles (replaces the ETH-DVOL proxy).
+- Statistics: means with standard errors clustered by settlement month (Polymarket: by event); with fewer than 5
+  clusters only the mean is reported (`backtest_v2.MIN_CLUSTERS`). Treat cells under ~10 months as anecdotal.
+- Rebuild tables without repricing: `backtest_v2.py --tables-only`, `polymarket_bt.py --tables-only`.
 - Tests: `python3 -m pytest -q tests` (vanilla repricing < 0.5 vol pts, flat-vol PDE touch vs reflection < 0.1c, ...).
