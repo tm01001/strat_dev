@@ -178,8 +178,11 @@ def add_fair(panel, workers=4):
 
 def trades(panel):
     out = []
+    # Only events whose whole window has passed (Binance data covers it). In an unfinished event the only markets
+    # already resolved are those touched early (YES), so including them would bias P&L down.
+    done = panel[panel.resolution.notna() & panel.binance_hit_after.notna()]
     for hs in HALF_SPREADS:
-        x = panel[panel.resolution.notna()].copy()
+        x = done.copy()
         x["half_spread_c"] = hs * 100
         x["sell_px"] = x.p_mid - hs
         x = x[x.sell_px > 0.001]
@@ -211,7 +214,8 @@ def summarise_rich(panel, keys):
                          pm_mid_c=d.p_mid.mean() * 100, smile_fair_c=d.q_lv.mean() * 100, rich_c=st["mean"],
                          rich_median_c=d.diff_c.median(), se_c=st["se"], t_stat=st["t"], ess=st["ess"],
                          pct_rich=(d.diff_c > 0).mean() * 100,
-                         realised_pct=d.resolution.mean() * 100 if d.resolution.notna().any() else None))
+                         realised_pct=d.resolution[d.binance_hit_after.notna()].mean() * 100
+                         if (d.resolution.notna() & d.binance_hit_after.notna()).any() else None))
     return pd.DataFrame(rows)
 
 
