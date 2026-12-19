@@ -1,0 +1,13 @@
+rule,condition,value_c,holds
+A1,against-trend sales at fair: mean P&L > 0,7.68,True
+B2,with-trend sales earn less than against-trend sales,-2.276,True
+C1,with-trend sales at fair: mean P&L < 0,5.404,False
+E14,sales with <= 14 days earn more than all trending sales,0.1328,True
+E7,sales with <= 7 days earn more than all trending sales,-2.629,False
+A1c,against-trend sales at fair: mean P&L > 0,7.68,True
+B3,with-trend sales earn less than against-trend sales,-2.276,True
+C1c,with-trend sales at fair: mean P&L < 0,5.404,False
+D1c,with-trend sales at fair: mean P&L < 0,5.404,False
+D2c,A premise and C premise,,False
+T1,no condition (Polymarket vs smile; not testable here),,True
+T1c,no condition (Polymarket vs smile; not testable here),,True

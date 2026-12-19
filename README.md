@@ -114,3 +114,15 @@ rule. Plan fixed before running: `reports/view_free_rules_spec.md`. Results and 
     python3 model/viewfree_bt.py                      # ask-smile + delta repricing (~25 min) -> reports/vf_*.csv
     python3 model/viewfree_bt.py --tables-only        # from the saved data/derived/pm_panel_band.parquet (seconds)
     python3 model/report_vf.py                        # reports/fig_vf_*.png, reports/view_free_rules_tables.md
+
+## Trending-regime rules (added 19 Dec 2026)
+
+Four ideas for best bets on Trending up / Trending down days (sell only against the trend, a higher edge bar with the
+trend, buy YES where the ask is below smile fair, shorter expiries only), backtested on the Polymarket panel with
+$10,000 accounts, plus a five-year BTC/ETH check of their premises at flat DVOL. Plan fixed before running:
+`reports/trend_rules_spec.md`. Results and recommendation: `reports/trend_rules.md` (all tables:
+`reports/trend_rules_tables.md`).
+
+    python3 model/trend_history.py                    # Part B: Deribit bars + DVOL, Binance 1h klines -> reports/trend_hist_*.csv
+    python3 model/trend_bt.py                         # Part A: rules, decision rule, accounts -> reports/trend_*.csv
+    python3 model/report_trend.py                     # reports/fig_trend_*.png, reports/trend_rules_tables.md

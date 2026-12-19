@@ -71,3 +71,15 @@ Plan: reports/view_free_rules_spec.md (fixed before running). Results: reports/v
 - Deribit has no free historical order books: the ask smile is the mid smile x (1 + h), h = one day's quoted relative
   half-spread (BTC 1.5%, ETH 1.7%, SOL 1.2% of vol; estimate). Fills print 0.1-0.6% of vol from Deribit's mark.
 - Adopting the rule on the live page (best bets, wick allowance and 0.25c floor dropped) waits for Tim's approval.
+
+## Added 19 Dec 2026: trending-regime rules (backtest only; live monitor unchanged)
+Plan: reports/trend_rules_spec.md (fixed before running). Results: reports/trend_rules.md. Code: `model/trend_bt.py`,
+`model/trend_history.py`, `model/report_trend.py`.
+- The plan's decision rule picked E14 for Trending up / down: bid - fee - smile fair >= 1c AND <= 14 days to the window
+  end, both sides (+12.6c per $1, 116 monthly-ladder trades, 19 months). Live book R3c-in-Stressed + E14: Sharpe 1.70 vs
+  1.47 for R3c alone. Selling only against the trend, a higher bar with the trend, and buying YES below fair did not
+  qualify; buying lost money.
+- Five-year check (BTC/ETH, May 2021-Nov 2026, flat DVOL, Binance 1h settlement): with- vs against-trend made no
+  difference before Nov 2024; short expiries beat long ones only in the Polymarket period. `data_sources/binance.py`
+  takes interval "1h" for long histories.
+- Adopting E14 on the live page waits for Tim's approval. Weekly ladders (all <= 7 days) were not tested.

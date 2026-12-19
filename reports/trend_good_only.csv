@@ -1,0 +1,949 @@
+coin,kind,half_spread_c,direction,rule,idea,label,trades,sells,buys,markets,months,clusters,pnl_c,se_c,t_stat,ess,hit_pct,edge_c,mid_c,days_left,worst_cluster,worst_cluster_pnl_c
+BTC,by-date,0.5,Both trends,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,T0,reference,Sell everything,6,6,0,6,1,1,11.48,,,,16.67,5.883,28.75,77.67,what-price-will-ethereum-hit-by-march-31,11.48
+ETH,by-date,0.5,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,T0,reference,Sell everything,6,6,0,6,1,1,11.48,,,,16.67,5.883,28.75,77.67,what-price-will-ethereum-hit-by-march-31,11.48
+SOL,by-date,0.5,Both trends,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,T0,reference,Sell everything,6,6,0,6,1,1,11.48,,,,16.67,5.883,28.75,77.67,2025-04-01T03:59:59+00:00,11.48
+All coins,by-date,0.5,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,T0,reference,Sell everything,6,6,0,6,1,1,11.48,,,,16.67,5.883,28.75,77.67,2025-04-01T03:59:59+00:00,11.48
+BTC,by-date,1,Both trends,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,T0,reference,Sell everything,6,6,0,6,1,1,10.98,,,,16.67,5.386,28.75,77.67,what-price-will-ethereum-hit-by-march-31,10.98
+ETH,by-date,1,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,T0,reference,Sell everything,6,6,0,6,1,1,10.98,,,,16.67,5.386,28.75,77.67,what-price-will-ethereum-hit-by-march-31,10.98
+SOL,by-date,1,Both trends,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,T0,reference,Sell everything,6,6,0,6,1,1,10.98,,,,16.67,5.386,28.75,77.67,2025-04-01T03:59:59+00:00,10.98
+All coins,by-date,1,Trending up,T0,reference,Sell everything,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,T0,reference,Sell everything,6,6,0,6,1,1,10.98,,,,16.67,5.386,28.75,77.67,2025-04-01T03:59:59+00:00,10.98
+BTC,monthly,0.5,Both trends,T0,reference,Sell everything,555,555,0,108,12,12,1.37,2.562,0.5349,87.4,16.4,-0.7839,18.35,16.12,what-price-will-bitcoin-hit-in-september-2026,-27.84
+BTC,monthly,0.5,Trending up,T0,reference,Sell everything,453,453,0,80,9,9,-0.1031,2.661,-0.03874,92.42,19.43,-0.862,19.91,17.2,what-price-will-bitcoin-hit-in-september-2026,-27.84
+BTC,monthly,0.5,Trending down,T0,reference,Sell everything,102,102,0,28,3,3,7.914,,,,2.941,-0.4372,11.42,11.3,what-price-will-bitcoin-hit-in-november-2025,0.4455
+ETH,monthly,0.5,Both trends,T0,reference,Sell everything,1320,1320,0,264,21,21,0.3331,2.423,0.1375,160,20.98,-1.122,21.92,18.38,what-price-will-ethereum-hit-in-september-2026,-27.06
+ETH,monthly,0.5,Trending up,T0,reference,Sell everything,970,970,0,181,16,16,-0.02251,3.2,-0.007035,103.2,23.92,-1.186,24.51,18.49,what-price-will-ethereum-hit-in-september-2026,-27.06
+ETH,monthly,0.5,Trending down,T0,reference,Sell everything,350,350,0,91,8,8,1.319,2.326,0.567,113.2,12.86,-0.9435,14.76,18.09,what-price-will-ethereum-hit-in-january-2026,-74.86
+SOL,monthly,0.5,Both trends,T0,reference,Sell everything,737,737,0,202,19,19,0.6797,3.253,0.209,106.1,16.82,-0.8671,18.1,18.59,what-price-will-solana-hit-in-october-452,-25.9
+SOL,monthly,0.5,Trending up,T0,reference,Sell everything,578,578,0,140,13,13,2.333,3.771,0.6187,84.16,15.92,-0.9568,18.85,18.41,what-price-will-solana-hit-in-october-452,-25.9
+SOL,monthly,0.5,Trending down,T0,reference,Sell everything,159,159,0,67,7,7,-5.331,3.881,-1.374,53.85,20.13,-0.541,15.38,19.25,what-price-will-solana-hit-in-february,-22.88
+All coins,monthly,0.5,Both trends,T0,reference,Sell everything,2612,2612,0,574,25,25,0.6513,1.754,0.3713,296.6,18.84,-0.9781,20.08,17.96,2025-03-01T04:59:59+00:00,-22.88
+All coins,monthly,0.5,Trending up,T0,reference,Sell everything,2001,2001,0,401,19,19,0.6397,2.161,0.296,215.5,20.59,-1.046,21.83,18.17,2026-10-01T03:59:59+00:00,-20.91
+All coins,monthly,0.5,Trending down,T0,reference,Sell everything,611,611,0,186,10,10,0.6892,2.537,0.2716,94.14,13.09,-0.7543,14.36,17.26,2026-02-01T04:59:59+00:00,-74.86
+BTC,monthly,1,Both trends,T0,reference,Sell everything,459,459,0,93,11,11,1.09,3.115,0.3498,71.45,19.83,-1.401,22.02,16.43,what-price-will-bitcoin-hit-in-september-2026,-28.34
+BTC,monthly,1,Trending up,T0,reference,Sell everything,376,376,0,71,9,9,-0.688,3.201,-0.2149,76.99,23.4,-1.493,23.82,17.49,what-price-will-bitcoin-hit-in-september-2026,-28.34
+BTC,monthly,1,Trending down,T0,reference,Sell everything,83,83,0,22,2,2,9.143,,,,3.614,-0.9804,13.83,11.62,what-price-will-bitcoin-hit-in-february-2026,6.879
+ETH,monthly,1,Both trends,T0,reference,Sell everything,1179,1179,0,242,21,21,-0.1641,2.712,-0.0605,142.9,23.49,-1.697,24.44,18.86,what-price-will-ethereum-hit-in-september-2026,-27.56
+ETH,monthly,1,Trending up,T0,reference,Sell everything,869,869,0,167,15,15,-0.5617,3.579,-0.1569,92.1,26.7,-1.761,27.26,18.92,what-price-will-ethereum-hit-in-september-2026,-27.56
+ETH,monthly,1,Trending down,T0,reference,Sell everything,310,310,0,82,8,8,0.9505,2.633,0.3609,99.73,14.52,-1.521,16.56,18.7,what-price-will-ethereum-hit-in-january-2026,-75.35
+SOL,monthly,1,Both trends,T0,reference,Sell everything,647,647,0,186,18,18,0.383,3.663,0.1046,94.16,19.01,-1.431,20.5,19.06,what-price-will-solana-hit-in-february,-34.11
+SOL,monthly,1,Trending up,T0,reference,Sell everything,513,513,0,131,12,12,2.282,4.197,0.5438,75.41,17.74,-1.522,21.13,18.91,what-price-will-solana-hit-in-october-452,-26.39
+SOL,monthly,1,Trending down,T0,reference,Sell everything,134,134,0,60,7,7,-6.888,4.731,-1.456,42.72,23.88,-1.083,18.09,19.64,what-price-will-solana-hit-in-february,-34.11
+All coins,monthly,1,Both trends,T0,reference,Sell everything,2285,2285,0,521,25,25,0.2427,1.994,0.1217,261.2,21.49,-1.562,22.84,18.43,2025-03-01T04:59:59+00:00,-34.11
+All coins,monthly,1,Trending up,T0,reference,Sell everything,1758,1758,0,369,18,18,0.2412,2.45,0.09843,189.9,23.38,-1.634,24.73,18.61,2026-10-01T03:59:59+00:00,-22.59
+All coins,monthly,1,Trending down,T0,reference,Sell everything,527,527,0,164,10,10,0.2478,2.943,0.08418,81.13,15.18,-1.324,16.52,17.83,2026-02-01T04:59:59+00:00,-75.35
+BTC,yearly,0.5,Both trends,T0,reference,Sell everything,58,58,0,16,1,1,12.68,,,,13.79,2.968,27.11,191.5,what-price-will-bitcoin-hit-in-2025,12.68
+BTC,yearly,0.5,Trending up,T0,reference,Sell everything,48,48,0,10,1,1,12.88,,,,16.67,3.574,30.19,225,what-price-will-bitcoin-hit-in-2025,12.88
+BTC,yearly,0.5,Trending down,T0,reference,Sell everything,10,10,0,10,1,1,11.75,,,,0,0.06198,12.32,30.71,what-price-will-bitcoin-hit-in-2025,11.75
+ETH,yearly,0.5,Both trends,T0,reference,Sell everything,143,143,0,17,1,1,5.483,,,,13.29,4.066,19.38,159.4,what-price-will-ethereum-hit-in-2025,5.483
+ETH,yearly,0.5,Trending up,T0,reference,Sell everything,83,83,0,13,1,1,10.23,,,,9.639,5.316,20.48,148.6,what-price-will-ethereum-hit-in-2025,10.23
+ETH,yearly,0.5,Trending down,T0,reference,Sell everything,60,60,0,16,1,1,-1.077,,,,18.33,2.338,17.85,174.3,what-price-will-ethereum-hit-in-2025,-1.077
+SOL,yearly,0.5,Both trends,T0,reference,Sell everything,20,20,0,11,1,1,-4.51,,,,30,0.695,26.13,90.91,what-price-will-solana-hit-before-2026,-4.51
+SOL,yearly,0.5,Trending up,T0,reference,Sell everything,11,11,0,11,1,1,-4.696,,,,36.36,1.108,32.35,128.7,what-price-will-solana-hit-before-2026,-4.696
+SOL,yearly,0.5,Trending down,T0,reference,Sell everything,9,9,0,9,1,1,-4.282,,,,22.22,0.1906,18.53,44.71,what-price-will-solana-hit-before-2026,-4.282
+All coins,yearly,0.5,Both trends,T0,reference,Sell everything,221,221,0,44,1,1,6.468,,,,14.93,3.473,22.02,161.6,2026-01-01T04:59:59+00:00,6.468
+All coins,yearly,0.5,Trending up,T0,reference,Sell everything,142,142,0,34,1,1,9.966,,,,14.08,4.401,24.68,172.9,2026-01-01T04:59:59+00:00,9.966
+All coins,yearly,0.5,Trending down,T0,reference,Sell everything,79,79,0,35,1,1,0.1812,,,,16.46,1.805,17.23,141.4,2026-01-01T04:59:59+00:00,0.1812
+BTC,yearly,1,Both trends,T0,reference,Sell everything,56,56,0,15,1,1,12.63,,,,14.29,2.577,28.05,197.2,what-price-will-bitcoin-hit-in-2025,12.63
+BTC,yearly,1,Trending up,T0,reference,Sell everything,48,48,0,10,1,1,12.38,,,,16.67,3.076,30.19,225,what-price-will-bitcoin-hit-in-2025,12.38
+BTC,yearly,1,Trending down,T0,reference,Sell everything,8,8,0,8,1,1,14.14,,,,0,-0.4162,15.23,30.71,what-price-will-bitcoin-hit-in-2025,14.14
+ETH,yearly,1,Both trends,T0,reference,Sell everything,138,138,0,17,1,1,5.174,,,,13.77,3.708,20.05,164,what-price-will-ethereum-hit-in-2025,5.174
+ETH,yearly,1,Trending up,T0,reference,Sell everything,83,83,0,13,1,1,9.729,,,,9.639,4.819,20.48,148.6,what-price-will-ethereum-hit-in-2025,9.729
+ETH,yearly,1,Trending down,T0,reference,Sell everything,55,55,0,15,1,1,-1.699,,,,20,2.031,19.4,187.1,what-price-will-ethereum-hit-in-2025,-1.699
+SOL,yearly,1,Both trends,T0,reference,Sell everything,20,20,0,11,1,1,-5.007,,,,30,0.1975,26.13,90.91,what-price-will-solana-hit-before-2026,-5.007
+SOL,yearly,1,Trending up,T0,reference,Sell everything,11,11,0,11,1,1,-5.194,,,,36.36,0.6096,32.35,128.7,what-price-will-solana-hit-before-2026,-5.194
+SOL,yearly,1,Trending down,T0,reference,Sell everything,9,9,0,9,1,1,-4.779,,,,22.22,-0.3062,18.53,44.71,what-price-will-solana-hit-before-2026,-4.779
+All coins,yearly,1,Both trends,T0,reference,Sell everything,214,214,0,43,1,1,6.174,,,,15.42,3.084,22.71,165.8,2026-01-01T04:59:59+00:00,6.174
+All coins,yearly,1,Trending up,T0,reference,Sell everything,142,142,0,34,1,1,9.468,,,,14.08,3.903,24.68,172.9,2026-01-01T04:59:59+00:00,9.468
+All coins,yearly,1,Trending down,T0,reference,Sell everything,72,72,0,32,1,1,-0.3241,,,,18.06,1.467,18.83,151.9,2026-01-01T04:59:59+00:00,-0.3241
+BTC,by-date,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",183,183,0,70,11,11,3.246,3.182,1.02,48.6,10.93,0.9899,14.75,12.16,what-price-will-bitcoin-hit-in-september-2026,-21.84
+BTC,monthly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",149,149,0,50,9,9,1.778,3.514,0.5061,45.27,13.42,0.9654,15.78,12.49,what-price-will-bitcoin-hit-in-september-2026,-21.84
+BTC,monthly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",34,34,0,20,2,2,9.677,,,,0,1.097,10.25,10.71,what-price-will-bitcoin-hit-in-february-2026,6.797
+ETH,monthly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",315,315,0,133,21,21,3.092,5.31,0.5822,38.19,22.86,1.504,26.57,17.5,what-price-will-ethereum-hit-in-january-2026,-49.28
+ETH,monthly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",204,204,0,80,16,16,4.137,7.486,0.5526,22.83,27.94,1.692,32.72,18.36,what-price-will-ethereum-hit-in-july,-29.65
+ETH,monthly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",111,111,0,56,8,8,1.17,6.104,0.1917,18.97,13.51,1.157,15.27,15.91,what-price-will-ethereum-hit-in-january-2026,-98.76
+SOL,monthly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",267,267,0,131,18,18,3.679,3.162,1.164,79.22,13.11,0.9123,17.38,18.68,what-price-will-solana-hit-in-september,-10.78
+SOL,monthly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",209,209,0,95,12,12,5.505,3.5,1.573,60.24,11,0.8858,17.1,17.57,what-price-will-solana-hit-in-september,-10.78
+SOL,monthly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",58,58,0,41,7,7,-2.899,4.79,-0.6053,41.23,20.69,1.008,18.39,22.67,what-price-will-solana-hit-in-april,-14.7
+All coins,monthly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",765,765,0,334,25,25,3.334,2.775,1.201,108.5,16.6,1.174,20.54,16.63,2026-10-01T03:59:59+00:00,-12.24
+All coins,monthly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",562,562,0,225,18,18,4.02,3.325,1.209,80.16,17.79,1.2,22.42,16.51,2026-10-01T03:59:59+00:00,-12.24
+All coins,monthly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",203,203,0,117,10,10,1.432,4.88,0.2935,29.15,13.3,1.104,15.32,16.97,2026-02-01T04:59:59+00:00,-98.76
+BTC,monthly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",97,97,0,46,11,11,3.707,4.961,0.7474,29.02,14.43,1.2,19.25,11.07,what-price-will-bitcoin-hit-in-september-2026,-23.68
+BTC,monthly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",81,81,0,37,9,9,1.495,5.626,0.2658,25,17.28,1.116,19.89,11.61,what-price-will-bitcoin-hit-in-september-2026,-23.68
+BTC,monthly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",16,16,0,9,2,2,14.91,,,,0,1.626,16.02,8.372,what-price-will-bitcoin-hit-in-february-2026,11.05
+ETH,monthly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",194,194,0,84,17,17,5.166,6.674,0.774,28.99,27.32,1.812,33.63,18.04,what-price-will-ethereum-hit-in-january-2026,-99.26
+ETH,monthly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",133,133,0,54,11,11,7.145,8.504,0.8402,19.28,31.58,1.983,39.89,18.95,what-price-will-ethereum-hit-in-may,-74.69
+ETH,monthly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",61,61,0,31,7,7,0.8491,9.716,0.0874,11.2,18.03,1.438,20,16.07,what-price-will-ethereum-hit-in-january-2026,-99.26
+SOL,monthly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",155,155,0,92,18,18,3.912,4.57,0.856,49.6,17.42,0.8932,22.45,18.67,what-price-will-solana-hit-in-july-717,-14.24
+SOL,monthly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",120,120,0,71,12,12,4.759,5.297,0.8983,37.09,15.83,0.8533,21.7,17.47,what-price-will-solana-hit-in-july-717,-14.24
+SOL,monthly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",35,35,0,24,7,7,1.009,7.205,0.14,20.01,22.86,1.03,24.99,22.8,what-price-will-solana-hit-in-april,-16.33
+All coins,monthly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",446,446,0,222,24,24,4.413,4.006,1.102,66.86,21.08,1.359,26.62,16.75,2025-08-01T03:59:59+00:00,-18.41
+All coins,monthly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",334,334,0,162,17,17,4.918,4.689,1.049,50.94,22.46,1.367,28.5,16.64,2025-08-01T03:59:59+00:00,-18.41
+All coins,monthly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",112,112,0,64,10,10,2.907,7.294,0.3985,17.65,16.96,1.337,20.99,17.07,2026-02-01T04:59:59+00:00,-99.26
+BTC,yearly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",48,48,0,15,1,1,9.878,,,,14.58,4.328,25.08,194.3,what-price-will-bitcoin-hit-in-2025,9.878
+BTC,yearly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",41,41,0,10,1,1,10.44,,,,17.07,4.822,28.15,222.3,what-price-will-bitcoin-hit-in-2025,10.44
+BTC,yearly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",7,7,0,7,1,1,6.569,,,,0,1.436,7.121,30.71,what-price-will-bitcoin-hit-in-2025,6.569
+ETH,yearly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",128,128,0,12,1,1,8.133,,,,7.812,5.479,16.55,152.3,what-price-will-ethereum-hit-in-2025,8.133
+ETH,yearly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",80,80,0,12,1,1,11.56,,,,7.5,5.617,19.67,149.2,what-price-will-ethereum-hit-in-2025,11.56
+ETH,yearly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",48,48,0,11,1,1,2.427,,,,8.333,5.247,11.34,157.6,what-price-will-ethereum-hit-in-2025,2.427
+SOL,yearly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",13,13,0,8,1,1,12.06,,,,7.692,5.349,20.37,83.48,what-price-will-solana-hit-before-2026,12.06
+SOL,yearly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",6,6,0,6,1,1,19.82,,,,16.67,9.16,37.17,128.7,what-price-will-solana-hit-before-2026,19.82
+SOL,yearly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",7,7,0,7,1,1,5.415,,,,0,2.082,5.964,44.71,what-price-will-solana-hit-before-2026,5.415
+All coins,yearly,0.5,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",189,189,0,35,1,1,8.847,,,,9.524,5.178,18.98,158.3,2026-01-01T04:59:59+00:00,8.847
+All coins,yearly,0.5,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",127,127,0,28,1,1,11.59,,,,11.02,5.528,23.23,171.8,2026-01-01T04:59:59+00:00,11.59
+All coins,yearly,0.5,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",62,62,0,25,1,1,3.232,,,,6.452,4.46,10.25,130.5,2026-01-01T04:59:59+00:00,3.232
+BTC,yearly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",44,44,0,13,1,1,9.481,,,,15.91,4.198,26.51,204.6,what-price-will-bitcoin-hit-in-2025,9.481
+BTC,yearly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",40,40,0,10,1,1,9.412,,,,17.5,4.433,28.04,222,what-price-will-bitcoin-hit-in-2025,9.412
+BTC,yearly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",4,4,0,4,1,1,10.17,,,,0,1.852,11.25,30.71,what-price-will-bitcoin-hit-in-2025,10.17
+ETH,yearly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",120,120,0,12,1,1,7.591,,,,8.333,5.335,17.03,158.6,what-price-will-ethereum-hit-in-2025,7.591
+ETH,yearly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",78,78,0,12,1,1,10.48,,,,7.692,5.263,19.28,149.5,what-price-will-ethereum-hit-in-2025,10.48
+ETH,yearly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",42,42,0,10,1,1,2.226,,,,9.524,5.468,12.83,175.4,what-price-will-ethereum-hit-in-2025,2.226
+SOL,yearly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",13,13,0,8,1,1,11.57,,,,7.692,4.852,20.37,83.48,what-price-will-solana-hit-before-2026,11.57
+SOL,yearly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",6,6,0,6,1,1,19.32,,,,16.67,8.661,37.17,128.7,what-price-will-solana-hit-before-2026,19.32
+SOL,yearly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",7,7,0,7,1,1,4.92,,,,0,1.587,5.964,44.71,what-price-will-solana-hit-before-2026,4.92
+All coins,yearly,1,Both trends,T1,baseline,"Market hurdle (edge > 0), both sides",177,177,0,33,1,1,8.353,,,,10.17,5.017,19.63,164.5,2026-01-01T04:59:59+00:00,8.353
+All coins,yearly,1,Trending up,T1,baseline,"Market hurdle (edge > 0), both sides",124,124,0,28,1,1,10.56,,,,11.29,5.159,22.97,171.9,2026-01-01T04:59:59+00:00,10.56
+All coins,yearly,1,Trending down,T1,baseline,"Market hurdle (edge > 0), both sides",53,53,0,21,1,1,3.181,,,,7.547,4.683,11.8,147.2,2026-01-01T04:59:59+00:00,3.181
+BTC,by-date,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",56,56,0,33,10,10,5.507,8.542,0.6448,12.45,17.86,2.438,24,11.29,what-price-will-bitcoin-hit-in-may,-48.6
+BTC,monthly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",43,43,0,24,8,8,1.755,10.8,0.1624,9.169,23.26,2.425,25.65,12.55,what-price-will-bitcoin-hit-in-may,-48.6
+BTC,monthly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",13,13,0,9,2,2,17.92,,,,0,2.484,18.55,7.147,what-price-will-bitcoin-hit-in-february-2026,13.2
+ETH,monthly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",139,139,0,62,14,14,7.736,8.005,0.9664,21.92,27.34,2.943,35.74,18.14,what-price-will-ethereum-hit-in-july,-73.54
+ETH,monthly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",94,94,0,38,9,9,10.12,10.09,1.003,15.77,31.91,3.214,42.71,19.05,what-price-will-ethereum-hit-in-july,-73.54
+ETH,monthly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",45,45,0,24,6,6,2.753,11.75,0.2343,7.045,17.78,2.377,21.16,16.25,what-price-will-ethereum-hit-in-april,-23.88
+SOL,monthly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",92,92,0,62,16,16,3.565,3.788,0.9411,72.25,19.57,1.824,23.76,17.72,what-price-will-solana-hit-in-july-717,-11.19
+SOL,monthly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",69,69,0,48,12,12,4.923,4.445,1.108,53.9,17.39,1.784,22.94,16,what-price-will-solana-hit-in-july-717,-11.19
+SOL,monthly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",23,23,0,16,5,5,-0.5077,6.232,-0.08147,23,26.09,1.946,26.2,22.85,what-price-will-solana-hit-in-november-2026,-9.498
+All coins,monthly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",287,287,0,157,23,23,5.964,5.129,1.163,45.07,23,2.486,29.61,16.67,2025-08-01T03:59:59+00:00,-20.39
+All coins,monthly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",206,206,0,110,17,17,6.634,6.334,1.047,32.73,25.24,2.57,32.53,16.67,2025-08-01T03:59:59+00:00,-20.39
+All coins,monthly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",81,81,0,49,8,8,4.261,8.355,0.51,12.47,17.28,2.272,22.17,16.66,2025-05-01T03:59:59+00:00,-17.24
+BTC,monthly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",36,36,0,24,9,9,15.8,5.466,2.89,23.48,8.333,2.641,25.28,8.91,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",26,26,0,17,7,7,13.79,7.514,1.835,15.84,11.54,2.753,26.47,9.958,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",10,10,0,7,2,2,21.03,,,,0,2.352,22.17,6.183,what-price-will-bitcoin-hit-in-february-2026,16.61
+ETH,monthly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",102,102,0,48,12,12,12.23,8.535,1.433,17.43,25.49,3.069,38.89,18.41,what-price-will-ethereum-hit-in-april,-46.84
+ETH,monthly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",74,74,0,32,8,8,14.81,9.886,1.498,13.56,28.38,3.251,44.37,18.84,what-price-will-ethereum-hit-in-july,-42.74
+ETH,monthly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",28,28,0,16,5,5,5.401,15.8,0.3418,4.406,17.86,2.587,24.41,17.27,what-price-will-ethereum-hit-in-april,-46.84
+SOL,monthly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",55,55,0,38,12,12,3.254,6,0.5422,39.85,23.64,1.75,28.04,17.33,what-price-will-solana-hit-in-november-2026,-26.2
+SOL,monthly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",40,40,0,29,10,10,6.387,7.995,0.7989,22.56,20,1.712,27.54,14.59,what-price-will-solana-hit-in-july-717,-18.47
+SOL,monthly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",15,15,0,10,3,3,-5.102,,,,33.33,1.852,29.37,24.61,what-price-will-solana-hit-in-november-2026,-26.2
+All coins,monthly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",193,193,0,110,22,22,10.34,5.942,1.74,34.59,21.76,2.613,33.26,16.33,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",140,140,0,78,17,17,12.21,6.945,1.759,26.44,22.86,2.719,36.24,15.98,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",53,53,0,33,7,7,5.377,10.77,0.499,9.181,18.87,2.335,25.39,17.25,2025-05-01T03:59:59+00:00,-23.6
+BTC,yearly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",40,40,0,12,1,1,12.45,,,,12.5,5.098,25.57,211.7,what-price-will-bitcoin-hit-in-2025,12.45
+BTC,yearly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",38,38,0,10,1,1,12.08,,,,13.16,5.154,25.87,221.2,what-price-will-bitcoin-hit-in-2025,12.08
+BTC,yearly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",2,2,0,2,1,1,19.35,,,,0,4.036,20,30.71,what-price-will-bitcoin-hit-in-2025,19.35
+ETH,yearly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",113,113,0,12,1,1,8.488,,,,8.85,6.146,17.95,163.6,what-price-will-ethereum-hit-in-2025,8.488
+ETH,yearly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",74,74,0,12,1,1,11.47,,,,8.108,6.029,20.2,152.3,what-price-will-ethereum-hit-in-2025,11.47
+ETH,yearly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",39,39,0,10,1,1,2.826,,,,10.26,6.369,13.67,185.1,what-price-will-ethereum-hit-in-2025,2.826
+SOL,yearly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",12,12,0,8,1,1,12.99,,,,8.333,5.712,21.94,86.71,what-price-will-solana-hit-before-2026,12.99
+SOL,yearly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",6,6,0,6,1,1,19.82,,,,16.67,9.16,37.17,128.7,what-price-will-solana-hit-before-2026,19.82
+SOL,yearly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",6,6,0,6,1,1,6.153,,,,0,2.265,6.708,44.71,what-price-will-solana-hit-before-2026,6.153
+All coins,yearly,0.5,Both trends,T1c,baseline,"Edge >= 1c, both sides",165,165,0,32,1,1,9.775,,,,9.697,5.861,20.09,169.6,2026-01-01T04:59:59+00:00,9.775
+All coins,yearly,0.5,Trending up,T1c,baseline,"Edge >= 1c, both sides",118,118,0,28,1,1,12.09,,,,10.17,5.906,22.89,173.3,2026-01-01T04:59:59+00:00,12.09
+All coins,yearly,0.5,Trending down,T1c,baseline,"Edge >= 1c, both sides",47,47,0,18,1,1,3.954,,,,8.511,5.745,13.05,160.6,2026-01-01T04:59:59+00:00,3.954
+BTC,yearly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",39,39,0,12,1,1,12.6,,,,10.26,4.701,23.98,211.1,what-price-will-bitcoin-hit-in-2025,12.6
+BTC,yearly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",37,37,0,10,1,1,12.26,,,,10.81,4.764,24.19,220.8,what-price-will-bitcoin-hit-in-2025,12.26
+BTC,yearly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",2,2,0,2,1,1,18.86,,,,0,3.539,20,30.71,what-price-will-bitcoin-hit-in-2025,18.86
+ETH,yearly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",101,101,0,11,1,1,8.148,,,,9.901,6.239,19.17,174.4,what-price-will-ethereum-hit-in-2025,8.148
+ETH,yearly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",69,69,0,11,1,1,10.72,,,,8.696,5.883,20.54,155.6,what-price-will-ethereum-hit-in-2025,10.72
+ETH,yearly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",32,32,0,6,1,1,2.604,,,,12.5,7.006,16.21,214.9,what-price-will-ethereum-hit-in-2025,2.604
+SOL,yearly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",11,11,0,8,1,1,13.54,,,,9.091,5.603,23.75,90.53,what-price-will-solana-hit-before-2026,13.54
+SOL,yearly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",6,6,0,6,1,1,19.32,,,,16.67,8.661,37.17,128.7,what-price-will-solana-hit-before-2026,19.32
+SOL,yearly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",5,5,0,5,1,1,6.6,,,,0,1.935,7.66,44.71,what-price-will-solana-hit-before-2026,6.6
+All coins,yearly,1,Both trends,T1c,baseline,"Edge >= 1c, both sides",151,151,0,31,1,1,9.691,,,,9.934,5.795,20.74,177.8,2026-01-01T04:59:59+00:00,9.691
+All coins,yearly,1,Trending up,T1c,baseline,"Edge >= 1c, both sides",112,112,0,27,1,1,11.69,,,,9.821,5.662,22.64,175.7,2026-01-01T04:59:59+00:00,11.69
+All coins,yearly,1,Trending down,T1c,baseline,"Edge >= 1c, both sides",39,39,0,13,1,1,3.95,,,,10.26,6.178,15.31,183.6,2026-01-01T04:59:59+00:00,3.95
+BTC,by-date,0.5,Both trends,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,A0,1 reference,Sell every against-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,A0,1 reference,Sell every against-trend market,254,254,0,51,9,9,2.607,4.826,0.5402,16.5,12.99,-0.5408,16.17,17.71,what-price-will-bitcoin-hit-in-september-2026,-29.2
+BTC,monthly,0.5,Trending up,A0,1 reference,Sell every against-trend market,200,200,0,33,7,7,1.552,6.596,0.2353,9.99,15,-0.6309,17.13,19.06,what-price-will-bitcoin-hit-in-september-2026,-29.2
+BTC,monthly,0.5,Trending down,A0,1 reference,Sell every against-trend market,54,54,0,18,2,2,6.515,,,,5.556,-0.207,12.63,12.68,what-price-will-bitcoin-hit-in-february-2026,3.907
+ETH,monthly,0.5,Both trends,A0,1 reference,Sell every against-trend market,592,592,0,124,19,19,5.923,2.677,2.213,77.5,8.615,-1.415,15.12,19.1,what-price-will-ethereum-hit-in-january-2026,-46.38
+ETH,monthly,0.5,Trending up,A0,1 reference,Sell every against-trend market,408,408,0,75,13,13,4.697,3.928,1.196,45.03,11.76,-1.966,17.05,19.27,what-price-will-ethereum-hit-in-january-2026,-46.38
+ETH,monthly,0.5,Trending down,A0,1 reference,Sell every against-trend market,184,184,0,49,7,7,8.64,1.762,4.902,76.42,1.63,-0.1933,10.84,18.71,what-price-will-ethereum-hit-in-november-2026,-2.628
+SOL,monthly,0.5,Both trends,A0,1 reference,Sell every against-trend market,376,376,0,100,18,18,-1.227,6.977,-0.1759,23.12,13.03,-1.146,12.38,19.17,what-price-will-solana-hit-in-october-452,-67.4
+SOL,monthly,0.5,Trending up,A0,1 reference,Sell every against-trend market,289,289,0,64,12,12,-1.977,9.217,-0.2145,15.84,15.22,-1.437,13.83,18.85,what-price-will-solana-hit-in-october-452,-67.4
+SOL,monthly,0.5,Trending down,A0,1 reference,Sell every against-trend market,87,87,0,36,7,7,1.264,4.127,0.3063,23.01,5.747,-0.1829,7.564,20.26,what-price-will-solana-hit-in-april,-9.544
+All coins,monthly,0.5,Both trends,A0,1 reference,Sell every against-trend market,1222,1222,0,275,23,23,3.034,3.447,0.88,59.22,10.88,-1.151,14.5,18.83,2025-11-01T03:59:59+00:00,-54.05
+All coins,monthly,0.5,Trending up,A0,1 reference,Sell every against-trend market,897,897,0,172,16,16,1.846,4.921,0.3751,35.24,13.6,-1.498,16.03,19.09,2025-11-01T03:59:59+00:00,-54.05
+All coins,monthly,0.5,Trending down,A0,1 reference,Sell every against-trend market,325,325,0,103,9,9,6.313,0.8506,7.421,325,3.385,-0.1928,10.26,18.12,2025-03-01T04:59:59+00:00,0.7921
+BTC,monthly,1,Both trends,A0,1 reference,Sell every against-trend market,200,200,0,41,9,9,2.72,6.178,0.4403,12.76,16.5,-1.123,20.31,18.26,what-price-will-bitcoin-hit-in-september-2026,-29.7
+BTC,monthly,1,Trending up,A0,1 reference,Sell every against-trend market,160,160,0,28,7,7,1.358,8.283,0.164,7.921,18.75,-1.217,21.2,19.56,what-price-will-bitcoin-hit-in-september-2026,-29.7
+BTC,monthly,1,Trending down,A0,1 reference,Sell every against-trend market,40,40,0,13,2,2,8.167,,,,7.5,-0.7454,16.74,13.05,what-price-will-bitcoin-hit-in-february-2026,5.191
+ETH,monthly,1,Both trends,A0,1 reference,Sell every against-trend market,501,501,0,107,18,18,6.442,3.146,2.048,65.66,10.18,-2.08,17.71,19.72,what-price-will-ethereum-hit-in-january-2026,-70.25
+ETH,monthly,1,Trending up,A0,1 reference,Sell every against-trend market,345,345,0,66,13,13,4.997,4.64,1.077,38,13.91,-2.708,20.01,19.86,what-price-will-ethereum-hit-in-january-2026,-70.25
+ETH,monthly,1,Trending down,A0,1 reference,Sell every against-trend market,156,156,0,41,6,6,9.637,1.82,5.295,80.13,1.923,-0.6923,12.64,19.41,what-price-will-ethereum-hit-in-november-2026,-4.453
+SOL,monthly,1,Both trends,A0,1 reference,Sell every against-trend market,321,321,0,91,18,18,-1.685,8.025,-0.21,20.01,14.95,-1.785,14.35,19.62,what-price-will-solana-hit-in-october-452,-67.89
+SOL,monthly,1,Trending up,A0,1 reference,Sell every against-trend market,253,253,0,60,12,12,-2.412,10.33,-0.2336,14.07,17,-2.085,15.68,19.25,what-price-will-solana-hit-in-october-452,-67.89
+SOL,monthly,1,Trending down,A0,1 reference,Sell every against-trend market,68,68,0,31,7,7,1.022,5.254,0.1944,18.21,7.353,-0.6708,9.437,21,what-price-will-solana-hit-in-april,-12.99
+All coins,monthly,1,Both trends,A0,1 reference,Sell every against-trend market,1022,1022,0,239,23,23,3.161,4.068,0.777,50.13,12.92,-1.8,17.17,19.4,2026-02-01T04:59:59+00:00,-65.97
+All coins,monthly,1,Trending up,A0,1 reference,Sell every against-trend market,758,758,0,154,16,16,1.756,5.748,0.3054,30.13,15.96,-2.185,18.81,19.59,2026-02-01T04:59:59+00:00,-65.97
+All coins,monthly,1,Trending down,A0,1 reference,Sell every against-trend market,264,264,0,85,9,9,7.195,0.9686,7.428,264,4.167,-0.6948,12.43,18.86,2025-03-01T04:59:59+00:00,1.386
+BTC,yearly,0.5,Both trends,A0,1 reference,Sell every against-trend market,22,22,0,10,1,1,15.1,,,,0,1.486,15.7,161.5,what-price-will-bitcoin-hit-in-2025,15.1
+BTC,yearly,0.5,Trending up,A0,1 reference,Sell every against-trend market,15,15,0,3,1,1,19.22,,,,0,1.529,19.85,222.5,what-price-will-bitcoin-hit-in-2025,19.22
+BTC,yearly,0.5,Trending down,A0,1 reference,Sell every against-trend market,7,7,0,7,1,1,6.258,,,,0,1.394,6.807,30.71,what-price-will-bitcoin-hit-in-2025,6.258
+ETH,yearly,0.5,Both trends,A0,1 reference,Sell every against-trend market,59,59,0,12,1,1,2.044,,,,8.475,4.767,11.1,165.1,what-price-will-ethereum-hit-in-2025,2.044
+ETH,yearly,0.5,Trending up,A0,1 reference,Sell every against-trend market,19,19,0,4,1,1,0.7516,,,,5.263,1.869,6.568,134.2,what-price-will-ethereum-hit-in-2025,0.7516
+ETH,yearly,0.5,Trending down,A0,1 reference,Sell every against-trend market,40,40,0,8,1,1,2.659,,,,10,6.144,13.25,179.8,what-price-will-ethereum-hit-in-2025,2.659
+SOL,yearly,0.5,Both trends,A0,1 reference,Sell every against-trend market,10,10,0,10,1,1,-15.61,,,,30,-3.409,14.99,86.71,what-price-will-solana-hit-before-2026,-15.61
+SOL,yearly,0.5,Trending up,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,-34.11,,,,60,-8.554,26.56,128.7,what-price-will-solana-hit-before-2026,-34.11
+SOL,yearly,0.5,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,2.902,,,,0,1.736,3.43,44.71,what-price-will-solana-hit-before-2026,2.902
+All coins,yearly,0.5,Both trends,A0,1 reference,Sell every against-trend market,91,91,0,32,1,1,3.26,,,,8.791,3.075,12.64,155.6,2026-01-01T04:59:59+00:00,3.26
+All coins,yearly,0.5,Trending up,A0,1 reference,Sell every against-trend market,39,39,0,12,1,1,3.386,,,,10.26,0.4018,14.24,167.5,2026-01-01T04:59:59+00:00,3.386
+All coins,yearly,0.5,Trending down,A0,1 reference,Sell every against-trend market,52,52,0,20,1,1,3.167,,,,7.692,5.081,11.44,146.7,2026-01-01T04:59:59+00:00,3.167
+BTC,yearly,1,Both trends,A0,1 reference,Sell every against-trend market,20,20,0,8,1,1,16.09,,,,0,1.139,17.21,174.6,what-price-will-bitcoin-hit-in-2025,16.09
+BTC,yearly,1,Trending up,A0,1 reference,Sell every against-trend market,15,15,0,3,1,1,18.73,,,,0,1.032,19.85,222.5,what-price-will-bitcoin-hit-in-2025,18.73
+BTC,yearly,1,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,8.196,,,,0,1.461,9.26,30.71,what-price-will-bitcoin-hit-in-2025,8.196
+ETH,yearly,1,Both trends,A0,1 reference,Sell every against-trend market,55,55,0,11,1,1,1.675,,,,9.091,4.602,11.84,174.7,what-price-will-ethereum-hit-in-2025,1.675
+ETH,yearly,1,Trending up,A0,1 reference,Sell every against-trend market,19,19,0,4,1,1,0.256,,,,5.263,1.373,6.568,134.2,what-price-will-ethereum-hit-in-2025,0.256
+ETH,yearly,1,Trending down,A0,1 reference,Sell every against-trend market,36,36,0,7,1,1,2.425,,,,11.11,6.306,14.63,196,what-price-will-ethereum-hit-in-2025,2.425
+SOL,yearly,1,Both trends,A0,1 reference,Sell every against-trend market,10,10,0,10,1,1,-16.1,,,,30,-3.906,14.99,86.71,what-price-will-solana-hit-before-2026,-16.1
+SOL,yearly,1,Trending up,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,-34.61,,,,60,-9.052,26.56,128.7,what-price-will-solana-hit-before-2026,-34.61
+SOL,yearly,1,Trending down,A0,1 reference,Sell every against-trend market,5,5,0,5,1,1,2.407,,,,0,1.241,3.43,44.71,what-price-will-solana-hit-before-2026,2.407
+All coins,yearly,1,Both trends,A0,1 reference,Sell every against-trend market,85,85,0,29,1,1,2.976,,,,9.412,2.786,13.48,164.3,2026-01-01T04:59:59+00:00,2.976
+All coins,yearly,1,Trending up,A0,1 reference,Sell every against-trend market,39,39,0,12,1,1,2.889,,,,10.26,-0.0945,14.24,167.5,2026-01-01T04:59:59+00:00,2.889
+All coins,yearly,1,Trending down,A0,1 reference,Sell every against-trend market,46,46,0,17,1,1,3.05,,,,8.696,5.229,12.83,161.6,2026-01-01T04:59:59+00:00,3.05
+BTC,by-date,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",78,78,0,33,8,8,2.12,3.201,0.6624,35.11,8.974,0.8059,11.66,13.56,what-price-will-bitcoin-hit-in-september-2026,-20.66
+BTC,monthly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",54,54,0,20,6,6,0.4583,4.944,0.09269,20.13,12.96,0.7162,14,14.76,what-price-will-bitcoin-hit-in-september-2026,-20.66
+BTC,monthly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",24,24,0,13,2,2,5.86,,,,0,1.008,6.41,10.85,what-price-will-bitcoin-hit-in-june-2026,5.812
+ETH,monthly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",96,96,0,49,12,12,9.147,2.765,3.308,33.32,2.083,1.056,11.8,15.25,what-price-will-ethereum-hit-in-november-2026,-2.881
+ETH,monthly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",18,18,0,13,7,7,14.25,6.504,2.191,9.926,0,0.6937,14.83,12,what-price-will-ethereum-hit-in-january-2026,0.198
+ETH,monthly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",78,78,0,36,5,5,7.97,3.236,2.463,20.46,2.564,1.139,11.1,16,what-price-will-ethereum-hit-in-november-2026,-2.881
+SOL,monthly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",130,130,0,59,17,17,4.659,3.22,1.447,33.74,4.615,0.8273,9.84,18.88,what-price-will-solana-hit-in-september-2026,-12.37
+SOL,monthly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",96,96,0,35,11,11,5.595,3.505,1.596,20.75,3.125,0.8111,9.282,17.43,what-price-will-solana-hit-in-september-2026,-12.37
+SOL,monthly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",34,34,0,24,7,7,2.019,6.872,0.2938,13.21,8.824,0.8732,11.42,22.99,what-price-will-solana-hit-in-april,-14.68
+All coins,monthly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",304,304,0,141,21,21,5.425,1.889,2.872,91.83,4.934,0.894,10.93,16.37,2026-10-01T03:59:59+00:00,-15.69
+All coins,monthly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",168,168,0,68,14,14,4.871,3,1.624,39.99,5.952,0.768,11.39,15.99,2026-10-01T03:59:59+00:00,-15.69
+All coins,monthly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",136,136,0,73,9,9,6.11,2.287,2.672,55.34,3.676,1.05,10.35,16.84,2025-05-01T03:59:59+00:00,-0.2339
+BTC,monthly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",38,38,0,20,7,7,0.5574,5.392,0.1034,21.91,15.79,0.9437,17.45,12.25,what-price-will-bitcoin-hit-in-september-2026,-23.68
+BTC,monthly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",26,26,0,14,5,5,-3.638,7.884,-0.4614,13.79,23.08,0.7599,20.55,13.67,what-price-will-bitcoin-hit-in-september-2026,-23.68
+BTC,monthly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",12,12,0,6,2,2,9.647,,,,0,1.342,10.73,9.187,what-price-will-bitcoin-hit-in-february-2026,9.335
+ETH,monthly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",47,47,0,23,7,7,12.92,4.925,2.623,15.17,2.128,1.442,16.15,14.67,what-price-will-ethereum-hit-in-november-2026,-6.157
+ETH,monthly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",8,8,0,5,3,3,22.24,,,,0,0.8212,23.35,9.042,what-price-will-ethereum-hit-in-august-2026,1.238
+ETH,monthly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",39,39,0,18,4,4,11,,,,2.564,1.569,14.67,15.83,what-price-will-ethereum-hit-in-november-2026,-6.157
+SOL,monthly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",72,72,0,39,14,14,3.716,4.532,0.82,24.83,8.333,0.7816,13.14,19.19,what-price-will-solana-hit-in-september-2026,-39.74
+SOL,monthly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",53,53,0,27,9,9,4.756,4.195,1.134,17.26,5.66,0.7386,11.49,17.53,what-price-will-solana-hit-in-september-2026,-39.74
+SOL,monthly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",19,19,0,12,6,6,0.816,13.43,0.06075,6.215,15.79,0.9014,17.71,23.8,what-price-will-solana-hit-in-april,-34.97
+All coins,monthly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",157,157,0,82,19,19,5.706,3.005,1.899,57.07,8.28,1.018,15.08,16.16,2026-10-01T03:59:59+00:00,-31.71
+All coins,monthly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",87,87,0,46,12,12,3.855,4.19,0.92,30.89,10.34,0.7526,15.29,15.6,2026-10-01T03:59:59+00:00,-31.71
+All coins,monthly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",70,70,0,36,9,9,8.006,4.555,1.758,23.12,5.714,1.349,14.82,16.85,2025-05-01T03:59:59+00:00,-10.4
+BTC,yearly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",16,16,0,9,1,1,9.159,,,,0,3.465,9.734,145.8,what-price-will-bitcoin-hit-in-2025,9.159
+BTC,yearly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",10,10,0,3,1,1,10.29,,,,0,4.564,10.88,214.8,what-price-will-bitcoin-hit-in-2025,10.29
+BTC,yearly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",6,6,0,6,1,1,7.268,,,,0,1.635,7.825,30.71,what-price-will-bitcoin-hit-in-2025,7.268
+ETH,yearly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",57,57,0,11,1,1,3.314,,,,7.018,5.069,10.91,166.7,what-price-will-ethereum-hit-in-2025,3.314
+ETH,yearly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",17,17,0,3,1,1,4.855,,,,0,2.541,5.4,135.7,what-price-will-ethereum-hit-in-2025,4.855
+ETH,yearly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",40,40,0,8,1,1,2.659,,,,10,6.144,13.25,179.8,what-price-will-ethereum-hit-in-2025,2.659
+SOL,yearly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,2.902,,,,0,1.736,3.43,44.71,what-price-will-solana-hit-before-2026,2.902
+SOL,yearly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,2.902,,,,0,1.736,3.43,44.71,what-price-will-solana-hit-before-2026,2.902
+All coins,yearly,0.5,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",78,78,0,25,1,1,4.486,,,,5.128,4.527,10.19,154.6,2026-01-01T04:59:59+00:00,4.486
+All coins,yearly,0.5,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",27,27,0,6,1,1,6.869,,,,0,3.291,7.43,165,2026-01-01T04:59:59+00:00,6.869
+All coins,yearly,0.5,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",51,51,0,19,1,1,3.225,,,,7.843,5.181,11.65,149,2026-01-01T04:59:59+00:00,3.225
+BTC,yearly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",14,14,0,7,1,1,9.904,,,,0,3.435,10.99,162.2,what-price-will-bitcoin-hit-in-2025,9.904
+BTC,yearly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",10,10,0,3,1,1,9.797,,,,0,4.068,10.88,214.8,what-price-will-bitcoin-hit-in-2025,9.797
+BTC,yearly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",4,4,0,4,1,1,10.17,,,,0,1.852,11.25,30.71,what-price-will-bitcoin-hit-in-2025,10.17
+ETH,yearly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",52,52,0,10,1,1,3.045,,,,7.692,5.041,11.81,177.4,what-price-will-ethereum-hit-in-2025,3.045
+ETH,yearly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",16,16,0,3,1,1,4.44,,,,0,2.196,5.481,135.7,what-price-will-ethereum-hit-in-2025,4.44
+ETH,yearly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",36,36,0,7,1,1,2.425,,,,11.11,6.306,14.63,196,what-price-will-ethereum-hit-in-2025,2.425
+SOL,yearly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,2.407,,,,0,1.241,3.43,44.71,what-price-will-solana-hit-before-2026,2.407
+SOL,yearly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",5,5,0,5,1,1,2.407,,,,0,1.241,3.43,44.71,what-price-will-solana-hit-before-2026,2.407
+All coins,yearly,1,Both trends,A1,1 sell only against the trend,"Against trend only, edge > 0",71,71,0,22,1,1,4.352,,,,5.634,4.457,11.06,165.1,2026-01-01T04:59:59+00:00,4.352
+All coins,yearly,1,Trending up,A1,1 sell only against the trend,"Against trend only, edge > 0",26,26,0,6,1,1,6.501,,,,0,2.916,7.558,166.1,2026-01-01T04:59:59+00:00,6.501
+All coins,yearly,1,Trending down,A1,1 sell only against the trend,"Against trend only, edge > 0",45,45,0,16,1,1,3.111,,,,8.889,5.347,13.08,164.5,2026-01-01T04:59:59+00:00,3.111
+BTC,by-date,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",17,17,0,12,5,5,1.291,5.855,0.2205,17,17.65,2.393,19.56,8.797,what-price-will-bitcoin-hit-in-april-2026,-19.14
+BTC,monthly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",8,8,0,6,3,3,-10.79,,,,37.5,2.538,27.37,10.04,what-price-will-bitcoin-hit-in-april-2026,-19.14
+BTC,monthly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",9,9,0,6,2,2,12.03,,,,0,2.265,12.63,7.69,what-price-will-bitcoin-hit-in-february-2026,11.48
+ETH,monthly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",31,31,0,16,6,6,15.76,7.139,2.207,9.521,3.226,2.58,19.61,14.57,what-price-will-ethereum-hit-in-november-2026,-6.82
+ETH,monthly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",4,4,0,2,2,2,31.62,,,,0,1.971,32.25,7.417,what-price-will-ethereum-hit-in-august-2026,1.733
+ETH,monthly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",27,27,0,14,4,4,13.41,,,,3.704,2.671,17.73,15.63,what-price-will-ethereum-hit-in-november-2026,-6.82
+SOL,monthly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",41,41,0,28,12,12,3.437,4.877,0.7048,22.57,9.756,1.692,13.79,18.31,what-price-will-solana-hit-in-september-2026,-39.24
+SOL,monthly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",30,30,0,20,8,8,5.94,4.863,1.221,17.07,6.667,1.616,13.2,16,what-price-will-solana-hit-in-september-2026,-39.24
+SOL,monthly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",11,11,0,8,4,4,-3.389,,,,18.18,1.899,15.4,24.59,what-price-will-solana-hit-in-april,-25.41
+All coins,monthly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",89,89,0,56,18,18,7.318,3.848,1.902,38.04,8.989,2.135,16.92,15.19,2026-10-01T03:59:59+00:00,-39.24
+All coins,monthly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",42,42,0,28,10,10,5.199,4.661,1.115,30.73,11.9,1.825,17.71,14.05,2026-10-01T03:59:59+00:00,-39.24
+All coins,monthly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",47,47,0,28,8,8,9.211,6.219,1.481,12.27,6.383,2.412,16.21,16.21,2025-05-01T03:59:59+00:00,-10.17
+BTC,monthly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",12,12,0,8,5,5,-2.295,8.972,-0.2558,10.7,25,2.401,23.85,6.927,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",6,6,0,4,3,3,-19.18,,,,50,2.534,31.99,7.5,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",6,6,0,4,2,2,14.59,,,,0,2.268,15.71,6.354,what-price-will-bitcoin-hit-in-june-2026,14.14
+ETH,monthly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",20,20,0,10,4,4,20.62,,,,0,2.825,21.75,15.85,what-price-will-ethereum-hit-in-november-2026,4.606
+ETH,monthly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",2,2,0,1,1,1,33.87,,,,0,2.197,35,8.667,what-price-will-ethereum-hit-in-july-2026,33.87
+ETH,monthly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",18,18,0,9,3,3,19.14,,,,0,2.895,20.28,16.65,what-price-will-ethereum-hit-in-november-2026,4.606
+SOL,monthly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",20,20,0,15,7,7,4.808,7.486,0.6422,10.45,10,1.671,15.92,17.37,what-price-will-solana-hit-in-april,-25.91
+SOL,monthly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",13,13,0,10,4,4,12.46,,,,0,1.631,13.57,12.74,what-price-will-solana-hit-in-july-717,8.67
+SOL,monthly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",7,7,0,5,3,3,-9.404,,,,28.57,1.745,20.3,25.96,what-price-will-solana-hit-in-april,-25.91
+All coins,monthly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",52,52,0,33,14,14,9.249,5.239,1.765,22.08,9.615,2.283,19.99,14.38,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",21,21,0,15,7,7,5.46,5.533,0.9867,21,14.29,1.943,20.87,10.86,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",31,31,0,18,7,7,11.82,7.903,1.495,8.685,6.452,2.514,19.4,16.76,2025-05-01T03:59:59+00:00,-25.91
+BTC,yearly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",12,12,0,5,1,1,11.8,,,,0,4.476,12.4,184.1,what-price-will-bitcoin-hit-in-2025,11.8
+BTC,yearly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",10,10,0,3,1,1,10.29,,,,0,4.564,10.88,214.8,what-price-will-bitcoin-hit-in-2025,10.29
+BTC,yearly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",2,2,0,2,1,1,19.35,,,,0,4.036,20,30.71,what-price-will-bitcoin-hit-in-2025,19.35
+ETH,yearly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",48,48,0,10,1,1,3.685,,,,8.333,5.934,12.61,184,what-price-will-ethereum-hit-in-2025,3.685
+ETH,yearly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",12,12,0,3,1,1,5.979,,,,0,3.33,6.533,148,what-price-will-ethereum-hit-in-2025,5.979
+ETH,yearly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",36,36,0,7,1,1,2.921,,,,11.11,6.802,14.63,196,what-price-will-ethereum-hit-in-2025,2.921
+SOL,yearly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",4,4,0,4,1,1,3.38,,,,0,1.922,3.913,44.71,what-price-will-solana-hit-before-2026,3.38
+SOL,yearly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",4,4,0,4,1,1,3.38,,,,0,1.922,3.913,44.71,what-price-will-solana-hit-before-2026,3.38
+All coins,yearly,0.5,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",64,64,0,19,1,1,5.188,,,,6.25,5.41,12.02,175.3,2026-01-01T04:59:59+00:00,5.188
+All coins,yearly,0.5,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",22,22,0,6,1,1,7.94,,,,0,3.891,8.509,178.3,2026-01-01T04:59:59+00:00,7.94
+All coins,yearly,0.5,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",42,42,0,13,1,1,3.747,,,,9.524,6.206,13.86,173.7,2026-01-01T04:59:59+00:00,3.747
+BTC,yearly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",12,12,0,5,1,1,11.31,,,,0,3.98,12.4,184.1,what-price-will-bitcoin-hit-in-2025,11.31
+BTC,yearly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",10,10,0,3,1,1,9.797,,,,0,4.068,10.88,214.8,what-price-will-bitcoin-hit-in-2025,9.797
+BTC,yearly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",2,2,0,2,1,1,18.86,,,,0,3.539,20,30.71,what-price-will-bitcoin-hit-in-2025,18.86
+ETH,yearly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",41,41,0,8,1,1,3.588,,,,9.756,6.248,14.44,202.6,what-price-will-ethereum-hit-in-2025,3.588
+ETH,yearly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",9,9,0,2,1,1,7.085,,,,0,3.554,8.15,159,what-price-will-ethereum-hit-in-2025,7.085
+ETH,yearly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",32,32,0,6,1,1,2.604,,,,12.5,7.006,16.21,214.9,what-price-will-ethereum-hit-in-2025,2.604
+SOL,yearly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",3,3,0,3,1,1,3.533,,,,0,1.589,4.567,44.71,what-price-will-solana-hit-before-2026,3.533
+SOL,yearly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",3,3,0,3,1,1,3.533,,,,0,1.589,4.567,44.71,what-price-will-solana-hit-before-2026,3.533
+All coins,yearly,1,Both trends,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",56,56,0,16,1,1,5.239,,,,7.143,5.513,13.47,190.2,2026-01-01T04:59:59+00:00,5.239
+All coins,yearly,1,Trending up,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",19,19,0,5,1,1,8.513,,,,0,3.825,9.587,188.4,2026-01-01T04:59:59+00:00,8.513
+All coins,yearly,1,Trending down,A1c,1 sell only against the trend,"Against trend only, edge >= 1c",37,37,0,11,1,1,3.558,,,,10.81,6.379,15.47,191.1,2026-01-01T04:59:59+00:00,3.558
+BTC,by-date,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",36,36,0,26,8,8,14.16,5.227,2.709,24.56,8.333,3.055,23.13,9.353,what-price-will-bitcoin-hit-in-may-2026,-14.21
+BTC,monthly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",24,24,0,18,6,6,12.45,7.719,1.613,15.26,12.5,3.31,25.59,10.35,what-price-will-bitcoin-hit-in-may-2026,-14.21
+BTC,monthly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",12,12,0,8,2,2,17.59,,,,0,2.544,18.22,7.354,what-price-will-bitcoin-hit-in-february-2026,13.2
+ETH,monthly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",98,98,0,48,12,12,12.46,7.35,1.695,20.27,20.41,3.59,33.53,17.19,what-price-will-ethereum-hit-in-july,-42.24
+ETH,monthly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",62,62,0,27,8,8,15.97,9.06,1.763,14.73,24.19,4.129,40.84,17.87,what-price-will-ethereum-hit-in-july,-42.24
+ETH,monthly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",36,36,0,21,5,5,6.412,11.01,0.5821,7.154,13.89,2.662,20.94,16.03,what-price-will-ethereum-hit-in-april,-23.8
+SOL,monthly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",59,59,0,42,14,14,3.911,3.397,1.151,59,16.95,2.037,21.48,18.09,what-price-will-solana-hit-in-september-2026,-11.48
+SOL,monthly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",43,43,0,32,11,11,5.067,3.587,1.413,43,13.95,1.974,19.64,15.9,what-price-will-solana-hit-in-september-2026,-11.48
+SOL,monthly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",16,16,0,11,4,4,0.8045,,,,25,2.207,26.43,23.99,what-price-will-solana-hit-in-april,-11.41
+All coins,monthly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",193,193,0,116,22,22,10.16,5,2.033,38.6,17.1,3.016,27.91,16.01,2025-05-01T03:59:59+00:00,-15.59
+All coins,monthly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",129,129,0,77,16,16,11.68,6.204,1.883,27.88,18.6,3.258,30.94,15.81,2025-07-01T03:59:59+00:00,-25.08
+All coins,monthly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",64,64,0,40,8,8,7.106,8.164,0.8704,11.2,14.06,2.526,21.8,16.39,2025-05-01T03:59:59+00:00,-17.6
+BTC,monthly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",27,27,0,20,8,8,12.53,5.38,2.329,24.87,11.11,3.01,24.79,8.758,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",19,19,0,15,6,6,8.986,6.918,1.299,18.68,15.79,3.199,25.93,9.895,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",8,8,0,5,2,2,20.94,,,,0,2.563,22.09,6.057,what-price-will-bitcoin-hit-in-february-2026,15.04
+ETH,monthly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",62,62,0,29,11,11,20.47,5.928,3.453,24.47,11.29,4.056,32.93,16.49,what-price-will-ethereum-hit-in-april,-33.33
+ETH,monthly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",40,40,0,17,7,7,23.2,7.534,3.08,17.68,15,4.722,39.39,16.67,what-price-will-ethereum-hit-in-june,-36.73
+ETH,monthly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",22,22,0,12,5,5,15.5,8.413,1.842,8.399,4.545,2.845,21.19,16.16,what-price-will-ethereum-hit-in-april,-33.33
+SOL,monthly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",28,28,0,22,8,8,1.318,5.648,0.2334,28,17.86,2.068,20.31,18.06,what-price-will-solana-hit-in-july-717,-17.66
+SOL,monthly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",19,19,0,16,6,6,2.322,6.37,0.3646,19,15.79,2.04,19.24,15.25,what-price-will-solana-hit-in-july-717,-17.66
+SOL,monthly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",9,9,0,7,3,3,-0.8026,,,,22.22,2.127,22.57,24.01,what-price-will-solana-hit-in-april,-16.86
+All coins,monthly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",117,117,0,71,18,18,14.05,5.419,2.593,31.01,12.82,3.339,28.03,15.08,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",78,78,0,48,13,13,14.65,7.118,2.059,19.99,15.38,3.697,31.2,14.67,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",39,39,0,24,7,7,12.85,8.448,1.522,10.16,7.692,2.621,21.69,15.9,2025-05-01T03:59:59+00:00,-21.57
+BTC,yearly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",38,38,0,12,1,1,12.41,,,,10.53,5.285,23.56,210.3,what-price-will-bitcoin-hit-in-2025,12.41
+BTC,yearly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",36,36,0,10,1,1,12.02,,,,11.11,5.354,23.76,220.3,what-price-will-bitcoin-hit-in-2025,12.02
+BTC,yearly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",2,2,0,2,1,1,19.35,,,,0,4.036,20,30.71,what-price-will-bitcoin-hit-in-2025,19.35
+ETH,yearly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",106,106,0,12,1,1,8.293,,,,9.434,6.463,18.34,169.2,what-price-will-ethereum-hit-in-2025,8.293
+ETH,yearly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",70,70,0,12,1,1,11.06,,,,8.571,6.288,20.25,155.4,what-price-will-ethereum-hit-in-2025,11.06
+ETH,yearly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",36,36,0,7,1,1,2.921,,,,11.11,6.802,14.63,196,what-price-will-ethereum-hit-in-2025,2.921
+SOL,yearly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",12,12,0,8,1,1,12.99,,,,8.333,5.712,21.94,86.71,what-price-will-solana-hit-before-2026,12.99
+SOL,yearly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",6,6,0,6,1,1,19.82,,,,16.67,9.16,37.17,128.7,what-price-will-solana-hit-before-2026,19.82
+SOL,yearly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",6,6,0,6,1,1,6.153,,,,0,2.265,6.708,44.71,what-price-will-solana-hit-before-2026,6.153
+All coins,yearly,0.5,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",156,156,0,32,1,1,9.656,,,,9.615,6.118,19.89,172.9,2026-01-01T04:59:59+00:00,9.656
+All coins,yearly,0.5,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",112,112,0,28,1,1,11.84,,,,9.821,6.142,22.28,174.8,2026-01-01T04:59:59+00:00,11.84
+All coins,yearly,0.5,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",44,44,0,15,1,1,4.109,,,,9.091,6.058,13.79,167.8,2026-01-01T04:59:59+00:00,4.109
+BTC,yearly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",35,35,0,12,1,1,12.78,,,,11.43,5.05,25.34,210.3,what-price-will-bitcoin-hit-in-2025,12.78
+BTC,yearly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",33,33,0,10,1,1,12.42,,,,12.12,5.141,25.67,221.2,what-price-will-bitcoin-hit-in-2025,12.42
+BTC,yearly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",2,2,0,2,1,1,18.86,,,,0,3.539,20,30.71,what-price-will-bitcoin-hit-in-2025,18.86
+ETH,yearly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",99,99,0,11,1,1,8.287,,,,10.1,6.339,19.51,175.9,what-price-will-ethereum-hit-in-2025,8.287
+ETH,yearly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",67,67,0,11,1,1,11,,,,8.955,6.02,21.08,157.2,what-price-will-ethereum-hit-in-2025,11
+ETH,yearly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",32,32,0,6,1,1,2.604,,,,12.5,7.006,16.21,214.9,what-price-will-ethereum-hit-in-2025,2.604
+SOL,yearly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",11,11,0,8,1,1,13.54,,,,9.091,5.603,23.75,90.53,what-price-will-solana-hit-before-2026,13.54
+SOL,yearly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",6,6,0,6,1,1,19.32,,,,16.67,8.661,37.17,128.7,what-price-will-solana-hit-before-2026,19.32
+SOL,yearly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",5,5,0,5,1,1,6.6,,,,0,1.935,7.66,44.71,what-price-will-solana-hit-before-2026,6.6
+All coins,yearly,1,Both trends,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",145,145,0,31,1,1,9.771,,,,10.34,5.972,21.24,177.7,2026-01-01T04:59:59+00:00,9.771
+All coins,yearly,1,Trending up,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",106,106,0,27,1,1,11.91,,,,10.38,5.896,23.42,175.5,2026-01-01T04:59:59+00:00,11.91
+All coins,yearly,1,Trending down,B2,2 raise the bar with the trend,"Against >= 1c, with trend >= 2c",39,39,0,13,1,1,3.95,,,,10.26,6.178,15.31,183.6,2026-01-01T04:59:59+00:00,3.95
+BTC,by-date,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",27,27,0,22,8,8,12.22,5.278,2.315,25.85,11.11,3.215,23.98,9.645,what-price-will-bitcoin-hit-in-april-2026,-19.14
+BTC,monthly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",17,17,0,15,6,6,9.749,7.836,1.244,16.45,17.65,3.595,28.06,10.97,what-price-will-bitcoin-hit-in-april-2026,-19.14
+BTC,monthly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",10,10,0,7,2,2,16.42,,,,0,2.569,17.04,7.387,what-price-will-bitcoin-hit-in-february-2026,11.48
+ETH,monthly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",64,64,0,33,11,11,21.8,6.526,3.34,16.72,7.812,4.248,30.27,15.71,what-price-will-ethereum-hit-in-november-2026,-6.82
+ETH,monthly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",35,35,0,17,7,7,28.31,7.847,3.607,14.94,11.43,5.503,40.42,16.1,what-price-will-ethereum-hit-in-june,-36.23
+ETH,monthly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",29,29,0,16,5,5,13.94,7.506,1.857,6.536,3.448,2.734,18.01,15.25,what-price-will-ethereum-hit-in-november-2026,-6.82
+SOL,monthly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",48,48,0,34,12,12,1.516,3.712,0.4084,48,14.58,1.981,16.71,18.61,what-price-will-solana-hit-in-september-2026,-39.24
+SOL,monthly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",35,35,0,25,9,9,1.441,4.17,0.3456,35,14.29,1.894,16.34,16.81,what-price-will-solana-hit-in-september-2026,-39.24
+SOL,monthly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",13,13,0,10,4,4,1.717,,,,15.38,2.216,17.72,23.45,what-price-will-solana-hit-in-april,-16.36
+All coins,monthly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",139,139,0,89,20,20,12.93,4.935,2.621,33.4,10.79,3.265,24.37,15.53,2026-10-01T03:59:59+00:00,-39.24
+All coins,monthly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",87,87,0,57,14,14,13.87,7.127,1.946,19.84,13.79,3.678,28.32,15.38,2026-10-01T03:59:59+00:00,-39.24
+All coins,monthly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",52,52,0,33,8,8,11.36,5.769,1.969,14.95,5.769,2.573,17.75,15.79,2025-05-01T03:59:59+00:00,-4.65
+BTC,monthly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",20,20,0,16,8,8,11.91,6.802,1.752,20,15,3.236,28.08,8.781,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",13,13,0,11,6,6,7.331,9.475,0.7737,13,23.08,3.563,31.58,10.22,what-price-will-bitcoin-hit-in-may-2026,-50.75
+BTC,monthly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",7,7,0,5,2,2,20.43,,,,0,2.63,21.56,6.113,what-price-will-bitcoin-hit-in-february-2026,15.04
+ETH,monthly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",46,46,0,23,9,9,24.05,5.632,4.27,19.45,6.522,4.62,31.74,15.64,what-price-will-ethereum-hit-in-november-2026,4.606
+ETH,monthly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",27,27,0,13,5,5,27.01,8.064,3.35,13.99,11.11,5.818,39.31,15.25,what-price-will-ethereum-hit-in-august-2026,4.975
+ETH,monthly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",19,19,0,10,4,4,19.84,,,,0,2.917,20.98,16.18,what-price-will-ethereum-hit-in-november-2026,4.606
+SOL,monthly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",26,26,0,20,7,7,4.121,4.89,0.8429,26,15.38,2.044,20.64,17.75,what-price-will-solana-hit-in-april,-11.36
+SOL,monthly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",17,17,0,14,5,5,6.728,2.776,2.424,17,11.76,2,19.62,14.43,what-price-will-solana-hit-in-july-717,-1.408
+SOL,monthly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",9,9,0,7,3,3,-0.8026,,,,22.22,2.127,22.57,24.01,what-price-will-solana-hit-in-april,-16.86
+All coins,monthly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",92,92,0,59,16,16,15.78,5.357,2.946,27.89,10.87,3.591,27.81,14.74,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",57,57,0,38,10,10,16.48,7.671,2.148,16.28,14.04,4.165,31.68,13.86,2026-06-01T03:59:59+00:00,-50.75
+All coins,monthly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",35,35,0,22,7,7,14.65,6.914,2.118,11.77,5.714,2.656,21.5,16.18,2025-05-01T03:59:59+00:00,-16.86
+BTC,yearly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",33,33,0,11,1,1,13.92,,,,12.12,5.718,26.68,208.5,what-price-will-bitcoin-hit-in-2025,13.92
+BTC,yearly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",31,31,0,9,1,1,13.57,,,,12.9,5.827,27.11,219.9,what-price-will-bitcoin-hit-in-2025,13.57
+BTC,yearly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",2,2,0,2,1,1,19.35,,,,0,4.036,20,30.71,what-price-will-bitcoin-hit-in-2025,19.35
+ETH,yearly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",106,106,0,12,1,1,8.293,,,,9.434,6.463,18.34,169.2,what-price-will-ethereum-hit-in-2025,8.293
+ETH,yearly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",70,70,0,12,1,1,11.06,,,,8.571,6.288,20.25,155.4,what-price-will-ethereum-hit-in-2025,11.06
+ETH,yearly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",36,36,0,7,1,1,2.921,,,,11.11,6.802,14.63,196,what-price-will-ethereum-hit-in-2025,2.921
+SOL,yearly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",11,11,0,7,1,1,12.69,,,,9.091,5.976,22.4,90.53,what-price-will-solana-hit-before-2026,12.69
+SOL,yearly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",6,6,0,6,1,1,19.82,,,,16.67,9.16,37.17,128.7,what-price-will-solana-hit-before-2026,19.82
+SOL,yearly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",5,5,0,5,1,1,4.14,,,,0,2.155,4.68,44.71,what-price-will-solana-hit-before-2026,4.14
+All coins,yearly,0.5,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",150,150,0,30,1,1,9.854,,,,10,6.263,20.47,172.1,2026-01-01T04:59:59+00:00,9.854
+All coins,yearly,0.5,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",107,107,0,27,1,1,12.28,,,,10.28,6.315,23.19,172.6,2026-01-01T04:59:59+00:00,12.28
+All coins,yearly,0.5,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",43,43,0,14,1,1,3.827,,,,9.302,6.133,13.72,170.7,2026-01-01T04:59:59+00:00,3.827
+BTC,yearly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",32,32,0,11,1,1,13.02,,,,12.5,5.301,26.65,207.2,what-price-will-bitcoin-hit-in-2025,13.02
+BTC,yearly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",30,30,0,9,1,1,12.63,,,,13.33,5.418,27.1,219,what-price-will-bitcoin-hit-in-2025,12.63
+BTC,yearly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",2,2,0,2,1,1,18.86,,,,0,3.539,20,30.71,what-price-will-bitcoin-hit-in-2025,18.86
+ETH,yearly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",97,97,0,11,1,1,8.67,,,,9.278,6.414,19.07,177.3,what-price-will-ethereum-hit-in-2025,8.67
+ETH,yearly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",65,65,0,11,1,1,11.66,,,,7.692,6.122,20.47,158.8,what-price-will-ethereum-hit-in-2025,11.66
+ETH,yearly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",32,32,0,6,1,1,2.604,,,,12.5,7.006,16.21,214.9,what-price-will-ethereum-hit-in-2025,2.604
+SOL,yearly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",9,9,0,6,1,1,14.06,,,,11.11,6.304,26.3,100.7,what-price-will-solana-hit-before-2026,14.06
+SOL,yearly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",6,6,0,6,1,1,19.32,,,,16.67,8.661,37.17,128.7,what-price-will-solana-hit-before-2026,19.32
+SOL,yearly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",3,3,0,3,1,1,3.533,,,,0,1.589,4.567,44.71,what-price-will-solana-hit-before-2026,3.533
+All coins,yearly,1,Both trends,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",138,138,0,28,1,1,10.03,,,,10.14,6.148,21.3,179.2,2026-01-01T04:59:59+00:00,10.03
+All coins,yearly,1,Trending up,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",101,101,0,26,1,1,12.4,,,,9.901,6.064,23.43,174.9,2026-01-01T04:59:59+00:00,12.4
+All coins,yearly,1,Trending down,B3,2 raise the bar with the trend,"Against >= 1c, with trend >= 3c",37,37,0,11,1,1,3.558,,,,10.81,6.379,15.47,191.1,2026-01-01T04:59:59+00:00,3.558
+BTC,by-date,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.8156,,,,33.33,-0.3723,32,26.33,what-price-will-ethereum-hit-by-march-31,0.8156
+ETH,by-date,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.8156,,,,33.33,-0.3723,32,26.33,what-price-will-ethereum-hit-by-march-31,0.8156
+SOL,by-date,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.8156,,,,33.33,-0.3723,32,26.33,2025-04-01T03:59:59+00:00,0.8156
+All coins,by-date,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.8156,,,,33.33,-0.3723,32,26.33,2025-04-01T03:59:59+00:00,0.8156
+BTC,by-date,1,Both trends,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.3138,,,,33.33,-0.8741,32,26.33,what-price-will-ethereum-hit-by-march-31,0.3138
+ETH,by-date,1,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.3138,,,,33.33,-0.8741,32,26.33,what-price-will-ethereum-hit-by-march-31,0.3138
+SOL,by-date,1,Both trends,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.3138,,,,33.33,-0.8741,32,26.33,2025-04-01T03:59:59+00:00,0.3138
+All coins,by-date,1,Trending up,C0,3 reference,Buy YES on every with-trend market,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,C0,3 reference,Buy YES on every with-trend market,3,0,3,3,1,1,0.3138,,,,33.33,-0.8741,32,26.33,2025-04-01T03:59:59+00:00,0.3138
+BTC,monthly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,418,0,418,75,12,12,-1.314,4.076,-0.3223,31.68,13.88,-0.3274,14.61,12.91,what-price-will-bitcoin-hit-in-december,-14.66
+BTC,monthly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,353,0,353,59,9,9,-0.06987,4.474,-0.01562,29.53,16.43,-0.3031,15.92,13.7,what-price-will-bitcoin-hit-in-december,-14.66
+BTC,monthly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,65,0,65,16,3,3,-8.07,,,,0,-0.4594,7.508,8.615,what-price-will-bitcoin-hit-in-june-2026,-12.93
+ETH,monthly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,908,0,908,177,21,21,2.227,3.852,0.5781,65.24,24.89,-0.4106,22.06,15.68,what-price-will-ethereum-hit-in-december,-21.8
+ETH,monthly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,707,0,707,126,16,16,1.585,4.816,0.3291,44.37,26.03,-0.6371,23.83,15.81,what-price-will-ethereum-hit-in-december,-21.8
+ETH,monthly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,201,0,201,51,8,8,4.484,5.324,0.8422,26.48,20.9,0.3863,15.82,15.2,what-price-will-ethereum-hit-in-november-2026,-15.94
+SOL,monthly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,449,0,449,121,19,19,-3.285,3.77,-0.8713,63.13,16.7,-0.6404,19.39,16.4,what-price-will-solana-hit-in-october-452,-41.81
+SOL,monthly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,366,0,366,86,13,13,-6.378,4.061,-1.571,49.12,13.11,-0.7178,18.9,16.12,what-price-will-solana-hit-in-october-452,-41.81
+SOL,monthly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,83,0,83,35,7,7,10.36,5.52,1.876,34.98,32.53,-0.299,21.57,17.62,what-price-will-solana-hit-in-march,-15.95
+All coins,monthly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,1775,0,1775,373,25,25,-0.001231,2.701,-0.0004558,116.6,20.23,-0.4491,19.63,15.21,2025-11-01T03:59:59+00:00,-24.45
+All coins,monthly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,1426,0,1426,271,19,19,-0.8685,3.31,-0.2624,79.78,20.34,-0.5751,20.61,15.37,2025-11-01T03:59:59+00:00,-24.45
+All coins,monthly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,349,0,349,102,10,10,3.542,4.466,0.7932,37.21,19.77,0.06578,15.64,14.55,2025-04-01T03:59:59+00:00,-15.95
+BTC,monthly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,418,0,418,75,12,12,-1.817,4.076,-0.4458,31.68,13.88,-0.8308,14.61,12.91,what-price-will-bitcoin-hit-in-december,-15.16
+BTC,monthly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,353,0,353,59,9,9,-0.5732,4.474,-0.1281,29.52,16.43,-0.8064,15.92,13.7,what-price-will-bitcoin-hit-in-december,-15.16
+BTC,monthly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,65,0,65,16,3,3,-8.574,,,,0,-0.9636,7.508,8.615,what-price-will-bitcoin-hit-in-june-2026,-13.43
+ETH,monthly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,908,0,908,177,21,21,1.724,3.852,0.4476,65.24,24.89,-0.9133,22.06,15.68,what-price-will-ethereum-hit-in-december,-22.3
+ETH,monthly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,707,0,707,126,16,16,1.082,4.816,0.2248,44.37,26.03,-1.14,23.83,15.81,what-price-will-ethereum-hit-in-december,-22.3
+ETH,monthly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,201,0,201,51,8,8,3.981,5.324,0.7477,26.48,20.9,-0.1171,15.82,15.2,what-price-will-ethereum-hit-in-november-2026,-16.45
+SOL,monthly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,449,0,449,121,19,19,-3.788,3.77,-1.005,63.13,16.7,-1.143,19.39,16.4,what-price-will-solana-hit-in-october-452,-42.31
+SOL,monthly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,366,0,366,86,13,13,-6.881,4.061,-1.695,49.12,13.11,-1.221,18.9,16.12,what-price-will-solana-hit-in-october-452,-42.31
+SOL,monthly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,83,0,83,35,7,7,9.853,5.52,1.785,34.98,32.53,-0.8018,21.57,17.62,what-price-will-solana-hit-in-march,-16.46
+All coins,monthly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,1775,0,1775,373,25,25,-0.5042,2.701,-0.1867,116.6,20.23,-0.9521,19.63,15.21,2025-11-01T03:59:59+00:00,-24.95
+All coins,monthly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,1426,0,1426,271,19,19,-1.371,3.31,-0.4143,79.78,20.34,-1.078,20.61,15.37,2025-11-01T03:59:59+00:00,-24.95
+All coins,monthly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,349,0,349,102,10,10,3.039,4.466,0.6804,37.21,19.77,-0.4376,15.64,14.55,2025-04-01T03:59:59+00:00,-16.46
+BTC,yearly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,37,0,37,11,1,1,-12.2,,,,21.62,-5.063,33.17,205,what-price-will-bitcoin-hit-in-2025,-12.2
+BTC,yearly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,33,0,33,7,1,1,-11.29,,,,24.24,-5.804,34.88,226.1,what-price-will-bitcoin-hit-in-2025,-11.29
+BTC,yearly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,4,0,4,4,1,1,-19.64,,,,0,1.054,19.04,30.71,what-price-will-bitcoin-hit-in-2025,-19.64
+ETH,yearly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,84,0,84,17,1,1,-9.157,,,,16.67,-4.833,25.19,155.4,what-price-will-ethereum-hit-in-2025,-9.157
+ETH,yearly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,64,0,64,9,1,1,-14.31,,,,10.94,-7.612,24.61,152.9,what-price-will-ethereum-hit-in-2025,-14.31
+ETH,yearly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,20,0,20,8,1,1,7.333,,,,35,4.061,27.06,163.4,what-price-will-ethereum-hit-in-2025,7.333
+SOL,yearly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,10,0,10,10,1,1,-7.936,,,,30,-6.149,37.26,95.11,what-price-will-solana-hit-before-2026,-7.936
+SOL,yearly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,6,0,6,6,1,1,-21.18,,,,16.67,-10.52,37.17,128.7,what-price-will-solana-hit-before-2026,-21.18
+SOL,yearly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,4,0,4,4,1,1,11.93,,,,50,0.4131,37.4,44.71,what-price-will-solana-hit-before-2026,11.93
+All coins,yearly,0.5,Both trends,C0,3 reference,Buy YES on every with-trend market,131,0,131,38,1,1,-9.922,,,,19.08,-4.998,28.37,164.8,2026-01-01T04:59:59+00:00,-9.922
+All coins,yearly,0.5,Trending up,C0,3 reference,Buy YES on every with-trend market,103,0,103,22,1,1,-13.74,,,,15.53,-7.202,28.63,174.9,2026-01-01T04:59:59+00:00,-13.74
+All coins,yearly,0.5,Trending down,C0,3 reference,Buy YES on every with-trend market,28,0,28,16,1,1,4.137,,,,32.14,3.11,27.39,127.5,2026-01-01T04:59:59+00:00,4.137
+BTC,yearly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,37,0,37,11,1,1,-12.7,,,,21.62,-5.564,33.17,205,what-price-will-bitcoin-hit-in-2025,-12.7
+BTC,yearly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,33,0,33,7,1,1,-11.79,,,,24.24,-6.306,34.88,226.1,what-price-will-bitcoin-hit-in-2025,-11.79
+BTC,yearly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,4,0,4,4,1,1,-20.15,,,,0,0.5506,19.04,30.71,what-price-will-bitcoin-hit-in-2025,-20.15
+ETH,yearly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,84,0,84,17,1,1,-9.66,,,,16.67,-5.335,25.19,155.4,what-price-will-ethereum-hit-in-2025,-9.66
+ETH,yearly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,64,0,64,9,1,1,-14.81,,,,10.94,-8.114,24.61,152.9,what-price-will-ethereum-hit-in-2025,-14.81
+ETH,yearly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,20,0,20,8,1,1,6.831,,,,35,3.559,27.06,163.4,what-price-will-ethereum-hit-in-2025,6.831
+SOL,yearly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,10,0,10,10,1,1,-8.437,,,,30,-6.65,37.26,95.11,what-price-will-solana-hit-before-2026,-8.437
+SOL,yearly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,6,0,6,6,1,1,-21.68,,,,16.67,-11.03,37.17,128.7,what-price-will-solana-hit-before-2026,-21.68
+SOL,yearly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,4,0,4,4,1,1,11.43,,,,50,-0.08806,37.4,44.71,what-price-will-solana-hit-before-2026,11.43
+All coins,yearly,1,Both trends,C0,3 reference,Buy YES on every with-trend market,131,0,131,38,1,1,-10.42,,,,19.08,-5.5,28.37,164.8,2026-01-01T04:59:59+00:00,-10.42
+All coins,yearly,1,Trending up,C0,3 reference,Buy YES on every with-trend market,103,0,103,22,1,1,-14.25,,,,15.53,-7.704,28.63,174.9,2026-01-01T04:59:59+00:00,-14.25
+All coins,yearly,1,Trending down,C0,3 reference,Buy YES on every with-trend market,28,0,28,16,1,1,3.635,,,,32.14,2.608,27.39,127.5,2026-01-01T04:59:59+00:00,3.635
+BTC,by-date,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,3.962,,,,100,0.3453,95.5,77.67,what-price-will-ethereum-hit-by-march-31,3.962
+ETH,by-date,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,3.962,,,,100,0.3453,95.5,77.67,what-price-will-ethereum-hit-by-march-31,3.962
+SOL,by-date,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,3.962,,,,100,0.3453,95.5,77.67,2025-04-01T03:59:59+00:00,3.962
+All coins,by-date,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,3.962,,,,100,0.3453,95.5,77.67,2025-04-01T03:59:59+00:00,3.962
+BTC,monthly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,118,0,118,36,11,11,0.7581,5.941,0.1276,27.82,27.12,1.971,25.73,16.98,what-price-will-bitcoin-hit-in-april-2026,-37.28
+BTC,monthly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,101,0,101,27,9,9,2.681,5.987,0.4478,30.79,31.68,2.134,28.37,18.48,what-price-will-bitcoin-hit-in-april-2026,-37.28
+BTC,monthly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,17,0,17,9,2,2,-10.67,,,,0,1.001,10.08,8.039,what-price-will-bitcoin-hit-in-february-2026,-12.25
+ETH,monthly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,264,0,264,89,20,20,2.952,5.396,0.5471,43.65,30.68,2.06,27.1,16.72,what-price-will-ethereum-hit-in-november,-39.72
+ETH,monthly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,177,0,177,62,14,14,1.835,7.146,0.2568,28.18,33.9,1.903,31.42,15.75,what-price-will-ethereum-hit-in-november,-39.72
+ETH,monthly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,87,0,87,27,6,6,5.225,8.03,0.6506,14.5,24.14,2.378,18.3,18.71,what-price-will-ethereum-hit-in-november-2026,-24.99
+SOL,monthly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,109,0,109,58,18,18,-5.342,4.856,-1.1,42.53,18.35,1.399,23.07,17.39,what-price-will-solana-hit-in-march-2026,-52.23
+SOL,monthly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,77,0,77,40,13,13,-11.87,4.543,-2.613,39.59,12.99,1.278,24.23,18.08,what-price-will-solana-hit-in-march-2026,-52.23
+SOL,monthly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,32,0,32,18,6,6,10.37,8.245,1.258,16.63,31.25,1.69,20.27,15.73,what-price-will-solana-hit-in-march,-18.73
+All coins,monthly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,491,0,491,183,25,25,0.5837,4.011,0.1455,71.39,27.09,1.892,25.87,16.93,2024-12-01T04:59:59+00:00,-31.7
+All coins,monthly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,355,0,355,129,19,19,-0.8971,5.165,-0.1737,46.33,28.73,1.833,28.99,17.03,2024-12-01T04:59:59+00:00,-31.7
+All coins,monthly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,136,0,136,54,9,9,4.449,6.2,0.7175,23.58,22.79,2.044,17.74,16.67,2025-04-01T03:59:59+00:00,-18.73
+BTC,monthly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,96,0,96,31,11,11,-1.921,5.908,-0.3252,28.13,25,1.872,25.79,17.25,what-price-will-bitcoin-hit-in-april-2026,-37.78
+BTC,monthly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,85,0,85,25,9,9,-0.4819,5.982,-0.08056,30.03,28.24,1.992,27.58,18.36,what-price-will-bitcoin-hit-in-april-2026,-37.78
+BTC,monthly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,11,0,11,6,2,2,-13.04,,,,0,0.9405,11.95,8.595,what-price-will-bitcoin-hit-in-february-2026,-16.35
+ETH,monthly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,195,0,195,73,20,20,3.999,5.925,0.675,38.93,34.87,2.207,29.72,17.01,what-price-will-ethereum-hit-in-november,-40.22
+ETH,monthly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,129,0,129,50,14,14,2.376,7.885,0.3013,24.47,37.21,2.031,33.67,15.55,what-price-will-ethereum-hit-in-november,-40.22
+ETH,monthly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,66,0,66,23,6,6,7.173,8.434,0.8505,15.01,30.3,2.551,22,19.88,what-price-will-ethereum-hit-in-november-2026,-25.49
+SOL,monthly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,76,0,76,45,15,15,-5.994,6.282,-0.9541,30.2,19.74,1.402,24.59,17.25,what-price-will-solana-hit-in-july-2026,-44.6
+SOL,monthly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,52,0,52,30,11,11,-13.75,5.782,-2.378,27.63,13.46,1.277,26.07,17.39,what-price-will-solana-hit-in-july-2026,-44.6
+SOL,monthly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,24,0,24,15,5,5,10.81,11.15,0.9692,11.31,33.33,1.674,21.4,16.95,what-price-will-solana-hit-in-march,-28.19
+All coins,monthly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,367,0,367,149,24,24,0.3812,4.103,0.09292,73.67,29.16,1.953,27.63,17.12,2024-12-01T04:59:59+00:00,-32.2
+All coins,monthly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,266,0,266,105,18,18,-1.69,5.202,-0.3248,47.68,29.7,1.871,30.24,16.81,2024-12-01T04:59:59+00:00,-32.2
+All coins,monthly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,101,0,101,44,8,8,5.836,6.41,0.9104,26.25,27.72,2.167,20.76,17.95,2025-04-01T03:59:59+00:00,-28.19
+BTC,yearly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,3,0,3,3,1,1,-13.73,,,,33.33,2.58,46.37,103,what-price-will-bitcoin-hit-in-2025,-13.73
+BTC,yearly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,32.83,,,,100,1.118,66.45,247.7,what-price-will-bitcoin-hit-in-2025,32.83
+BTC,yearly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,2,0,2,2,1,1,-37.02,,,,0,3.311,36.33,30.71,what-price-will-bitcoin-hit-in-2025,-37.02
+ETH,yearly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,10,0,10,6,1,1,18.46,,,,70,9.733,50.85,267.3,what-price-will-ethereum-hit-in-2025,18.46
+ETH,yearly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+ETH,yearly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,10,0,10,6,1,1,18.46,,,,70,9.733,50.85,267.3,what-price-will-ethereum-hit-in-2025,18.46
+SOL,yearly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,2,0,2,2,1,1,36.78,,,,100,4.986,62.5,44.71,what-price-will-solana-hit-before-2026,36.78
+SOL,yearly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,2,0,2,2,1,1,36.78,,,,100,4.986,62.5,44.71,what-price-will-solana-hit-before-2026,36.78
+All coins,yearly,0.5,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,15,0,15,11,1,1,14.46,,,,66.67,7.669,51.51,204.8,2026-01-01T04:59:59+00:00,14.46
+All coins,yearly,0.5,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,32.83,,,,100,1.118,66.45,247.7,2026-01-01T04:59:59+00:00,32.83
+All coins,yearly,0.5,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,14,0,14,10,1,1,13.15,,,,64.29,8.137,50.44,201.7,2026-01-01T04:59:59+00:00,13.15
+BTC,yearly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,3,0,3,3,1,1,-14.23,,,,33.33,2.08,46.37,103,what-price-will-bitcoin-hit-in-2025,-14.23
+BTC,yearly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,32.33,,,,100,0.6195,66.45,247.7,what-price-will-bitcoin-hit-in-2025,32.33
+BTC,yearly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,2,0,2,2,1,1,-37.52,,,,0,2.81,36.33,30.71,what-price-will-bitcoin-hit-in-2025,-37.52
+ETH,yearly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,9,0,9,6,1,1,24.32,,,,77.78,10.31,52.28,266.4,what-price-will-ethereum-hit-in-2025,24.32
+ETH,yearly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+ETH,yearly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,9,0,9,6,1,1,24.32,,,,77.78,10.31,52.28,266.4,what-price-will-ethereum-hit-in-2025,24.32
+SOL,yearly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,2,0,2,2,1,1,36.28,,,,100,4.488,62.5,44.71,what-price-will-solana-hit-before-2026,36.28
+SOL,yearly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,2,0,2,2,1,1,36.28,,,,100,4.488,62.5,44.71,what-price-will-solana-hit-before-2026,36.28
+All coins,yearly,1,Both trends,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,14,0,14,11,1,1,17.76,,,,71.43,7.717,52.47,199.7,2026-01-01T04:59:59+00:00,17.76
+All coins,yearly,1,Trending up,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,1,0,1,1,1,1,32.33,,,,100,0.6195,66.45,247.7,2026-01-01T04:59:59+00:00,32.33
+All coins,yearly,1,Trending down,C1,3 buy where the ask is below fair,Buy with-trend YES where ask + fee < fair,13,0,13,10,1,1,16.64,,,,69.23,8.263,51.4,196,2026-01-01T04:59:59+00:00,16.64
+BTC,monthly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,72,0,72,26,9,9,0.8004,6.865,0.1166,24.35,30.56,2.934,29.12,17.2,what-price-will-bitcoin-hit-in-april-2026,-37.28
+BTC,monthly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,67,0,67,21,7,7,2.116,6.868,0.3081,25.29,32.84,2.97,30.08,17.91,what-price-will-bitcoin-hit-in-april-2026,-37.28
+BTC,monthly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,5,0,5,5,2,2,-16.83,,,,0,2.461,16.21,7.692,what-price-will-bitcoin-hit-in-february-2026,-18.34
+ETH,monthly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,148,0,148,59,19,19,2.539,5.95,0.4268,36.97,36.49,3.331,33.28,16.6,what-price-will-ethereum-hit-in-november,-39.72
+ETH,monthly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,97,0,97,41,13,13,-1.397,6.541,-0.2137,31.11,36.08,3.115,36.81,14.55,what-price-will-ethereum-hit-in-november,-39.72
+ETH,monthly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,51,0,51,18,6,6,10.03,10.13,0.9896,11.75,37.25,3.741,26.58,20.49,what-price-will-ethereum-hit-in-november-2026,-24.99
+SOL,monthly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,52,0,52,35,15,15,-3.429,6.64,-0.5164,28.75,21.15,2.445,23.94,16.47,what-price-will-solana-hit-in-july-2026,-65.98
+SOL,monthly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,33,0,33,23,11,11,-11.09,6.712,-1.652,20.83,15.15,2.389,25.6,16.34,what-price-will-solana-hit-in-july-2026,-65.98
+SOL,monthly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,19,0,19,12,5,5,9.876,12.81,0.771,9.924,31.58,2.543,21.08,16.7,what-price-will-solana-hit-in-march,-27.69
+All coins,monthly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,272,0,272,120,23,23,0.9381,4.322,0.2171,67.14,31.99,3.056,30.4,16.73,2024-12-01T04:59:59+00:00,-36.35
+All coins,monthly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,197,0,197,85,17,17,-1.826,5.036,-0.3626,48.36,31.47,2.944,32.64,15.99,2024-12-01T04:59:59+00:00,-36.35
+All coins,monthly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,75,0,75,35,8,8,8.199,7.51,1.092,22.53,33.33,3.352,24.5,18.67,2025-04-01T03:59:59+00:00,-27.69
+BTC,monthly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,55,0,55,22,8,8,-1.274,7.727,-0.1649,21.24,27.27,2.952,27.4,16.78,what-price-will-bitcoin-hit-in-april-2026,-37.78
+BTC,monthly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,52,0,52,19,7,7,-0.261,7.86,-0.03321,21.13,28.85,2.964,27.96,17.48,what-price-will-bitcoin-hit-in-april-2026,-37.78
+BTC,monthly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,3,0,3,3,1,1,-18.84,,,,0,2.747,17.72,4.708,what-price-will-bitcoin-hit-in-february-2026,-18.84
+ETH,monthly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,112,0,112,45,15,15,0.8745,7.699,0.1136,24.15,38.39,3.505,36.34,15.48,what-price-will-ethereum-hit-in-november,-40.22
+ETH,monthly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,74,0,74,33,11,11,-6.83,6.523,-1.047,29.72,32.43,3.21,38.08,12.84,what-price-will-ethereum-hit-in-november,-40.22
+ETH,monthly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,38,0,38,12,4,4,15.88,,,,50,4.08,32.95,20.63,what-price-will-ethereum-hit-in-february-2026,-19.56
+SOL,monthly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,39,0,39,27,13,13,-1.932,8.617,-0.2242,18.18,25.64,2.35,26.42,16.74,what-price-will-solana-hit-in-july-2026,-66.47
+SOL,monthly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,25,0,25,16,9,9,-13.42,8.435,-1.591,11.17,16,2.272,28.27,17.39,what-price-will-solana-hit-in-july-2026,-66.47
+SOL,monthly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,14,0,14,11,5,5,18.59,14.85,1.252,8.039,42.86,2.489,23.13,15.56,what-price-will-solana-hit-in-april,-20.66
+All coins,monthly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,206,0,206,94,22,22,-0.2306,5.405,-0.04267,46.59,33.01,3.139,32.08,16.07,2024-12-01T04:59:59+00:00,-36.85
+All coins,monthly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,151,0,151,68,17,17,-5.659,5.464,-1.036,40.44,28.48,2.97,32.97,15.19,2024-12-01T04:59:59+00:00,-36.85
+All coins,monthly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,55,0,55,26,7,7,14.67,9.859,1.488,15.48,45.45,3.602,29.62,18.47,2026-03-01T04:59:59+00:00,-19.02
+BTC,yearly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,3,0,3,3,1,1,-13.73,,,,33.33,2.58,46.37,103,what-price-will-bitcoin-hit-in-2025,-13.73
+BTC,yearly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,1,0,1,1,1,1,32.83,,,,100,1.118,66.45,247.7,what-price-will-bitcoin-hit-in-2025,32.83
+BTC,yearly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,-37.02,,,,0,3.311,36.33,30.71,what-price-will-bitcoin-hit-in-2025,-37.02
+ETH,yearly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,9,0,9,6,1,1,24.82,,,,77.78,10.81,52.28,266.4,what-price-will-ethereum-hit-in-2025,24.82
+ETH,yearly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,yearly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,9,0,9,6,1,1,24.82,,,,77.78,10.81,52.28,266.4,what-price-will-ethereum-hit-in-2025,24.82
+SOL,yearly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,36.78,,,,100,4.986,62.5,44.71,what-price-will-solana-hit-before-2026,36.78
+SOL,yearly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,36.78,,,,100,4.986,62.5,44.71,what-price-will-solana-hit-before-2026,36.78
+All coins,yearly,0.5,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,14,0,14,11,1,1,18.26,,,,71.43,8.217,52.47,199.7,2026-01-01T04:59:59+00:00,18.26
+All coins,yearly,0.5,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,1,0,1,1,1,1,32.83,,,,100,1.118,66.45,247.7,2026-01-01T04:59:59+00:00,32.83
+All coins,yearly,0.5,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,13,0,13,10,1,1,17.14,,,,69.23,8.763,51.4,196,2026-01-01T04:59:59+00:00,17.14
+BTC,yearly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,-37.52,,,,0,2.81,36.33,30.71,what-price-will-bitcoin-hit-in-2025,-37.52
+BTC,yearly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,yearly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,-37.52,,,,0,2.81,36.33,30.71,what-price-will-bitcoin-hit-in-2025,-37.52
+ETH,yearly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,9,0,9,6,1,1,24.32,,,,77.78,10.31,52.28,266.4,what-price-will-ethereum-hit-in-2025,24.32
+ETH,yearly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,yearly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,9,0,9,6,1,1,24.32,,,,77.78,10.31,52.28,266.4,what-price-will-ethereum-hit-in-2025,24.32
+SOL,yearly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,36.28,,,,100,4.488,62.5,44.71,what-price-will-solana-hit-before-2026,36.28
+SOL,yearly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,2,0,2,2,1,1,36.28,,,,100,4.488,62.5,44.71,what-price-will-solana-hit-before-2026,36.28
+All coins,yearly,1,Both trends,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,13,0,13,10,1,1,16.64,,,,69.23,8.263,51.4,196,2026-01-01T04:59:59+00:00,16.64
+All coins,yearly,1,Trending up,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,yearly,1,Trending down,C1c,3 buy where the ask is below fair,Buy with-trend YES where fair - ask - fee >= 1c,13,0,13,10,1,1,16.64,,,,69.23,8.263,51.4,196,2026-01-01T04:59:59+00:00,16.64
+BTC,by-date,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,128,56,72,50,11,11,2.86,3.447,0.8295,87.52,25,2.717,26.88,14.62,what-price-will-bitcoin-hit-in-april-2026,-27.01
+BTC,monthly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,110,43,67,38,9,9,1.975,3.903,0.5059,74.48,29.09,2.757,28.35,15.81,what-price-will-bitcoin-hit-in-april-2026,-27.01
+BTC,monthly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,18,13,5,12,2,2,8.268,,,,0,2.478,17.9,7.299,what-price-will-bitcoin-hit-in-february-2026,2.692
+ETH,monthly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,287,139,148,107,21,21,5.056,5.132,0.9852,51.53,32.06,3.143,34.47,17.34,what-price-will-ethereum-hit-in-march-2026,-26.87
+ETH,monthly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,191,94,97,68,15,15,4.272,6.957,0.614,30.83,34.03,3.164,39.72,16.76,what-price-will-ethereum-hit-in-march-2026,-26.87
+ETH,monthly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,96,45,51,39,7,7,6.617,7.401,0.8941,20.05,28.12,3.101,24.04,18.5,what-price-will-ethereum-hit-in-february-2026,-19.05
+SOL,monthly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,144,92,52,85,19,19,1.04,2.461,0.4224,144,20.14,2.049,23.83,17.27,what-price-will-solana-hit-in-march-2026,-12.67
+SOL,monthly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,102,69,33,60,13,13,-0.2575,2.471,-0.1042,102,16.67,1.98,23.8,16.11,what-price-will-solana-hit-in-march-2026,-12.67
+SOL,monthly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,42,23,19,27,7,7,4.19,7.278,0.5757,23.89,28.57,2.216,23.88,20.07,what-price-will-solana-hit-in-april,-9.317
+All coins,monthly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,559,287,272,242,25,25,3.519,3.347,1.051,109.2,27.37,2.764,29.99,16.7,2026-04-01T03:59:59+00:00,-24.5
+All coins,monthly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,403,206,197,166,19,19,2.498,4.214,0.5929,72.4,28.29,2.753,32.59,16.34,2026-04-01T03:59:59+00:00,-24.5
+All coins,monthly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,156,81,75,78,9,9,6.154,5.633,1.092,33.4,25,2.791,23.29,17.63,2025-05-01T03:59:59+00:00,-13.58
+BTC,monthly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,91,36,55,40,11,11,5.479,5.175,1.059,41.23,19.78,2.829,26.56,13.67,what-price-will-bitcoin-hit-in-april-2026,-31.39
+BTC,monthly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,78,26,52,31,9,9,4.421,5.986,0.7386,33.47,23.08,2.894,27.46,14.97,what-price-will-bitcoin-hit-in-april-2026,-31.39
+BTC,monthly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,13,10,3,9,2,2,11.83,,,,0,2.443,21.15,5.843,what-price-will-bitcoin-hit-in-february-2026,1.419
+ETH,monthly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,214,102,112,84,19,19,6.286,6.293,0.9988,34.85,32.24,3.297,37.56,16.87,what-price-will-ethereum-hit-in-october-167,-37.73
+ETH,monthly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,148,74,74,57,14,14,3.99,8.47,0.4711,19.57,30.41,3.23,41.23,15.84,what-price-will-ethereum-hit-in-october-167,-37.73
+ETH,monthly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,66,28,38,27,6,6,11.43,8.78,1.302,16.99,36.36,3.447,29.33,19.2,what-price-will-ethereum-hit-in-april,-31.83
+SOL,monthly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,94,55,39,60,18,18,1.102,4.13,0.2668,81.57,24.47,1.999,27.37,17.08,what-price-will-solana-hit-in-july-2026,-66.47
+SOL,monthly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,65,40,25,42,13,13,-1.232,4.92,-0.2504,52.51,18.46,1.928,27.82,15.67,what-price-will-solana-hit-in-july-2026,-66.47
+SOL,monthly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,29,15,14,20,6,6,6.333,10.47,0.6048,15.28,37.93,2.16,26.36,20.24,what-price-will-solana-hit-in-november-2026,-13.18
+All coins,monthly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,399,193,206,184,25,25,4.881,4.371,1.117,68.98,27.57,2.885,32.65,16.19,2026-04-01T03:59:59+00:00,-28.67
+All coins,monthly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,291,140,151,130,19,19,2.939,5.632,0.5219,41.48,25.77,2.849,34.54,15.57,2026-04-01T03:59:59+00:00,-28.67
+All coins,monthly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,108,53,55,56,9,9,10.11,6.974,1.45,26.7,32.41,2.98,27.55,17.87,2025-05-01T03:59:59+00:00,-18.61
+BTC,yearly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,43,40,3,13,1,1,10.62,,,,13.95,4.923,27.02,204.1,what-price-will-bitcoin-hit-in-2025,10.62
+BTC,yearly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,39,38,1,10,1,1,12.62,,,,15.38,5.051,26.91,221.9,what-price-will-bitcoin-hit-in-2025,12.62
+BTC,yearly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,4,2,2,4,1,1,-8.831,,,,0,3.674,28.16,30.71,what-price-will-bitcoin-hit-in-2025,-8.831
+ETH,yearly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,122,113,9,17,1,1,9.693,,,,13.93,6.491,20.48,171.2,what-price-will-ethereum-hit-in-2025,9.693
+ETH,yearly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,74,74,0,12,1,1,11.47,,,,8.108,6.029,20.2,152.3,what-price-will-ethereum-hit-in-2025,11.47
+ETH,yearly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,48,39,9,15,1,1,6.949,,,,22.92,7.202,20.91,200.3,what-price-will-ethereum-hit-in-2025,6.949
+SOL,yearly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,14,12,2,10,1,1,16.38,,,,21.43,5.608,27.73,80.71,what-price-will-solana-hit-before-2026,16.38
+SOL,yearly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,6,6,0,6,1,1,19.82,,,,16.67,9.16,37.17,128.7,what-price-will-solana-hit-before-2026,19.82
+SOL,yearly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,8,6,2,8,1,1,13.81,,,,25,2.945,20.66,44.71,what-price-will-solana-hit-before-2026,13.81
+All coins,yearly,0.5,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,179,165,14,40,1,1,10.44,,,,14.53,6.045,22.62,172,2026-01-01T04:59:59+00:00,10.44
+All coins,yearly,0.5,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,119,118,1,28,1,1,12.27,,,,10.92,5.866,23.25,173.9,2026-01-01T04:59:59+00:00,12.27
+All coins,yearly,0.5,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,60,47,13,27,1,1,6.812,,,,21.67,6.399,21.36,168.3,2026-01-01T04:59:59+00:00,6.812
+BTC,yearly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,41,39,2,13,1,1,10.16,,,,9.756,4.609,24.58,202.3,what-price-will-bitcoin-hit-in-2025,10.16
+BTC,yearly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,37,37,0,10,1,1,12.26,,,,10.81,4.764,24.19,220.8,what-price-will-bitcoin-hit-in-2025,12.26
+BTC,yearly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,4,2,2,4,1,1,-9.33,,,,0,3.175,28.16,30.71,what-price-will-bitcoin-hit-in-2025,-9.33
+ETH,yearly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,110,101,9,16,1,1,9.471,,,,15.45,6.572,21.88,181.9,what-price-will-ethereum-hit-in-2025,9.471
+ETH,yearly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,69,69,0,11,1,1,10.72,,,,8.696,5.883,20.54,155.6,what-price-will-ethereum-hit-in-2025,10.72
+ETH,yearly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,41,32,9,12,1,1,7.37,,,,26.83,7.732,24.13,226.2,what-price-will-ethereum-hit-in-2025,7.37
+SOL,yearly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,13,11,2,10,1,1,17.04,,,,23.08,5.432,29.72,83.48,what-price-will-solana-hit-before-2026,17.04
+SOL,yearly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,6,6,0,6,1,1,19.32,,,,16.67,8.661,37.17,128.7,what-price-will-solana-hit-before-2026,19.32
+SOL,yearly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,7,5,2,7,1,1,15.08,,,,28.57,2.664,23.33,44.71,what-price-will-solana-hit-before-2026,15.08
+All coins,yearly,1,Both trends,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,164,151,13,39,1,1,10.24,,,,14.63,5.991,23.17,179.2,2026-01-01T04:59:59+00:00,10.24
+All coins,yearly,1,Trending up,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,112,112,0,27,1,1,11.69,,,,9.821,5.662,22.64,175.7,2026-01-01T04:59:59+00:00,11.69
+All coins,yearly,1,Trending down,D1c,3 buy as well as sell,Sell edge >= 1c both sides + buy C1c,52,39,13,23,1,1,7.123,,,,25,6.699,24.33,186.7,2026-01-01T04:59:59+00:00,7.123
+BTC,by-date,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+ETH,by-date,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.78
+SOL,by-date,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+All coins,by-date,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.78,,,,0,7.346,15.4,77.67,2025-04-01T03:59:59+00:00,14.78
+BTC,by-date,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+BTC,by-date,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+ETH,by-date,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+ETH,by-date,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,what-price-will-ethereum-hit-by-march-31,14.29
+SOL,by-date,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,by-date,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+All coins,by-date,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+All coins,by-date,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,5,0,5,1,1,14.29,,,,0,6.85,15.4,77.67,2025-04-01T03:59:59+00:00,14.29
+BTC,monthly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,89,17,72,38,10,10,0.8942,5.774,0.1549,31.21,28.09,2.831,27.29,15.59,what-price-will-bitcoin-hit-in-november,-32.97
+BTC,monthly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,75,8,67,27,8,8,0.7397,6.997,0.1057,24.09,33.33,2.924,29.79,17.07,what-price-will-bitcoin-hit-in-november,-32.97
+BTC,monthly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,14,9,5,11,2,2,1.722,,,,0,2.335,13.91,7.69,what-price-will-bitcoin-hit-in-february-2026,0.2994
+ETH,monthly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,179,31,148,75,20,20,4.828,4.678,1.032,54.28,30.73,3.201,30.92,16.24,what-price-will-ethereum-hit-in-november,-39.72
+ETH,monthly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,101,4,97,43,14,14,-0.08976,5.742,-0.01563,41.07,34.65,3.07,36.63,14.27,what-price-will-ethereum-hit-in-november,-39.72
+ETH,monthly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,78,27,51,32,6,6,11.2,5.637,1.986,28.79,25.64,3.37,23.52,18.81,what-price-will-ethereum-hit-in-february-2026,-19.05
+SOL,monthly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,93,41,52,61,18,18,-0.402,4.175,-0.0963,54.38,16.13,2.113,19.47,17.28,what-price-will-solana-hit-in-march-2026,-38.24
+SOL,monthly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,63,30,33,43,13,13,-2.98,5.03,-0.5924,29.51,11.11,2.021,19.69,16.18,what-price-will-solana-hit-in-march-2026,-38.24
+SOL,monthly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,30,11,19,20,6,6,5.012,9.9,0.5063,13.93,26.67,2.307,19,19.59,what-price-will-solana-hit-in-april,-22.32
+All coins,monthly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,361,89,272,174,25,25,2.511,3.289,0.7634,100.7,26.32,2.829,27.07,16.35,2024-12-01T04:59:59+00:00,-36.35
+All coins,monthly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,239,42,197,113,18,18,-0.5914,4.372,-0.1353,59.24,28.03,2.747,30.02,15.65,2024-12-01T04:59:59+00:00,-36.35
+All coins,monthly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,122,47,75,63,9,9,8.589,4.489,1.913,47.52,22.95,2.99,21.3,17.72,2025-04-01T03:59:59+00:00,-16.81
+BTC,monthly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,67,12,55,30,10,10,-1.457,6.861,-0.2124,25.1,26.87,2.854,26.76,15.02,what-price-will-bitcoin-hit-in-april-2026,-38.49
+BTC,monthly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,58,6,52,23,8,8,-2.218,8.179,-0.2712,19.45,31.03,2.92,28.38,16.45,what-price-will-bitcoin-hit-in-april-2026,-38.49
+BTC,monthly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,9,6,3,7,2,2,3.447,,,,0,2.428,16.38,5.806,what-price-will-bitcoin-hit-in-february-2026,-1.9
+ETH,monthly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,132,20,112,55,16,16,3.866,6.426,0.6016,31.66,32.58,3.402,34.13,15.54,what-price-will-ethereum-hit-in-november,-40.22
+ETH,monthly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,76,2,74,34,11,11,-5.759,5.941,-0.9694,36.84,31.58,3.183,38,12.73,what-price-will-ethereum-hit-in-november,-40.22
+ETH,monthly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,56,18,38,21,5,5,16.93,7.74,2.187,17.34,33.93,3.699,28.88,19.35,what-price-will-ethereum-hit-in-february-2026,-19.56
+SOL,monthly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,59,20,39,41,16,16,0.3524,5.945,0.05928,30.75,20.34,2.12,22.86,16.95,what-price-will-solana-hit-in-july-2026,-66.47
+SOL,monthly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,38,13,25,26,11,11,-4.568,7.35,-0.6215,12.7,10.53,2.053,23.24,15.8,what-price-will-solana-hit-in-july-2026,-66.47
+SOL,monthly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,21,7,14,16,6,6,9.256,13.4,0.6906,9.76,38.1,2.241,22.19,19.03,what-price-will-solana-hit-in-april,-24.86
+All coins,monthly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,258,52,206,126,24,24,1.68,4.375,0.384,63.75,28.29,2.966,29.64,15.73,2024-12-01T04:59:59+00:00,-36.85
+All coins,monthly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,172,21,151,83,17,17,-4.302,5.136,-0.8375,43.78,26.74,2.844,31.49,14.66,2024-12-01T04:59:59+00:00,-36.85
+All coins,monthly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,86,31,55,44,9,9,13.64,5.579,2.446,36.93,31.4,3.21,25.94,17.85,2025-05-01T03:59:59+00:00,-11.01
+BTC,yearly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,15,12,3,7,1,1,6.696,,,,6.667,4.097,19.19,167.9,what-price-will-bitcoin-hit-in-2025,6.696
+BTC,yearly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,11,10,1,4,1,1,12.34,,,,9.091,4.251,15.93,217.8,what-price-will-bitcoin-hit-in-2025,12.34
+BTC,yearly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,4,2,2,4,1,1,-8.831,,,,0,3.674,28.16,30.71,what-price-will-bitcoin-hit-in-2025,-8.831
+ETH,yearly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,57,48,9,15,1,1,7.022,,,,19.3,6.705,18.87,197,what-price-will-ethereum-hit-in-2025,7.022
+ETH,yearly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,12,12,0,3,1,1,5.979,,,,0,3.33,6.533,148,what-price-will-ethereum-hit-in-2025,5.979
+ETH,yearly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,45,36,9,13,1,1,7.3,,,,24.44,7.605,22.16,210.1,what-price-will-ethereum-hit-in-2025,7.3
+SOL,yearly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,6,4,2,6,1,1,14.51,,,,33.33,2.944,23.44,44.71,what-price-will-solana-hit-before-2026,14.51
+SOL,yearly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,6,4,2,6,1,1,14.51,,,,33.33,2.944,23.44,44.71,what-price-will-solana-hit-before-2026,14.51
+All coins,yearly,0.5,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,78,64,14,28,1,1,7.535,,,,17.95,5.914,19.28,179.7,2026-01-01T04:59:59+00:00,7.535
+All coins,yearly,0.5,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,23,22,1,7,1,1,9.022,,,,4.348,3.771,11.03,181.4,2026-01-01T04:59:59+00:00,9.022
+All coins,yearly,0.5,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,55,42,13,23,1,1,6.914,,,,23.64,6.81,22.74,179,2026-01-01T04:59:59+00:00,6.914
+BTC,yearly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,14,12,2,6,1,1,4.332,,,,0,3.813,15.82,162.2,what-price-will-bitcoin-hit-in-2025,4.332
+BTC,yearly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,10,10,0,3,1,1,9.797,,,,0,4.068,10.88,214.8,what-price-will-bitcoin-hit-in-2025,9.797
+BTC,yearly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,4,2,2,4,1,1,-9.33,,,,0,3.175,28.16,30.71,what-price-will-bitcoin-hit-in-2025,-9.33
+ETH,yearly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,50,41,9,13,1,1,7.319,,,,22,6.98,21.25,214.1,what-price-will-ethereum-hit-in-2025,7.319
+ETH,yearly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,9,9,0,2,1,1,7.085,,,,0,3.554,8.15,159,what-price-will-ethereum-hit-in-2025,7.085
+ETH,yearly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,41,32,9,12,1,1,7.37,,,,26.83,7.732,24.13,226.2,what-price-will-ethereum-hit-in-2025,7.37
+SOL,yearly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,3,2,5,1,1,16.63,,,,40,2.749,27.74,44.71,what-price-will-solana-hit-before-2026,16.63
+SOL,yearly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,0,0,0,0,0,0,,,,,,,,,,
+SOL,yearly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,5,3,2,5,1,1,16.63,,,,40,2.749,27.74,44.71,what-price-will-solana-hit-before-2026,16.63
+All coins,yearly,1,Both trends,D2c,1 + 3,Sell against trend >= 1c + buy C1c,69,56,13,24,1,1,7.388,,,,18.84,6.031,20.62,191.3,2026-01-01T04:59:59+00:00,7.388
+All coins,yearly,1,Trending up,D2c,1 + 3,Sell against trend >= 1c + buy C1c,19,19,0,5,1,1,8.513,,,,0,3.825,9.587,188.4,2026-01-01T04:59:59+00:00,8.513
+All coins,yearly,1,Trending down,D2c,1 + 3,Sell against trend >= 1c + buy C1c,50,37,13,21,1,1,6.96,,,,26,6.869,24.81,192.4,2026-01-01T04:59:59+00:00,6.96
+BTC,monthly,0.5,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",40,40,0,25,7,7,10.94,3.113,3.515,37.43,5,2.604,16.55,6.136,what-price-will-bitcoin-hit-in-april-2026,-6.479
+BTC,monthly,0.5,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",28,28,0,17,5,5,7.558,2.587,2.921,28,7.143,2.619,15.3,6.043,what-price-will-bitcoin-hit-in-april-2026,-6.479
+BTC,monthly,0.5,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",12,12,0,8,2,2,18.84,,,,0,2.569,19.47,6.354,what-price-will-bitcoin-hit-in-february-2026,13.2
+ETH,monthly,0.5,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",43,43,0,29,9,9,6.702,3.821,1.754,38.9,11.63,2.925,18.95,7.921,what-price-will-ethereum-hit-in-november,-3.845
+ETH,monthly,0.5,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",23,23,0,13,4,4,6.644,,,,17.39,3.914,24.68,6.821,what-price-will-ethereum-hit-in-november,-3.845
+ETH,monthly,0.5,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",20,20,0,16,5,5,6.768,5.25,1.289,11.77,5,1.787,12.36,9.185,what-price-will-ethereum-hit-in-november-2026,-3.6
+SOL,monthly,0.5,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",36,36,0,28,10,10,11.53,2.829,4.076,36,8.333,1.837,20.5,9.057,what-price-will-solana-hit-in-april,-1.612
+SOL,monthly,0.5,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",31,31,0,23,7,7,10.55,3.29,3.206,31,9.677,1.866,20.86,8.473,what-price-will-solana-hit-in-april,-1.612
+SOL,monthly,0.5,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",5,5,0,5,3,3,17.62,,,,0,1.658,18.25,12.67,what-price-will-solana-hit-in-february-2026,6.984
+All coins,monthly,0.5,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",119,119,0,82,16,16,9.588,2.135,4.49,110.4,8.403,2.488,18.61,7.665,2026-05-01T03:59:59+00:00,-6.479
+All coins,monthly,0.5,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",82,82,0,53,10,10,8.432,2.127,3.965,82,10.98,2.697,20.03,7.18,2026-05-01T03:59:59+00:00,-6.479
+All coins,monthly,0.5,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",37,37,0,29,7,7,12.15,4.609,2.636,13.96,2.703,2.023,15.46,8.739,2026-12-01T04:59:59+00:00,-3.6
+BTC,monthly,1,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",29,29,0,20,7,7,13.45,3.879,3.467,29,6.897,2.663,21.48,5.856,what-price-will-bitcoin-hit-in-april-2026,-12.2
+BTC,monthly,1,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",19,19,0,13,5,5,9.458,4.191,2.257,19,10.53,2.826,21.12,5.684,what-price-will-bitcoin-hit-in-april-2026,-12.2
+BTC,monthly,1,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",10,10,0,7,2,2,21.03,,,,0,2.352,22.17,6.183,what-price-will-bitcoin-hit-in-february-2026,16.61
+ETH,monthly,1,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",27,27,0,19,8,8,8.88,2.903,3.059,27,11.11,3.444,21.12,7.282,what-price-will-ethereum-hit-in-november,2.562
+ETH,monthly,1,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",18,18,0,11,4,4,6.546,,,,16.67,4.172,24.35,6.579,what-price-will-ethereum-hit-in-november,2.562
+ETH,monthly,1,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",9,9,0,8,4,4,13.55,,,,0,1.987,14.66,8.69,what-price-will-ethereum-hit-in-november-2026,7.259
+SOL,monthly,1,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",23,23,0,18,7,7,17.59,2.144,8.204,23,4.348,1.715,23.08,8.797,what-price-will-solana-hit-in-july-717,10.92
+SOL,monthly,1,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",22,22,0,17,6,6,16.6,1.951,8.51,22,4.545,1.655,22.29,8.803,what-price-will-solana-hit-in-july-717,10.92
+SOL,monthly,1,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",1,1,0,1,1,1,39.26,,,,0,3.04,40.5,8.667,what-price-will-solana-hit-in-june,39.26
+All coins,monthly,1,Both trends,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",79,79,0,57,15,15,13.09,2.155,6.074,79,7.595,2.654,21.82,7.2,2026-05-01T03:59:59+00:00,-12.2
+All coins,monthly,1,Trending up,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",59,59,0,41,10,10,11.23,2.107,5.331,59,10.17,2.8,22.54,7.12,2026-05-01T03:59:59+00:00,-12.2
+All coins,monthly,1,Trending down,E14,4 shorter expiries only,"Edge >= 1c, 14 days or less to go",20,20,0,16,6,6,18.57,3.756,4.944,12.96,0,2.222,19.71,7.435,2026-12-01T04:59:59+00:00,7.259
+BTC,monthly,0.5,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",23,23,0,18,6,6,11.35,4.964,2.285,15.04,4.348,2.608,16.31,4.112,what-price-will-bitcoin-hit-in-november,3.256
+BTC,monthly,0.5,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",15,15,0,12,4,4,6.09,,,,6.667,2.503,13.35,3.478,what-price-will-bitcoin-hit-in-november,3.256
+BTC,monthly,0.5,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",8,8,0,6,2,2,21.2,,,,0,2.805,21.84,5.302,what-price-will-bitcoin-hit-in-february-2026,11.4
+ETH,monthly,0.5,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",14,14,0,12,5,5,0.2652,5.861,0.04525,14,21.43,4.044,22.32,2.75,what-price-will-ethereum-hit-in-november-2026,-26.5
+ETH,monthly,0.5,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",11,11,0,9,3,3,2.991,,,,18.18,4.661,21.79,2.674,what-price-will-ethereum-hit-in-november,-11.29
+ETH,monthly,0.5,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",3,3,0,3,2,2,-9.728,,,,33.33,1.782,24.27,3.028,what-price-will-ethereum-hit-in-november-2026,-26.5
+SOL,monthly,0.5,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",15,15,0,10,3,3,12.09,,,,6.667,1.834,19.39,5,what-price-will-solana-hit-in-september-2026,5.422
+SOL,monthly,0.5,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",15,15,0,10,3,3,12.09,,,,6.667,1.834,19.39,5,what-price-will-solana-hit-in-september-2026,5.422
+SOL,monthly,0.5,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",0,0,0,0,0,0,,,,,,,,,,
+All coins,monthly,0.5,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",52,52,0,40,10,10,8.579,3.233,2.653,46.59,9.615,2.771,18.81,4.002,2026-12-01T04:59:59+00:00,-26.5
+All coins,monthly,0.5,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",41,41,0,31,7,7,7.455,2.241,3.327,41,9.756,2.837,17.82,3.819,2024-12-01T04:59:59+00:00,-1.593
+All coins,monthly,0.5,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",11,11,0,9,3,3,12.77,,,,9.091,2.526,22.5,4.682,2026-12-01T04:59:59+00:00,-26.5
+BTC,monthly,1,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",18,18,0,15,6,6,13.11,5.375,2.439,15.7,5.556,2.513,19.79,3.951,what-price-will-bitcoin-hit-in-november,2.996
+BTC,monthly,1,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",11,11,0,9,4,4,6.975,,,,9.091,2.504,17.19,3.129,what-price-will-bitcoin-hit-in-november,2.996
+BTC,monthly,1,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",7,7,0,6,2,2,22.74,,,,0,2.526,23.89,5.244,what-price-will-bitcoin-hit-in-february-2026,15.37
+ETH,monthly,1,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",10,10,0,8,4,4,2.029,,,,20,4.654,23.15,2.775,what-price-will-ethereum-hit-in-november,-35.23
+ETH,monthly,1,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",9,9,0,7,3,3,1.616,,,,22.22,4.924,24.97,2.894,what-price-will-ethereum-hit-in-november,-35.23
+ETH,monthly,1,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",1,1,0,1,1,1,5.745,,,,0,2.22,6.8,1.708,what-price-will-ethereum-hit-in-november-2026,5.745
+SOL,monthly,1,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",10,10,0,8,3,3,19.14,,,,0,1.716,20.27,5.267,what-price-will-solana-hit-in-august,15.71
+SOL,monthly,1,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",10,10,0,8,3,3,19.14,,,,0,1.716,20.27,5.267,what-price-will-solana-hit-in-august,15.71
+SOL,monthly,1,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",0,0,0,0,0,0,,,,,,,,,,
+All coins,monthly,1,Both trends,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",38,38,0,31,10,10,11.78,3.571,3.298,35.84,7.895,2.866,20.8,3.988,2024-12-01T04:59:59+00:00,-9.745
+All coins,monthly,1,Trending up,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",30,30,0,24,7,7,9.421,3.247,2.902,30,10,2.968,20.55,3.771,2024-12-01T04:59:59+00:00,-9.745
+All coins,monthly,1,Trending down,E7,4 shorter expiries only,"Edge >= 1c, 7 days or less to go",8,8,0,7,3,3,20.62,,,,0,2.487,21.76,4.802,2026-12-01T04:59:59+00:00,5.745
