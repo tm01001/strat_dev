@@ -178,19 +178,23 @@ function stratBacktest(rule, coin) {
   return S ? { S, row: (S.by_coin || {})[coin] } : null;
 }
 const usd = (v) => isNum(v) ? "$" + Math.round(v).toLocaleString("en-US") : "–";
+function bookLine(coin) {
+  const B = (state.backtest || {}).live_book, r = B && (B.by_coin || {})[coin];
+  if (!r) return null;
+  return el("p", { class: "strat-note" }, `$10,000 in ${coin === "All coins" ? "all three coins" : coin} running ${B.label}, 1% of the account a signal → `,
+    el("b", { text: usd(r.final_usd) }), ` in ${isNum(r.years) ? r.years.toFixed(1) : "–"} years, Sharpe ${isNum(r.sharpe) ? r.sharpe.toFixed(2) : "–"}, ` +
+    `worst drawdown ${signed(r.max_drawdown_pct)}%. `, link("Report", B.report_url), ".");
+}
 function backtestLine(rule, regime, coin) {
   const bt = stratBacktest(rule, coin);
   if (!bt || !bt.row) return [el("span", { class: "tag plain", text: "not backtested" }),
-    el("p", { class: "strat-note", text: regime === "Trending down" || regime === "Trending up"
-      ? "This rule predates the backtests. Rules for the trending regimes are being tested and will replace it if one holds up."
-      : "This rule predates the backtests and has not been tested on its own. It stays until a tested rule replaces it." })];
+    el("p", { class: "strat-note", text: "This rule predates the backtests and has not been tested on its own. It stays until a tested rule replaces it." })];
   const r = bt.row;
-  return [el("span", { class: "tag tested", text: "backtested" }),
-    el("p", { class: "strat-note" }, `Backtest on ${regime} days, ${coin === "All coins" ? "all coins" : coin} monthly ladders: `,
-      el("b", { text: `${signed(r.pnl_c)}c per $1` }), ` over ${fmtN(r.trades)} trades (t ${isNum(r.t_stat) ? r.t_stat.toFixed(1) : "–"}). `,
-      `$10,000 at 1% a signal → `, el("b", { text: usd(r.final_usd) }), ` in ${isNum(r.years) ? r.years.toFixed(1) : "–"} years, `,
-      `Sharpe ${isNum(r.sharpe) ? r.sharpe.toFixed(2) : "–"}, worst drawdown ${signed(r.max_drawdown_pct)}%. `,
-      link("Report", bt.S.report_url), ".")];
+  return [el("span", { class: "tag tested", text: "backtested" }), [
+    el("p", { class: "strat-note" }, `Backtest of this rule on ${bt.S.days || regime + " days"}, ${coin} monthly ladders: `,
+      el("b", { text: `${signed(r.pnl_c)}c per $1` }), ` over ${fmtN(r.trades)} trades in ${fmtN(r.months)} months` +
+      (isNum(r.t_stat) ? ` (t ${r.t_stat.toFixed(1)}). ` : " (too few months for a t-stat). "), link("Report", bt.S.report_url), "."),
+    bookLine(coin)]];
 }
 function renderOverview() {
   const box = document.getElementById("coin-cards"); box.replaceChildren();
@@ -198,7 +202,7 @@ function renderOverview() {
     if (!coinOn(c)) continue;
     const r = b.regime || {}, nb = (b.best || []).length, rule = b.best_rule || ruleFor(r.regime);
     const a30note = b.atm30_how && b.atm30_how !== "interpolated" ? `30-day, ${b.atm30_how} (estimate)` : "30-day ATM (derived)";
-    const [tag, note] = backtestLine(rule, r.regime, c);
+    const [tag, note] = backtestLine(rule, r.regime, c);  // note: element or [elements]
     box.append(el("div", { class: "card coin" },
       el("div", { class: "card-head" }, el("h3", { text: NAMES_JS[c] ? `${c} · ${NAMES_JS[c]}` : c }),
         el("span", { class: "muted small", text: `Index ${fmtPrice(b.index)} (Deribit, reported)` })),
@@ -227,10 +231,10 @@ function renderStrategyMap() {
     const bt = stratBacktest(rule, "All coins");
     if (!bt || !bt.row) return el("span", { class: "muted", text: "not backtested" });
     const r = bt.row;
-    return el("span", {}, `${signed(r.pnl_c)}c per $1, t ${isNum(r.t_stat) ? r.t_stat.toFixed(1) : "–"}; $10k → ${usd(r.final_usd)}, Sharpe ${isNum(r.sharpe) ? r.sharpe.toFixed(2) : "–"}`);
+    return el("span", {}, `${signed(r.pnl_c)}c per $1 over ${fmtN(r.trades)} trades, ${fmtN(r.months)} months, t ${isNum(r.t_stat) ? r.t_stat.toFixed(1) : "–"}`);
   };
   box.append(el("h3", { text: "Which rule runs in which regime" }),
-    el("div", { class: "facts", text: "Regimes are checked top to bottom and the first that applies wins. Backtest: all coins pooled, Polymarket monthly ladders, on that regime's days only, filled at mid − 1c (reports/view_free_rules.md)." }),
+    el("div", { class: "facts", text: "Regimes are checked top to bottom and the first that applies wins. Backtest: the rule's own trades, all coins pooled, Polymarket monthly ladders on that regime's days, filled at mid − 1c." }),
     el("div", { class: "table-wrap" }, el("table", { class: "map" },
       el("thead", {}, el("tr", {}, ["Regime", "When", "Selling rule", "Backtest", "Coins now"].map((h) => el("th", { class: "l", text: h })))),
       el("tbody", {}, rows.map((x) => el("tr", { class: x.coins.length ? "best" : null },
@@ -238,7 +242,10 @@ function renderStrategyMap() {
         el("td", { class: "l wrap", text: REGIME_WHEN[x.g] }),
         el("td", { class: "l wrap", text: x.rule.name || x.rule.label }),
         el("td", { class: "l wrap" }, btCell(x.rule)),
-        el("td", { class: "l" }, x.coins.length ? el("b", { text: x.coins.join(", ") }) : el("span", { class: "muted", text: "–" }))))))));
+        el("td", { class: "l" }, x.coins.length ? el("b", { text: x.coins.join(", ") }) : el("span", { class: "muted", text: "–" }))))))),
+    bookLine("All coins"),
+    el("p", { class: "strat-note", text: "Weekly ladders were not in either backtest: best bets on them are shown but flagged as untested. " +
+      "The trending rule's t-stat is flattered by unusually alike months (18 of 19 positive); the whole sample is a falling market." }));
 }
 function tile(label, value, note) {
   return el("div", { class: "tile" }, el("div", { class: "label", text: label }), el("div", { class: "value", text: value }), el("div", { class: "note", text: note }));
@@ -246,7 +253,7 @@ function tile(label, value, note) {
 
 // ------------------------------------------------------------------ best bets
 function renderBest() {
-  const L = state.latest, minEdge = (L.config || {}).min_edge_c;
+  const L = state.latest;
   const rows = (L.best || []).filter((x) => coinOn(x.coin) && kindOn(x.kind));
   let near = 0; const rules = [];
   for (const [c, b] of Object.entries(L.coins)) if (coinOn(c)) {
@@ -254,10 +261,9 @@ function renderBest() {
     for (const l of b.ladders || []) if (kindOn(l.kind)) near += isNum(l.near_best) ? l.near_best : (l.passes_both || 0) - (l.best_bets || 0);
   }
   document.getElementById("best-sub").textContent =
-    `Each coin's rule follows its regime. In Stressed: YES bid − taker fee − smile fair ≥ 1c, with no vol view ` +
-    `(backtested: reports/view_free_rules.md). Other regimes: both hurdles with a view edge of at least ${fmtC(minEdge)}. ` +
-    `Now: ${rules.join("; ")}. Ranked by edge / capital per day; capital per $1 NO = 100c − YES bid. ` +
-    (near > 0 ? `${near} more have a positive edge below their rule's minimum (see the ladder tables).` : "");
+    `Each coin's rule follows its regime (see the map above). Now: ${rules.join("; ")}. ` +
+    `Ranked by the rule's edge / capital per day; capital per $1 NO = 100c − YES bid. ` +
+    (near > 0 ? `${near} more have a positive edge but miss their rule's minimum or window (see the ladder tables).` : "");
   const box = document.getElementById("best-table"); box.replaceChildren();
   if (!rows.length) { box.append(el("div", { class: "empty", text: "No market passes its coin's rule right now for this filter." })); return; }
   box.append(table([
@@ -267,7 +273,7 @@ function renderBest() {
     { h: "YES bid", f: (r) => fmtC(r.bid_c) },
     { h: "YES ask", f: (r) => fmtC(r.ask_c) },
     { h: "LV fair", f: (r) => fmtC(r.fair_c), title: "Deribit smile local-vol fair value (derived)" },
-    { h: "Rule", f: (r) => r.best_rule || "two hurdles", cls: "l" },
+    { h: "Rule", f: (r) => r.rule_note ? el("span", {}, r.best_rule || "two hurdles", el("br"), el("span", { class: "muted small", text: r.rule_note })) : (r.best_rule || "two hurdles"), cls: "l" },
     { h: "Edge", f: (r) => fmtC(isNum(r.best_edge_c) ? r.best_edge_c : r.edge_view_c, true), title: "the edge the coin's rule uses: market edge in Stressed, view edge otherwise" },
     { h: "Market edge", f: (r) => fmtC(r.market_edge_c, true), title: "bid − taker fee − LV fair" },
     { h: "View edge", f: (r) => fmtC(r.edge_view_c, true), title: "bid − view fair − taker fee − wick allowance (information in Stressed)" },

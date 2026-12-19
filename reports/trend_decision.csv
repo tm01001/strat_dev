@@ -1,0 +1,13 @@
+rule,label,idea,pooled_pnl_c,pooled_t,c1_t_ge_2,coins_positive,positive_in,c2_two_coins,up_pnl_c,down_pnl_c,c3_both_directions,trades,months,c4_sample,c5_premise,qualifies,sharpe_all_coins,final_all_coins,max_dd_all_coins,pick
+T1,"Market hurdle (edge > 0), both sides",baseline,3.043,0.8494,False,3,BTC ETH SOL,True,4.433,-0.4538,False,668,24,True,True,False,0.3168,1.064e+04,-21.77,False
+T1c,"Edge >= 1c, both sides",baseline,5.976,1.149,False,2,BTC ETH,True,8.304,0.7798,True,307,24,True,True,False,0.5204,1.081e+04,-11.47,False
+A1,"Against trend only, edge > 0",1 sell only against the trend,3.705,0.9214,False,3,BTC ETH SOL,True,5.17,1.951,True,244,20,True,True,False,0.4847,1.034e+04,-4.77,False
+A1c,"Against trend only, edge >= 1c",1 sell only against the trend,4.344,0.6712,False,2,ETH SOL,True,6.731,2.507,True,92,19,True,True,False,0.2866,1.013e+04,-2.952,False
+B2,"Against >= 1c, with trend >= 2c",2 raise the bar with the trend,7.499,1.49,False,2,BTC ETH,True,9.589,3.588,True,201,22,True,True,False,0.8033,1.077e+04,-4.779,False
+B3,"Against >= 1c, with trend >= 3c",2 raise the bar with the trend,7.086,1.205,False,2,BTC ETH,True,8.848,4.177,True,159,22,True,True,False,0.7677,1.06e+04,-4.159,False
+C1,Buy with-trend YES where ask + fee < fair,3 buy where the ask is below fair,-1.333,-0.4271,False,1,ETH,False,-2.789,2.902,False,508,25,True,False,False,-0.1071,6974,-58.63,False
+C1c,Buy with-trend YES where fair - ask - fee >= 1c,3 buy where the ask is below fair,-1.733,-0.3707,False,0,,False,-6.171,10.83,False,295,24,True,False,False,-0.5077,7366,-41.84,False
+D1c,Sell edge >= 1c both sides + buy C1c,3 buy as well as sell,2.198,0.5683,False,2,BTC ETH,True,0.9652,5.28,True,602,25,True,False,False,-0.3117,8094,-41.33,False
+D2c,Sell against trend >= 1c + buy C1c,1 + 3,-0.2885,-0.06806,False,1,ETH,False,-4.171,7.476,False,387,25,True,False,False,-0.4696,7460,-42.38,False
+E14,"Edge >= 1c, 14 days or less to go",4 shorter expiries only,12.61,8.257,True,3,BTC ETH SOL,True,11.19,15.77,True,116,19,True,True,True,1.802,1.067e+04,-0.989,True
+E7,"Edge >= 1c, 7 days or less to go",4 shorter expiries only,13.02,4.973,True,3,BTC ETH SOL,True,12.04,16.84,True,49,12,False,False,False,1.687,1.029e+04,-0.3815,False
