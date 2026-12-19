@@ -51,6 +51,7 @@ def live_book_trades(fr):
     e14 = tb.rule_trades(f1, "E14").assign(rule="E14 Trending")
     lb = pd.concat([st, e14], ignore_index=True)
     assert (lb.leg == "sell").all() and not lb.duplicated(["market_id", "date"]).any()
+    lb["pnl"] = lb.pnl_sell                                     # P&L per $1 payout (stressed_pick_trades leaves it unset)
     return lb.sort_values(["date", "coin", "market_id"]).reset_index(drop=True)
 
 
@@ -169,32 +170,33 @@ def run_accounts(lb, band, stakes, sizings=tuple(SIZINGS)):
 
 
 # ---------------------------------------------------------------- statistics
-def summarise(cv):
-    """One row per sizing x stake x account. Daily returns on the calendar-day grid (Polymarket trades every day), annual
-    return compounded, volatility and Sharpe from daily changes in the marked value, risk-free rate 0 (as trend_bt)."""
+def summarise(cv, keys=("sizing", "stake_pct", "coin"), start=START_CASH):
+    """One row per sizing x stake x account (or other keys). Daily returns on the calendar-day grid (Polymarket trades
+    every day), annual return compounded, volatility and Sharpe from daily changes in the marked value, risk-free rate 0
+    (as trend_bt)."""
     rows = []
-    for (sizing, pct, coin), g in cv.groupby(["sizing", "stake_pct", "coin"], sort=False):
+    for kv, g in cv.groupby(list(keys), sort=False):
         g = g.sort_values("date").reset_index(drop=True); v = g.value.to_numpy()
         peak = np.maximum.accumulate(v); dd = v / peak - 1
         at_cost = (g.cash + g.open_cost).to_numpy()                      # open positions at cost until they settle
         me = g.set_index(pd.to_datetime(g.date)).value.resample("ME").last()
-        mret = me.pct_change(); mret.iloc[0] = me.iloc[0] / START_CASH - 1
+        mret = me.pct_change(); mret.iloc[0] = me.iloc[0] / start - 1
         dr = np.diff(v) / v[:-1]; years = (len(v) - 1) / 365.0
         vol = dr.std(ddof=1) * math.sqrt(365)
         dep = g.open_value / g.value
-        prev = np.r_[START_CASH, v[:-1]]                                 # value before the day's settlements
+        prev = np.r_[start, v[:-1]]                                 # value before the day's settlements
         loss_pct = g.lost_cost / prev
         k = int(loss_pct.idxmax()); kd = int(np.argmin(dr)) + 1
         sig = g.entries > 0
         rows.append(dict(
-            sizing=sizing, stake_pct=pct, coin=coin, start_usd=START_CASH, final_usd=v[-1],
-            return_pct=(v[-1] / START_CASH - 1) * 100, years=years,
-            ann_return_pct=((v[-1] / START_CASH) ** (1 / years) - 1) * 100 if v[-1] > 0 else -100.0,
+            **dict(zip(keys, kv if isinstance(kv, tuple) else (kv,))), start_usd=start, final_usd=v[-1],
+            return_pct=(v[-1] / start - 1) * 100, years=years,
+            ann_return_pct=((v[-1] / start) ** (1 / years) - 1) * 100 if v[-1] > 0 else -100.0,
             ann_vol_pct=vol * 100, sharpe=dr.mean() * 365 / vol if vol > 0 else np.nan,
             max_drawdown_pct=dd.min() * 100, max_dd_trough=str(g.date.iloc[int(np.argmin(dd))]),
             max_drawdown_at_cost_pct=(at_cost / np.maximum.accumulate(at_cost) - 1).min() * 100,
             min_value_usd=v.min(), min_value_date=str(g.date.iloc[int(np.argmin(v))]),
-            near_ruin=bool(v.min() < NEAR_RUIN * START_CASH or dd.min() < -NEAR_RUIN),
+            near_ruin=bool(v.min() < NEAR_RUIN * start or dd.min() < -NEAR_RUIN),
             worst_month=mret.idxmin().strftime("%Y-%m"), worst_month_pct=mret.min() * 100,
             months_down=int((mret < 0).sum()), months=int(len(mret)),
             mean_deployed_pct=dep.mean() * 100, peak_deployed_pct=dep.max() * 100,

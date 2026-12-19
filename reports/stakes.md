@@ -79,10 +79,13 @@ The rules, fills, fees, marks and settlement are those of the 1% live-book backt
   were touched. At 7% the account was down 23% by then. Starting at a bad moment is part of the risk at these sizes.
 - Volatility keeps rising with the stake (10% → 31% → 46% → 56% a year) while the annual return flattens (18% → 48%
   → 56% → 60%), because the cash cap binds more often and losses compound. That is why the Sharpe ratio falls.
-- With one entry per market the edge per dollar is lower. The first entry in a market made 10c per $1 staked, the
-  fourth and later entries 23c. Later entries come once the market has survived untouched and is closer to its end
-  (no future information is used). So counting each bet once measures a weaker strategy than the backtest.
-  Worth knowing before comparing the paper track record with these numbers.
+- With one entry per market the edge per dollar is lower. The first entry in a market made 8c per $1 staked, later
+  entries 13c. Later entries come once the market has survived untouched and is closer to its end (no future
+  information is used). So counting each bet once measures a weaker strategy than the backtest. Worth knowing before
+  comparing the paper track record with these numbers. *(Corrected 19 Dec: an earlier version said 10c and 23c,
+  computed on the E14 entries only.)*
+- In the all-coins account each bet is the stake % of **that coin's** $3,333 sub-account, as in PR #2/#3. So a 3%
+  bet is $100 at the start (1% of the whole $10,000) and a 7% bet is $233. In a single-coin account a 7% bet is $700.
 
 ## 3. Per coin
 

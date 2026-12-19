@@ -144,3 +144,12 @@ estimate and a 1%–30% stake sweep. Two sizings: every signal day is an entry (
 
     python3 model/stakes_bt.py                        # seconds -> reports/stakes_*.csv
     python3 model/report_stakes.py                    # reports/fig_stakes_*.png, reports/stakes_tables.md
+
+## Risk caps on the live rules (added 19 Dec 2026)
+
+270 sizing variants of the live book (flat 1/3/5/7% or quarter Kelly × entry rule × caps per market, per coin and
+direction, and on the coin's book), with a decision rule fixed before running (`reports/caps_spec.md`). Results and
+suggestion: `reports/caps.md` (all tables: `reports/caps_tables.md`).
+
+    python3 model/caps_bt.py                          # about 30 seconds -> reports/caps_*.csv
+    python3 model/report_caps.py                      # reports/fig_caps_*.png, reports/caps_tables.md
