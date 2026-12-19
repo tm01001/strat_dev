@@ -19,16 +19,20 @@ is an estimate, and the $10,000 sizing rule is an assumption.
   - Positive in both halves of the sample for every coin, and on good-smile days only.
 - **$10,000 split across the three coins (1% of the account per signal, no leverage):**
 
-  | rule | final value | return | max drawdown | worst month |
-  |---|---|---|---|---|
-  | R0 sell everything | $5,672 | −43% | −67% | Sep 2026, −25% |
-  | R1 market hurdle, all regimes (today's backtested rule) | $15,623 | +56% | −39% | Aug 2025, −16% |
-  | R1 market hurdle, Stressed only | $14,467 | +45% | −13% | Nov 2026, −5% |
-  | **R3c edge ≥ 1c, Stressed only (the pick)** | **$13,218** | **+32%** | **−6.7%** | Aug 2025, −3% |
+  | rule | final value | return | a year | volatility a year | Sharpe | max drawdown | worst month |
+  |---|---|---|---|---|---|---|---|
+  | R0 sell everything | $5,672 | −43% | −24% | 59% | −0.16 | −67% | Sep 2026, −25% |
+  | R1 market hurdle, all regimes (today's backtested rule) | $15,623 | +56% | +25% | 32% | 0.86 | −39% | Aug 2025, −16% |
+  | R1 market hurdle, Stressed only | $14,467 | +45% | +20% | 14% | 1.40 | −13% | Nov 2026, −5% |
+  | **R3c edge ≥ 1c, Stressed only (the pick)** | **$13,218** | **+32%** | **+15%** | **10%** | **1.47** | **−6.7%** | Aug 2025, −3% |
 
-  The pick makes the least money at a 1% stake because it trades least: it had only 6% of the account at work on an
-  average day. Its drawdown is the smallest of the four, so it could carry larger stakes than the others. Return per
-  unit of drawdown was 4.8 for the pick, against 1.4 for R1 in all regimes.
+  - Annual figures cover 2.03 years: annual return is compounded, and volatility and Sharpe come from daily changes in
+    the marked account value (risk-free rate 0).
+  - The pick makes the least money at a 1% stake because it trades least: it had only 6% of the account at work on
+    an average day.
+  - Per unit of risk it is the best of the four, with the highest Sharpe and the smallest drawdown. So it could carry
+    larger stakes than the others.
+  - A Sharpe measured over two years is uncertain: about ±1 at one standard error.
 - **A minimum edge in cents helps, steadily.** Pooled P&L per trade rises with the threshold: +3.7c at R1 (edge > 0),
   +4.5c at 0.25c, +5.0c at 0.5c, +6.6c at 1c and +9.1c at 2c (all regimes). At 2c in Stressed only, too few trades
   are left (87 for ETH).
@@ -114,16 +118,33 @@ result. It also rests on 24 settlement months in one falling market.
 
 ![$10,000 per coin](fig_vf_equity_by_coin.png)
 
-| account | rule | final | return | max drawdown | worst month | average deployed | days capped |
-|---|---|---|---|---|---|---|---|
-| BTC $10,000 | R1, all regimes | $16,550 | +66% | −26% | Nov 2026, −19% | 24% | 14 |
-| BTC $10,000 | R3c, Stressed | $12,680 | +27% | −15% | Mar 2026, −2% | 5% | 0 |
-| ETH $10,000 | R1, all regimes | $21,190 | +112% | −33% | Nov 2026, −11% | 22% | 24 |
-| ETH $10,000 | R3c, Stressed | $12,990 | +30% | −5% | Jul 2025, −2% | 4% | 0 |
-| SOL $10,000 | R1, all regimes | $9,124 | −9% | −69% | Aug 2025, −42% | 36% | 23 |
-| SOL $10,000 | R3c, Stressed | $13,980 | +40% | −16% | Aug 2025, −9% | 9% | 0 |
-| all coins $10,000 | R1, all regimes | $15,623 | +56% | −39% | Aug 2025, −16% | 27% | 30 |
-| all coins $10,000 | R3c, Stressed | $13,218 | +32% | −7% | Aug 2025, −3% | 6% | 0 |
+| account | rule | final | return | a year | volatility a year | Sharpe (daily) | Sharpe (monthly) | max drawdown | worst month | average deployed | days capped |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BTC $10,000 | R0, all regimes | $1,569 | −84% | −60% | 75% | −0.78 | −0.97 | −88% | Oct 2025, −48% | 73% | 406 |
+| BTC $10,000 | R1, all regimes | $16,550 | +66% | +28% | 33% | 0.92 | 0.99 | −26% | Nov 2026, −19% | 24% | 14 |
+| BTC $10,000 | R1, Stressed | $11,370 | +14% | +7% | 19% | 0.43 | 0.45 | −26% | Nov 2026, −17% | 10% | 12 |
+| BTC $10,000 | R3c, Stressed | $12,680 | +27% | +12% | 14% | 0.88 | 1.59 | −15% | Mar 2026, −2% | 5% | 0 |
+| ETH $10,000 | R0, all regimes | $2,952 | −70% | −45% | 67% | −0.54 | −0.66 | −83% | Nov 2026, −29% | 76% | 415 |
+| ETH $10,000 | R1, all regimes | $21,190 | +112% | +45% | 39% | 1.15 | 1.08 | −33% | Nov 2026, −11% | 22% | 24 |
+| ETH $10,000 | R1, Stressed | $15,410 | +54% | +24% | 13% | 1.65 | 2.37 | −11% | Jul 2025, −3% | 11% | 10 |
+| ETH $10,000 | R3c, Stressed | $12,990 | +30% | +14% | 9% | 1.51 | 1.96 | −5% | Jul 2025, −2% | 4% | 0 |
+| SOL $10,000 | R0, all regimes | $12,490 | +25% | +12% | 74% | 0.54 | 0.50 | −68% | Jan 2025, −38% | 78% | 408 |
+| SOL $10,000 | R1, all regimes | $9,124 | −9% | −4% | 56% | 0.22 | 0.27 | −69% | Aug 2025, −42% | 36% | 23 |
+| SOL $10,000 | R1, Stressed | $16,620 | +66% | +28% | 23% | 1.21 | 1.25 | −17% | Sep 2026, −8% | 17% | 6 |
+| SOL $10,000 | R3c, Stressed | $13,980 | +40% | +18% | 17% | 1.05 | 1.19 | −16% | Aug 2025, −9% | 9% | 0 |
+| all coins $10,000 | R0, all regimes | $5,672 | −43% | −24% | 59% | −0.16 | −0.18 | −67% | Sep 2026, −25% | 76% | 470 |
+| all coins $10,000 | R1, all regimes | $15,623 | +56% | +25% | 32% | 0.86 | 0.75 | −39% | Aug 2025, −16% | 27% | 30 |
+| all coins $10,000 | R1, Stressed | $14,467 | +45% | +20% | 14% | 1.40 | 1.88 | −13% | Nov 2026, −5% | 13% | 18 |
+| all coins $10,000 | R3c, Stressed | $13,218 | +32% | +15% | 10% | 1.47 | 2.19 | −7% | Aug 2025, −3% | 6% | 0 |
+
+- **Annual figures:**
+  - The accounts run 2.03 years (21 Nov 2024 to 2 Dec 2026); annual return is the compounded rate over that span.
+  - Volatility and the daily Sharpe (risk-free rate 0) come from daily changes in the account value marked at the
+    Polymarket mid: mean × 365 / (standard deviation × √365). The monthly Sharpe uses month-end values.
+  - The daily figure is the lower of the two for the Stressed rules, so it is the conservative one.
+  - With two years of data, a Sharpe ratio is uncertain: one standard error, √((1 + S²/2) / years), is about 0.8 at a
+    Sharpe of 0.9 and 1.0 at 1.5. A Sharpe of 1.5 here has a 95% range of roughly −0.5 to 3.5.
+  - These are derived from an assumed sizing rule, in one falling market (see Caveats).
 
 - **How the account works (assumption, fixed in the plan):**
   - Every market-day that passes the rule buys NO with 1% of the account's current value (cash plus open positions

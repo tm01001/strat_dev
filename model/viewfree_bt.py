@@ -276,8 +276,15 @@ def equity_summary(cv):
         me = g.set_index(pd.to_datetime(g.date)).value.resample("ME").last()
         mret = me.pct_change(); mret.iloc[0] = me.iloc[0] / v[0] - 1 if len(me) else np.nan
         start = START_CASH
+        dr = np.diff(v) / v[:-1]                                   # daily returns on a calendar-day grid (markets trade daily)
+        years = (len(v) - 1) / 365.0
+        vol = dr.std(ddof=1) * math.sqrt(365) if len(dr) > 1 else np.nan
         rows.append(dict(coin=coin, rule=rid, regime_filter=f, label=RULES[rid][0], start_usd=start, final_usd=v[-1],
-                         return_pct=(v[-1] / start - 1) * 100, max_drawdown_pct=dd,
+                         return_pct=(v[-1] / start - 1) * 100, years=years,
+                         ann_return_pct=((v[-1] / start) ** (1 / years) - 1) * 100 if years > 0 and v[-1] > 0 else np.nan,
+                         ann_vol_pct=vol * 100, sharpe=dr.mean() * 365 / vol if vol and vol > 0 else np.nan,
+                         sharpe_monthly=mret.mean() * 12 / (mret.std() * math.sqrt(12)) if mret.std() > 0 else np.nan,
+                         max_drawdown_pct=dd,
                          return_to_drawdown=(v[-1] / start - 1) * 100 / -dd if dd < 0 else None,
                          worst_month=mret.idxmin().strftime("%Y-%m") if mret.notna().any() else None,
                          worst_month_pct=mret.min() * 100 if mret.notna().any() else None,

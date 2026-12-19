@@ -137,9 +137,13 @@ def tables(T):
     out += ["## Decision rule (plan: reports/view_free_rules_spec.md)", "", md(d), ""]
     e = T["vf_equity_summary"].copy(); e["variant"] = [variant_name(r, f) for r, f in zip(e.rule, e.regime_filter)]
     for c in ["All coins"] + COINS:
-        x = e[e.coin == c][["variant", "final_usd", "return_pct", "max_drawdown_pct", "worst_month", "worst_month_pct",
+        x = e[e.coin == c][["variant", "final_usd", "return_pct", "ann_return_pct", "ann_vol_pct", "sharpe", "sharpe_monthly",
+                            "max_drawdown_pct", "worst_month", "worst_month_pct",
                             "peak_deployed_pct", "mean_deployed_pct", "entries", "days_capped"]]
-        out += [f"## $10,000 account: {c}", "", md(x, 1), ""]
+        out += [f"## $10,000 account: {c}", "",
+                "Annualised return compounds the final value over the 2.03 years (21 Nov 2024 to 2 Dec 2026). Volatility and "
+                "Sharpe (risk-free rate 0) use daily changes in the marked account value, x sqrt(365) and x 365; "
+                "sharpe_monthly uses month-end values.", "", md(x, 2), ""]
     h = T["vf_halves"]; h = h[(h.kind == "monthly") & (h.half_spread_c == 1.0)]
     hp = h.pivot_table(index=["rule", "regime_filter"], columns=["coin", "half"], values="pnl_c", sort=False).round(2)
     hp.columns = [f"{a} {b}" for a, b in hp.columns]; hp = hp.reset_index()
