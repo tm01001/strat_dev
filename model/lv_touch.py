@@ -158,8 +158,10 @@ def fmt_level(B):
     if B >= 1000: return f"${B:,.0f}"
     return f"${B:g}"
 
-def run(snap, out_dir, src_text):
-    os.makedirs(out_dir, exist_ok=True)
+def run(snap, out_dir, src_text, max_steps=None):
+    """Price one snapshot. out_dir=None: return results without writing JSON. max_steps caps PDE time steps per solve
+    (default: 96 per day, uncapped), so long windows (yearly ladders) stay fast."""
+    if out_dir: os.makedirs(out_dir, exist_ok=True)
     asof = datetime.fromisoformat(snap["asof_utc"].replace("Z", "+00:00"))
     wend = datetime.fromisoformat(snap["window_end_utc"].replace("Z", "+00:00"))
     dexp = datetime.fromisoformat(snap["deribit_expiry_utc"].replace("Z", "+00:00"))
@@ -167,6 +169,9 @@ def run(snap, out_dir, src_text):
     F = float(snap["forward"]); fee_rate = float(snap.get("taker_fee_rate", 0.01))
     asset = snap.get("asset", "BTC")
     conv = F if snap.get("price_unit", "coin") == "coin" else 1.0   # inverse (coin) vs linear (USD) option prices
+    def spd(years):                                                 # steps per day under the max_steps cap
+        days = max(years * 365, 1e-9)
+        return 96 if max_steps is None or days * 96 <= max_steps else max(2, int(max_steps / days))
 
     # --- smile: mark vols plus bid/ask vols implied from OTM prices
     K = np.array([r[0] for r in snap["deribit_otm"]], float)
@@ -182,7 +187,7 @@ def run(snap, out_dir, src_text):
     # --- calibration check: reprice each listed option under the mid local-vol surface
     calib = []
     for Kx, cp, mv, bp, ap in snap["deribit_otm"]:
-        pr = european_pde(Kx / F, cp, fits["mid"], Texp) * F
+        pr = european_pde(Kx / F, cp, fits["mid"], Texp, steps_per_day=spd(Texp)) * F
         iv_model = implied_vol(pr, F, Kx, Texp, cp)
         w_svi, _, _ = svi(math.log(Kx / F), fits["mid"])
         calib.append(dict(strike=Kx, type=cp, mark_iv=round(mv, 2),
@@ -209,7 +214,7 @@ def run(snap, out_dir, src_text):
             else:
                 res = {}
                 for name in ("mid", "bid", "ask", "bump"):
-                    x, V0, V1 = touch_pde(b, up, fits[name], Texp, T)
+                    x, V0, V1 = touch_pde(b, up, fits[name], Texp, T, steps_per_day=spd(T))
                     res[name] = (x, V0, V1)
                 cache[key] = res
         res = cache[key]; mid = 0.5 * (bid + ask)
@@ -298,7 +303,7 @@ def run(snap, out_dir, src_text):
             k = (r["barrier"], r["side"] == "Reach")
             if r["modelled"] and k not in qv:
                 bb = math.log(k[0] / F)
-                qv[k] = {n: value_at(*touch_pde(bb, k[1], pv, Texp, T)[:2], 0.0) for n, pv in vp.items()}
+                qv[k] = {n: value_at(*touch_pde(bb, k[1], pv, Texp, T, steps_per_day=spd(T))[:2], 0.0) for n, pv in vp.items()}
         for r in rows:
             bid = r["bid_c"] / 100
             if not r["modelled"] or bid <= 0 or not (0.003 <= r["mid_c"] / 100 <= 0.997): continue
@@ -328,6 +333,7 @@ def run(snap, out_dir, src_text):
     code_meta = dict(label="lv_touch.py", value=src_text, type="code", lang="python")
     inp = dict(label="Input", value=f"Deribit {asset} 1 Jan 2027 option chain and Polymarket Gamma books, snapshot {snap['asof_utc']}")
     def dump(name, rws, extra=()):
+        if not out_dir: return
         json.dump(dict(rows=rws, meta=[code_meta, inp, *extra]), open(os.path.join(out_dir, name), "w"), indent=1)
     dump("ladder.json", rows); dump("ideas.json", ideas); dump("arbs.json", arbs)
     dump("calib.json", calib); dump("smile.json", curve); dump("snapshot.json", [snap_row])

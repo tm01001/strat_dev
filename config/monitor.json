@@ -1,0 +1,12 @@
+{
+  "_doc": "Settings for model/monitor.py (hourly live monitor). view_vol_pct: your realised-vol view per coin in vol points; null = the HAR realised-vol forecast from Deribit perp daily bars (regime_core). wick_pct: allowance for Binance-vs-Deribit wicks, % of spot, applied through the market's 1% delta. kinds: which Polymarket ladders to price. min_edge_c: a market that passes both hurdles is a best bet (and alerted) only if its view edge is at least this many cents.",
+  "coins": ["BTC", "ETH", "SOL"],
+  "kinds": ["weekly", "monthly", "yearly", "by-date"],
+  "view_vol_pct": {"BTC": null, "ETH": null, "SOL": null},
+  "wick_pct": {"BTC": 0.2, "ETH": 0.3, "SOL": 0.5},
+  "taker_fee_rate": 0.01,
+  "min_edge_c": 0.25,
+  "min_otm_quotes": 8,
+  "max_pde_steps": 2000,
+  "history_days": 45
+}
