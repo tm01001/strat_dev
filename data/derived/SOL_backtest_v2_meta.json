@@ -9,9 +9,8 @@
  },
  "skipped": {
   "no regime": 61,
-  "settlement window not complete": 9,
-  "smile unusable": 1,
-  "no smile": 6
+  "settlement window not complete": 15,
+  "smile unusable": 1
  },
  "binance_missing_days": [
   "2026-12-18",
