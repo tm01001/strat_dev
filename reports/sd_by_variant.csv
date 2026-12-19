@@ -1,0 +1,309 @@
+coin,kind,half_spread_c,variant,label,trades,share_of_r3c_pct,markets,clusters,pnl_c,se_c,t_stat,ess,hit_pct,edge_c,mid_c,worst_cluster,worst_cluster_pnl_c
+BTC,by-date,0.5,ALL,No regime filter (reference),54,100,7,1,29.16,,,,0,4.801,29.81,what-price-will-bitcoin-hit-by-march-31,29.16
+BTC,by-date,0.5,CUR,"Today's Stressed: H or R (baseline, live)",12,22.22,7,1,21.41,,,,0,2.692,22.03,what-price-will-bitcoin-hit-by-march-31,21.41
+BTC,by-date,0.5,H,H: HAR forecast > implied,7,12.96,6,1,14.94,,,,0,1.926,15.54,what-price-will-bitcoin-hit-by-march-31,14.94
+BTC,by-date,0.5,R,R: RV7/RV30 > 1.3,11,20.37,7,1,23.1,,,,0,2.844,23.74,what-price-will-bitcoin-hit-by-march-31,23.1
+BTC,by-date,0.5,T,T: inverted term structure,21,38.89,7,1,30.15,,,,0,3.782,30.8,what-price-will-bitcoin-hit-by-march-31,30.15
+BTC,by-date,0.5,V,V: implied >= 80th pct of 90 days,20,37.04,5,1,42.66,,,,0,6.373,43.34,what-price-will-bitcoin-hit-by-march-31,42.66
+BTC,by-date,0.5,M,M: move >= 2.5 sd in 7 days,6,11.11,6,1,16.97,,,,0,2.075,17.58,what-price-will-bitcoin-hit-by-march-31,16.97
+BTC,by-date,0.5,CUR&T,Today's rule and T,11,20.37,7,1,23.1,,,,0,2.844,23.74,what-price-will-bitcoin-hit-by-march-31,23.1
+BTC,by-date,0.5,CUR&V,Today's rule and V,0,0,0,0,,,,,,,,,
+BTC,by-date,0.5,CUR|T,Today's rule or T,22,40.74,7,1,28.91,,,,0,3.657,29.55,what-price-will-bitcoin-hit-by-march-31,28.91
+BTC,by-date,0.5,CUR|V,Today's rule or V,32,59.26,7,1,34.69,,,,0,4.992,35.35,what-price-will-bitcoin-hit-by-march-31,34.69
+BTC,by-date,0.5,VOTE2,"At least 2 of H, T, V, M",11,20.37,7,1,32.43,,,,0,3.12,33.07,what-price-will-bitcoin-hit-by-march-31,32.43
+BTC,by-date,0.5,MKT2,"At least 2 of T, V, M (market only)",11,20.37,7,1,32.43,,,,0,3.12,33.07,what-price-will-bitcoin-hit-by-march-31,32.43
+BTC,by-date,0.5,MKT1,"Any of T, V, M (market only)",36,66.67,7,1,34.21,,,,0,5.139,34.87,what-price-will-bitcoin-hit-by-march-31,34.21
+ETH,by-date,0.5,ALL,No regime filter (reference),62,100,9,1,14.04,,,,1.613,4.814,16.26,what-price-will-ethereum-hit-by-march-31,14.04
+ETH,by-date,0.5,CUR,"Today's Stressed: H or R (baseline, live)",42,67.74,9,1,10.91,,,,2.381,4.225,13.88,what-price-will-ethereum-hit-by-march-31,10.91
+ETH,by-date,0.5,H,H: HAR forecast > implied,32,51.61,9,1,6.804,,,,3.125,3.679,10.51,what-price-will-ethereum-hit-by-march-31,6.804
+ETH,by-date,0.5,R,R: RV7/RV30 > 1.3,23,37.1,6,1,17.81,,,,0,5.734,18.42,what-price-will-ethereum-hit-by-march-31,17.81
+ETH,by-date,0.5,T,T: inverted term structure,41,66.13,9,1,10.08,,,,2.439,4.677,13.11,what-price-will-ethereum-hit-by-march-31,10.08
+ETH,by-date,0.5,V,V: implied >= 80th pct of 90 days,24,38.71,9,1,21.52,,,,4.167,6.554,26.35,what-price-will-ethereum-hit-by-march-31,21.52
+ETH,by-date,0.5,M,M: move >= 2.5 sd in 7 days,12,19.35,9,1,2.563,,,,8.333,2.787,11.48,what-price-will-ethereum-hit-by-march-31,2.563
+ETH,by-date,0.5,CUR&T,Today's rule and T,31,50,9,1,7.95,,,,3.226,4.082,11.76,what-price-will-ethereum-hit-by-march-31,7.95
+ETH,by-date,0.5,CUR&V,Today's rule and V,14,22.58,9,1,21.4,,,,7.143,6.352,29.21,what-price-will-ethereum-hit-by-march-31,21.4
+ETH,by-date,0.5,CUR|T,Today's rule or T,52,83.87,9,1,12.02,,,,1.923,4.667,14.54,what-price-will-ethereum-hit-by-march-31,12.02
+ETH,by-date,0.5,CUR|V,Today's rule or V,52,83.87,9,1,12.98,,,,1.923,4.727,15.51,what-price-will-ethereum-hit-by-march-31,12.98
+ETH,by-date,0.5,VOTE2,"At least 2 of H, T, V, M",31,50,9,1,9.235,,,,3.226,4.238,13.05,what-price-will-ethereum-hit-by-march-31,9.235
+ETH,by-date,0.5,MKT2,"At least 2 of T, V, M (market only)",22,35.48,9,1,11.3,,,,4.545,4.896,16.46,what-price-will-ethereum-hit-by-march-31,11.3
+ETH,by-date,0.5,MKT1,"Any of T, V, M (market only)",51,82.26,9,1,14.21,,,,1.961,5.249,16.79,what-price-will-ethereum-hit-by-march-31,14.21
+All coins,by-date,0.5,ALL,No regime filter (reference),116,100,16,1,21.08,,,,0.8621,4.808,22.57,2025-04-01T03:59:59+00:00,21.08
+All coins,by-date,0.5,CUR,"Today's Stressed: H or R (baseline, live)",54,46.55,16,1,13.24,,,,1.852,3.885,15.69,2025-04-01T03:59:59+00:00,13.24
+All coins,by-date,0.5,H,H: HAR forecast > implied,39,33.62,15,1,8.264,,,,2.564,3.365,11.41,2025-04-01T03:59:59+00:00,8.264
+All coins,by-date,0.5,R,R: RV7/RV30 > 1.3,34,29.31,13,1,19.52,,,,0,4.799,20.14,2025-04-01T03:59:59+00:00,19.52
+All coins,by-date,0.5,T,T: inverted term structure,62,53.45,16,1,16.88,,,,1.613,4.374,19.1,2025-04-01T03:59:59+00:00,16.88
+All coins,by-date,0.5,V,V: implied >= 80th pct of 90 days,44,37.93,14,1,31.13,,,,2.273,6.471,34.07,2025-04-01T03:59:59+00:00,31.13
+All coins,by-date,0.5,M,M: move >= 2.5 sd in 7 days,18,15.52,15,1,7.364,,,,5.556,2.55,13.52,2025-04-01T03:59:59+00:00,7.364
+All coins,by-date,0.5,CUR&T,Today's rule and T,42,36.21,16,1,11.92,,,,2.381,3.758,14.9,2025-04-01T03:59:59+00:00,11.92
+All coins,by-date,0.5,CUR&V,Today's rule and V,14,12.07,9,1,21.4,,,,7.143,6.352,29.21,2025-04-01T03:59:59+00:00,21.4
+All coins,by-date,0.5,CUR|T,Today's rule or T,74,63.79,16,1,17.04,,,,1.351,4.367,19,2025-04-01T03:59:59+00:00,17.04
+All coins,by-date,0.5,CUR|V,Today's rule or V,84,72.41,16,1,21.25,,,,1.19,4.828,23.07,2025-04-01T03:59:59+00:00,21.25
+All coins,by-date,0.5,VOTE2,"At least 2 of H, T, V, M",42,36.21,16,1,15.31,,,,2.381,3.945,18.3,2025-04-01T03:59:59+00:00,15.31
+All coins,by-date,0.5,MKT2,"At least 2 of T, V, M (market only)",33,28.45,16,1,18.35,,,,3.03,4.304,22,2025-04-01T03:59:59+00:00,18.35
+All coins,by-date,0.5,MKT1,"Any of T, V, M (market only)",87,75,16,1,22.49,,,,1.149,5.204,24.27,2025-04-01T03:59:59+00:00,22.49
+BTC,by-date,1,ALL,No regime filter (reference),47,100,7,1,32.19,,,,0,4.847,33.35,what-price-will-bitcoin-hit-by-march-31,32.19
+BTC,by-date,1,CUR,"Today's Stressed: H or R (baseline, live)",8,17.02,6,1,28.43,,,,0,2.965,29.59,what-price-will-bitcoin-hit-by-march-31,28.43
+BTC,by-date,1,H,H: HAR forecast > implied,4,8.511,4,1,21.89,,,,0,2.022,23.04,what-price-will-bitcoin-hit-by-march-31,21.89
+BTC,by-date,1,R,R: RV7/RV30 > 1.3,8,17.02,6,1,28.43,,,,0,2.965,29.59,what-price-will-bitcoin-hit-by-march-31,28.43
+BTC,by-date,1,T,T: inverted term structure,17,36.17,7,1,35.01,,,,0,3.899,36.17,what-price-will-bitcoin-hit-by-march-31,35.01
+BTC,by-date,1,V,V: implied >= 80th pct of 90 days,20,42.55,5,1,42.16,,,,0,5.873,43.34,what-price-will-bitcoin-hit-by-march-31,42.16
+BTC,by-date,1,M,M: move >= 2.5 sd in 7 days,4,8.511,4,1,21.89,,,,0,2.022,23.04,what-price-will-bitcoin-hit-by-march-31,21.89
+BTC,by-date,1,CUR&T,Today's rule and T,8,17.02,6,1,28.43,,,,0,2.965,29.59,what-price-will-bitcoin-hit-by-march-31,28.43
+BTC,by-date,1,CUR&V,Today's rule and V,0,0,0,0,,,,,,,,,
+BTC,by-date,1,CUR|T,Today's rule or T,17,36.17,7,1,35.01,,,,0,3.899,36.17,what-price-will-bitcoin-hit-by-march-31,35.01
+BTC,by-date,1,CUR|V,Today's rule or V,28,59.57,7,1,38.24,,,,0,5.042,39.41,what-price-will-bitcoin-hit-by-march-31,38.24
+BTC,by-date,1,VOTE2,"At least 2 of H, T, V, M",9,19.15,7,1,37.78,,,,0,3.051,38.93,what-price-will-bitcoin-hit-by-march-31,37.78
+BTC,by-date,1,MKT2,"At least 2 of T, V, M (market only)",9,19.15,7,1,37.78,,,,0,3.051,38.93,what-price-will-bitcoin-hit-by-march-31,37.78
+BTC,by-date,1,MKT1,"Any of T, V, M (market only)",32,68.09,7,1,37.06,,,,0,5.137,38.23,what-price-will-bitcoin-hit-by-march-31,37.06
+ETH,by-date,1,ALL,No regime filter (reference),56,100,7,1,14.2,,,,1.786,4.709,17.09,what-price-will-ethereum-hit-by-march-31,14.2
+ETH,by-date,1,CUR,"Today's Stressed: H or R (baseline, live)",36,64.29,7,1,10.91,,,,2.778,4.24,14.78,what-price-will-ethereum-hit-by-march-31,10.91
+ETH,by-date,1,H,H: HAR forecast > implied,26,46.43,7,1,6.053,,,,3.846,3.765,10.98,what-price-will-ethereum-hit-by-march-31,6.053
+ETH,by-date,1,R,R: RV7/RV30 > 1.3,22,39.29,6,1,18.05,,,,0,5.447,19.16,what-price-will-ethereum-hit-by-march-31,18.05
+ETH,by-date,1,T,T: inverted term structure,37,66.07,7,1,9.542,,,,2.703,4.572,13.34,what-price-will-ethereum-hit-by-march-31,9.542
+ETH,by-date,1,V,V: implied >= 80th pct of 90 days,22,39.29,7,1,21.38,,,,4.545,6.558,27.09,what-price-will-ethereum-hit-by-march-31,21.38
+ETH,by-date,1,M,M: move >= 2.5 sd in 7 days,9,16.07,7,1,-1.162,,,,11.11,2.868,11.03,what-price-will-ethereum-hit-by-march-31,-1.162
+ETH,by-date,1,CUR&T,Today's rule and T,27,48.21,7,1,7.088,,,,3.704,4.033,11.87,what-price-will-ethereum-hit-by-march-31,7.088
+ETH,by-date,1,CUR&V,Today's rule and V,12,21.43,7,1,21.53,,,,8.333,6.741,31.04,what-price-will-ethereum-hit-by-march-31,21.53
+ETH,by-date,1,CUR|T,Today's rule or T,46,82.14,7,1,12.06,,,,2.174,4.628,15.33,what-price-will-ethereum-hit-by-march-31,12.06
+ETH,by-date,1,CUR|V,Today's rule or V,46,82.14,7,1,13.15,,,,2.174,4.696,16.43,what-price-will-ethereum-hit-by-march-31,13.15
+ETH,by-date,1,VOTE2,"At least 2 of H, T, V, M",27,48.21,7,1,8.563,,,,3.704,4.212,13.36,what-price-will-ethereum-hit-by-march-31,8.563
+ETH,by-date,1,MKT2,"At least 2 of T, V, M (market only)",19,33.93,7,1,10.66,,,,5.263,5.005,17.03,what-price-will-ethereum-hit-by-march-31,10.66
+ETH,by-date,1,MKT1,"Any of T, V, M (market only)",47,83.93,7,1,14.04,,,,2.128,5.109,17.28,what-price-will-ethereum-hit-by-march-31,14.04
+All coins,by-date,1,ALL,No regime filter (reference),103,100,14,1,22.41,,,,0.9709,4.772,24.51,2025-04-01T03:59:59+00:00,22.41
+All coins,by-date,1,CUR,"Today's Stressed: H or R (baseline, live)",44,42.72,13,1,14.1,,,,2.273,4.008,17.48,2025-04-01T03:59:59+00:00,14.1
+All coins,by-date,1,H,H: HAR forecast > implied,30,29.13,11,1,8.165,,,,3.333,3.533,12.58,2025-04-01T03:59:59+00:00,8.165
+All coins,by-date,1,R,R: RV7/RV30 > 1.3,30,29.13,12,1,20.82,,,,0,4.785,21.94,2025-04-01T03:59:59+00:00,20.82
+All coins,by-date,1,T,T: inverted term structure,54,52.43,14,1,17.56,,,,1.852,4.36,20.53,2025-04-01T03:59:59+00:00,17.56
+All coins,by-date,1,V,V: implied >= 80th pct of 90 days,42,40.78,12,1,31.28,,,,2.381,6.232,34.83,2025-04-01T03:59:59+00:00,31.28
+All coins,by-date,1,M,M: move >= 2.5 sd in 7 days,13,12.62,11,1,5.931,,,,7.692,2.607,14.72,2025-04-01T03:59:59+00:00,5.931
+All coins,by-date,1,CUR&T,Today's rule and T,35,33.98,13,1,11.97,,,,2.857,3.789,15.92,2025-04-01T03:59:59+00:00,11.97
+All coins,by-date,1,CUR&V,Today's rule and V,12,11.65,7,1,21.53,,,,8.333,6.741,31.04,2025-04-01T03:59:59+00:00,21.53
+All coins,by-date,1,CUR|T,Today's rule or T,63,61.17,14,1,18.25,,,,1.587,4.431,20.95,2025-04-01T03:59:59+00:00,18.25
+All coins,by-date,1,CUR|V,Today's rule or V,74,71.84,14,1,22.64,,,,1.351,4.827,25.12,2025-04-01T03:59:59+00:00,22.64
+All coins,by-date,1,VOTE2,"At least 2 of H, T, V, M",36,34.95,14,1,15.87,,,,2.778,3.922,19.75,2025-04-01T03:59:59+00:00,15.87
+All coins,by-date,1,MKT2,"At least 2 of T, V, M (market only)",28,27.18,14,1,19.38,,,,3.571,4.377,24.07,2025-04-01T03:59:59+00:00,19.38
+All coins,by-date,1,MKT1,"Any of T, V, M (market only)",79,76.7,14,1,23.36,,,,1.266,5.12,25.76,2025-04-01T03:59:59+00:00,23.36
+BTC,monthly,0.5,ALL,No regime filter (reference),668,100,181,23,7.854,2.944,2.668,103.6,14.52,2.304,23.01,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",317,47.46,92,15,6.823,4.031,1.693,58.31,13.88,2.494,21.33,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,H,H: HAR forecast > implied,270,40.42,76,13,10.82,2.351,4.602,99.53,9.63,2.65,21.07,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,R,R: RV7/RV30 > 1.3,173,25.9,63,13,2.875,6.22,0.4622,33.62,16.76,2.185,20.26,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,T,T: inverted term structure,302,45.21,112,19,6.571,3.758,1.749,67.17,14.9,2.356,22.1,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,V,V: implied >= 80th pct of 90 days,303,45.36,85,12,9.601,3.368,2.851,58.55,8.911,2.35,19.13,what-price-will-bitcoin-hit-in-march-2026,-20.19
+BTC,monthly,0.5,M,M: move >= 2.5 sd in 7 days,196,29.34,56,9,4.908,4.394,1.117,53.28,11.73,2.224,17.26,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,CUR&T,Today's rule and T,204,30.54,68,13,6.553,3.661,1.79,68.41,13.73,2.44,20.91,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,CUR&V,Today's rule and V,210,31.44,57,8,8.608,3.923,2.194,46.19,10,2.454,19.23,what-price-will-bitcoin-hit-in-march-2026,-20.93
+BTC,monthly,0.5,CUR|T,Today's rule or T,415,62.13,128,20,6.773,3.823,1.771,65.9,14.7,2.42,22.1,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,CUR|V,Today's rule or V,410,61.38,118,18,7.962,3.647,2.183,64.81,12.2,2.408,20.78,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,VOTE2,"At least 2 of H, T, V, M",293,43.86,87,15,8.651,3.148,2.748,81.69,10.92,2.461,20.2,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,MKT2,"At least 2 of T, V, M (market only)",259,38.77,83,14,7.403,3.001,2.467,92.36,10.81,2.286,18.84,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,MKT1,"Any of T, V, M (market only)",405,60.63,123,20,7.002,3.658,1.914,68.52,13.83,2.353,21.46,what-price-will-bitcoin-hit-in-january-2026,-92.97
+ETH,monthly,0.5,ALL,No regime filter (reference),624,100,157,22,8.133,3.562,2.283,71.28,14.9,2.332,23.66,what-price-will-ethereum-hit-in-july,-63.55
+ETH,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",312,50,80,15,9.211,2.642,3.487,58.65,6.731,2.133,16.55,what-price-will-ethereum-hit-in-july,-51.19
+ETH,monthly,0.5,H,H: HAR forecast > implied,282,45.19,68,13,9.307,2.562,3.632,51.03,5.674,2.111,15.58,what-price-will-ethereum-hit-in-september-2026,-43.91
+ETH,monthly,0.5,R,R: RV7/RV30 > 1.3,168,26.92,64,14,10.34,2.974,3.475,52.75,7.143,2.293,18.09,what-price-will-ethereum-hit-in-july,-51.19
+ETH,monthly,0.5,T,T: inverted term structure,320,51.28,105,19,6.45,4.081,1.58,49.73,14.37,2.35,21.45,what-price-will-ethereum-hit-in-july,-69.01
+ETH,monthly,0.5,V,V: implied >= 80th pct of 90 days,310,49.68,75,13,10.44,5.012,2.083,24.59,9.355,2.36,20.41,what-price-will-ethereum-hit-in-november,-3.845
+ETH,monthly,0.5,M,M: move >= 2.5 sd in 7 days,125,20.03,44,8,11.18,3.159,3.54,36.98,4.8,2.24,16.6,what-price-will-ethereum-hit-in-november-2026,1.945
+ETH,monthly,0.5,CUR&T,Today's rule and T,216,34.62,71,13,10.75,2.794,3.847,44.87,5.556,2.181,16.91,what-price-will-ethereum-hit-in-november-2026,2.635
+ETH,monthly,0.5,CUR&V,Today's rule and V,206,33.01,55,10,8.895,3.603,2.469,28.96,5.825,2.102,15.32,what-price-will-ethereum-hit-in-november-2026,2.42
+ETH,monthly,0.5,CUR|T,Today's rule or T,416,66.67,111,19,6.29,3.585,1.755,58.99,13.22,2.276,20.13,what-price-will-ethereum-hit-in-july,-61.88
+ETH,monthly,0.5,CUR|V,Today's rule or V,416,66.67,98,17,10.28,3.767,2.73,40.94,9.135,2.318,20.03,what-price-will-ethereum-hit-in-july,-51.19
+ETH,monthly,0.5,VOTE2,"At least 2 of H, T, V, M",332,53.21,86,15,9.201,3.646,2.524,36.62,7.53,2.254,17.34,what-price-will-ethereum-hit-in-november,-0.9705
+ETH,monthly,0.5,MKT2,"At least 2 of T, V, M (market only)",260,41.67,81,14,9.301,4.095,2.271,33.91,8.846,2.378,18.76,what-price-will-ethereum-hit-in-november-2026,-2.256
+ETH,monthly,0.5,MKT1,"Any of T, V, M (market only)",435,69.71,110,19,8.018,4.276,1.875,42.91,12.64,2.317,21.28,what-price-will-ethereum-hit-in-july,-69.01
+SOL,monthly,0.5,ALL,No regime filter (reference),985,100,223,23,1.321,3.293,0.4012,99.54,20.2,2.608,22.15,what-price-will-solana-hit-in-july-717,-30.65
+SOL,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",535,54.31,147,22,6.779,2.631,2.576,114.7,11.59,2.441,18.99,what-price-will-solana-hit-in-august,-15.41
+SOL,monthly,0.5,H,H: HAR forecast > implied,495,50.25,131,20,7.177,2.734,2.625,103.1,11.52,2.474,19.31,what-price-will-solana-hit-in-august,-15.41
+SOL,monthly,0.5,R,R: RV7/RV30 > 1.3,245,24.87,93,16,4.462,2.645,1.687,127.2,13.06,2.441,18.14,what-price-will-solana-hit-in-august,-10.98
+SOL,monthly,0.5,T,T: inverted term structure,551,55.94,152,20,2.772,3.39,0.8177,89.27,19.42,2.558,22.82,what-price-will-solana-hit-in-january-2026,-98.47
+SOL,monthly,0.5,V,V: implied >= 80th pct of 90 days,256,25.99,97,16,5.341,2.637,2.025,101.1,14.45,2.481,20.41,what-price-will-solana-hit-in-september-2026,-27.7
+SOL,monthly,0.5,M,M: move >= 2.5 sd in 7 days,217,22.03,72,12,7.132,3.76,1.897,60.22,13.36,2.475,21.12,what-price-will-solana-hit-in-august-2026,-12.69
+SOL,monthly,0.5,CUR&T,Today's rule and T,370,37.56,122,19,6.311,2.798,2.255,107.9,12.7,2.51,19.63,what-price-will-solana-hit-in-may-2026,-21.56
+SOL,monthly,0.5,CUR&V,Today's rule and V,180,18.27,70,14,6.658,1.773,3.754,177.9,10,2.359,17.27,what-price-will-solana-hit-in-august,-2.106
+SOL,monthly,0.5,CUR|T,Today's rule or T,716,72.69,172,23,3.938,3.056,1.289,101.8,17.04,2.496,21.6,what-price-will-solana-hit-in-january-2026,-98.47
+SOL,monthly,0.5,CUR|V,Today's rule or V,611,62.03,170,22,6.212,2.41,2.578,142.1,13.26,2.482,20.09,what-price-will-solana-hit-in-september,-13.69
+SOL,monthly,0.5,VOTE2,"At least 2 of H, T, V, M",442,44.87,127,18,7.194,2.509,2.868,127.8,12.22,2.485,20.03,what-price-will-solana-hit-in-september-2026,-9.683
+SOL,monthly,0.5,MKT2,"At least 2 of T, V, M (market only)",299,30.36,91,14,7.636,2.766,2.761,104,11.37,2.435,19.62,what-price-will-solana-hit-in-september-2026,-27.7
+SOL,monthly,0.5,MKT1,"Any of T, V, M (market only)",638,64.77,177,22,2.32,3.235,0.7171,96.47,20.22,2.586,23.17,what-price-will-solana-hit-in-january-2026,-98.47
+All coins,monthly,0.5,ALL,No regime filter (reference),2277,100,561,25,5.104,2.4,2.126,171.5,17.08,2.443,22.82,2025-08-01T03:59:59+00:00,-27.33
+All coins,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",1164,51.12,319,24,7.443,2.198,3.386,151.6,10.91,2.373,18.97,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,H,H: HAR forecast > implied,1047,45.98,275,22,8.69,1.687,5.15,210,9.456,2.421,18.76,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,R,R: RV7/RV30 > 1.3,586,25.74,220,21,5.677,2.769,2.05,116.9,12.46,2.323,18.75,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,T,T: inverted term structure,1173,51.52,369,25,4.754,2.517,1.889,150.6,16.88,2.45,22.26,2026-02-01T04:59:59+00:00,-95.72
+All coins,monthly,0.5,V,V: implied >= 80th pct of 90 days,869,38.16,257,20,8.646,2.932,2.949,77.02,10.7,2.392,19.96,2026-10-01T03:59:59+00:00,-27.7
+All coins,monthly,0.5,M,M: move >= 2.5 sd in 7 days,538,23.63,172,16,7.263,2.289,3.172,153.9,10.78,2.329,18.66,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,CUR&T,Today's rule and T,790,34.69,261,22,7.586,1.915,3.961,199,11.01,2.402,19.22,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,CUR&V,Today's rule and V,596,26.17,182,17,8.118,2.657,3.056,77.7,8.557,2.304,17.28,2026-04-01T03:59:59+00:00,-3.479
+All coins,monthly,0.5,CUR|T,Today's rule or T,1547,67.94,411,25,5.331,2.419,2.203,154.2,15.38,2.416,21.34,2026-02-01T04:59:59+00:00,-95.72
+All coins,monthly,0.5,CUR|V,Today's rule or V,1437,63.11,386,25,7.89,2.395,3.294,133.7,11.76,2.413,20.27,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,VOTE2,"At least 2 of H, T, V, M",1067,46.86,300,21,8.219,2.183,3.765,148.3,10.4,2.406,19.24,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,MKT2,"At least 2 of T, V, M (market only)",818,35.92,255,20,8.092,2.142,3.778,160,10.39,2.37,19.1,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,MKT1,"Any of T, V, M (market only)",1478,64.91,410,25,5.28,2.608,2.024,135.7,16.24,2.443,22.14,2026-02-01T04:59:59+00:00,-95.72
+BTC,monthly,1,ALL,No regime filter (reference),443,100,137,22,10.06,2.608,3.858,119,14.67,2.351,25.88,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",220,49.66,68,14,9.721,2.525,3.849,111.3,12.27,2.551,23.13,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,H,H: HAR forecast > implied,202,45.6,60,12,10.94,2.222,4.922,120,10.89,2.624,22.96,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,R,R: RV7/RV30 > 1.3,111,25.06,43,10,7.234,3.593,2.013,71.53,13.51,2.224,21.88,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,T,T: inverted term structure,213,48.08,83,18,8.35,3.494,2.39,66.73,14.08,2.326,23.57,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,V,V: implied >= 80th pct of 90 days,209,47.18,65,11,11.84,2.783,4.254,66.87,8.134,2.351,21.1,what-price-will-bitcoin-hit-in-march-2026,-22.52
+BTC,monthly,1,M,M: move >= 2.5 sd in 7 days,136,30.7,44,8,8.941,2.371,3.77,115,7.353,2.165,17.41,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,CUR&T,Today's rule and T,149,33.63,52,12,7.547,3.001,2.515,83.03,12.75,2.38,21.43,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,CUR&V,Today's rule and V,152,34.31,46,7,10.03,3.208,3.127,51.95,8.553,2.415,19.71,what-price-will-bitcoin-hit-in-march-2026,-16.49
+BTC,monthly,1,CUR|T,Today's rule or T,284,64.11,95,19,9.833,2.918,3.37,90.14,13.38,2.472,24.35,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,CUR|V,Today's rule or V,277,62.53,85,17,11.15,2.298,4.852,125.4,11.19,2.475,23.48,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,VOTE2,"At least 2 of H, T, V, M",206,46.5,64,14,10.55,2.4,4.396,115.2,10.19,2.482,21.88,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,MKT2,"At least 2 of T, V, M (market only)",181,40.86,63,13,9.564,2.291,4.175,126.5,9.392,2.238,20.08,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,MKT1,"Any of T, V, M (market only)",277,62.53,90,19,9.911,3.048,3.252,78.77,12.64,2.377,23.69,what-price-will-bitcoin-hit-in-january-2026,-93.46
+ETH,monthly,1,ALL,No regime filter (reference),411,100,117,21,9.981,4.136,2.413,58.48,15.57,2.413,26.69,what-price-will-ethereum-hit-in-april-2026,-63.73
+ETH,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",202,49.15,60,14,10.11,2.725,3.709,66.09,8.911,2.141,20.14,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,H,H: HAR forecast > implied,183,44.53,50,13,9.973,2.865,3.481,51.55,7.65,2.104,18.74,what-price-will-ethereum-hit-in-september-2026,-44.41
+ETH,monthly,1,R,R: RV7/RV30 > 1.3,113,27.49,51,13,11.33,3.232,3.505,53.82,9.735,2.323,22.19,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,T,T: inverted term structure,216,52.55,75,19,7.7,4.733,1.627,40.78,15.74,2.402,24.58,what-price-will-ethereum-hit-in-july,-42.74
+ETH,monthly,1,V,V: implied >= 80th pct of 90 days,206,50.12,57,12,13.11,5.495,2.387,22.09,10.19,2.438,24.43,what-price-will-ethereum-hit-in-november-2026,0.9211
+ETH,monthly,1,M,M: move >= 2.5 sd in 7 days,85,20.68,32,8,12.8,3.322,3.852,33.87,5.882,2.24,19.81,what-price-will-ethereum-hit-in-february-2026,3.378
+ETH,monthly,1,CUR&T,Today's rule and T,141,34.31,51,13,11.62,3.019,3.849,46.14,7.092,2.197,19.83,what-price-will-ethereum-hit-in-november-2026,3.412
+ETH,monthly,1,CUR&V,Today's rule and V,130,31.63,43,9,10.17,3.745,2.715,27.59,6.923,2.123,18.2,what-price-will-ethereum-hit-in-november-2026,3.468
+ETH,monthly,1,CUR|T,Today's rule or T,277,67.4,82,19,7.461,4.076,1.83,51.29,15.16,2.316,23.75,what-price-will-ethereum-hit-in-july,-48.71
+ETH,monthly,1,CUR|V,Today's rule or V,278,67.64,74,17,12.31,4.122,2.986,39.54,10.79,2.37,24.23,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,VOTE2,"At least 2 of H, T, V, M",218,53.04,63,15,10.94,3.646,3.002,40.3,8.716,2.303,20.78,what-price-will-ethereum-hit-in-november,-4.748
+ETH,monthly,1,MKT2,"At least 2 of T, V, M (market only)",173,42.09,59,14,11.39,3.958,2.879,38.67,9.827,2.465,22.35,what-price-will-ethereum-hit-in-november,-4.748
+ETH,monthly,1,MKT1,"Any of T, V, M (market only)",292,71.05,81,19,10.02,5.046,1.985,33.86,13.7,2.361,24.85,what-price-will-ethereum-hit-in-july,-42.74
+SOL,monthly,1,ALL,No regime filter (reference),682,100,187,23,1.347,3.796,0.3548,81.83,22.73,2.729,25.21,what-price-will-solana-hit-in-july-717,-31.11
+SOL,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",368,53.96,116,21,7.294,3.138,2.325,89.77,13.04,2.497,21.47,what-price-will-solana-hit-in-august,-17.02
+SOL,monthly,1,H,H: HAR forecast > implied,346,50.73,108,19,7.498,3.189,2.351,83.87,13.01,2.514,21.64,what-price-will-solana-hit-in-august,-17.02
+SOL,monthly,1,R,R: RV7/RV30 > 1.3,165,24.19,67,15,4.023,3.47,1.159,88.04,15.15,2.535,20.3,what-price-will-solana-hit-in-august-2026,-12.34
+SOL,monthly,1,T,T: inverted term structure,392,57.48,129,18,1.973,3.911,0.5045,76.51,22.7,2.609,25.82,what-price-will-solana-hit-in-august,-19.44
+SOL,monthly,1,V,V: implied >= 80th pct of 90 days,179,26.25,76,15,5.335,3.277,1.628,84.33,17.32,2.529,23.78,what-price-will-solana-hit-in-september,-30.64
+SOL,monthly,1,M,M: move >= 2.5 sd in 7 days,151,22.14,58,11,6.355,4.195,1.515,57.91,16.56,2.527,24.05,what-price-will-solana-hit-in-august-2026,-17.33
+SOL,monthly,1,CUR&T,Today's rule and T,254,37.24,96,17,5.59,3.292,1.698,93.72,15.75,2.602,22.47,what-price-will-solana-hit-in-august,-16.02
+SOL,monthly,1,CUR&V,Today's rule and V,121,17.74,52,12,7.162,2.444,2.931,119.4,11.57,2.419,19.85,what-price-will-solana-hit-in-august,-2.604
+SOL,monthly,1,CUR|T,Today's rule or T,506,74.19,145,21,4.027,3.636,1.108,79.39,19.17,2.53,24.33,what-price-will-solana-hit-in-august,-19.75
+SOL,monthly,1,CUR|V,Today's rule or V,426,62.46,137,22,6.508,2.812,2.315,119.2,15.26,2.532,22.9,what-price-will-solana-hit-in-september,-16.26
+SOL,monthly,1,VOTE2,"At least 2 of H, T, V, M",310,45.45,103,17,7.014,2.835,2.475,120.2,14.52,2.523,22.66,what-price-will-solana-hit-in-september-2026,-6.166
+SOL,monthly,1,MKT2,"At least 2 of T, V, M (market only)",209,30.65,75,13,7.228,2.991,2.417,109.5,14.35,2.466,22.71,what-price-will-solana-hit-in-september-2026,-28.2
+SOL,monthly,1,MKT1,"Any of T, V, M (market only)",456,66.86,149,21,1.611,3.797,0.4244,80.21,23.25,2.637,26,what-price-will-solana-hit-in-september,-30.64
+All coins,monthly,1,ALL,No regime filter (reference),1536,100,441,25,6.17,2.624,2.352,151.3,18.49,2.535,25.8,2025-08-01T03:59:59+00:00,-24.97
+All coins,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",790,51.43,244,24,8.69,1.964,4.425,190.6,11.77,2.421,21.59,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,H,H: HAR forecast > implied,731,47.59,218,21,9.068,1.866,4.859,193.5,11.08,2.442,21.28,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,R,R: RV7/RV30 > 1.3,389,25.33,161,19,7.062,2.194,3.219,183.1,13.11,2.385,21.3,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,T,T: inverted term structure,821,53.45,287,24,5.134,2.75,1.867,134.5,18.64,2.481,24.91,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,V,V: implied >= 80th pct of 90 days,594,38.67,198,19,10.32,2.989,3.453,77.82,11.62,2.435,23.07,2025-10-01T03:59:59+00:00,-30.64
+All coins,monthly,1,M,M: move >= 2.5 sd in 7 days,372,24.22,134,15,8.772,1.72,5.1,249.5,10.75,2.329,20.65,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,CUR&T,Today's rule and T,544,35.42,199,20,7.689,1.927,3.99,213.1,12.68,2.437,21.5,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,CUR&V,Today's rule and V,403,26.24,141,15,9.214,2.583,3.567,80.89,8.933,2.322,19.26,2026-04-01T03:59:59+00:00,-4.516
+All coins,monthly,1,CUR|T,Today's rule or T,1067,69.47,322,25,6.464,2.499,2.586,148.5,16.59,2.459,24.19,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,CUR|V,Today's rule or V,981,63.87,296,25,9.462,2.229,4.245,159.3,12.84,2.47,23.44,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,VOTE2,"At least 2 of H, T, V, M",734,47.79,230,20,9.174,2.023,4.536,184.5,11.58,2.446,21.88,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,MKT2,"At least 2 of T, V, M (market only)",563,36.65,197,20,9.259,1.879,4.928,216.3,11.37,2.392,21.75,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,MKT1,"Any of T, V, M (market only)",1025,66.73,320,24,6.249,2.849,2.193,119.9,17.66,2.488,25.05,2026-02-01T04:59:59+00:00,-93.46
+BTC,yearly,0.5,ALL,No regime filter (reference),376,100,19,1,12.33,,,,12.77,5.463,25.72,what-price-will-bitcoin-hit-in-2025,12.33
+BTC,yearly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",102,27.13,16,1,9.305,,,,14.71,5.371,24.64,what-price-will-bitcoin-hit-in-2025,9.305
+BTC,yearly,0.5,H,H: HAR forecast > implied,66,17.55,16,1,7.565,,,,15.15,5.225,23.35,what-price-will-bitcoin-hit-in-2025,7.565
+BTC,yearly,0.5,R,R: RV7/RV30 > 1.3,67,17.82,14,1,11.52,,,,13.43,5.707,25.58,what-price-will-bitcoin-hit-in-2025,11.52
+BTC,yearly,0.5,T,T: inverted term structure,140,37.23,17,1,9.89,,,,15.71,5.616,26.23,what-price-will-bitcoin-hit-in-2025,9.89
+BTC,yearly,0.5,V,V: implied >= 80th pct of 90 days,65,17.29,17,1,13.39,,,,4.615,4.199,18.62,what-price-will-bitcoin-hit-in-2025,13.39
+BTC,yearly,0.5,M,M: move >= 2.5 sd in 7 days,51,13.56,14,1,7.814,,,,11.76,5.272,20.2,what-price-will-bitcoin-hit-in-2025,7.814
+BTC,yearly,0.5,CUR&T,Today's rule and T,78,20.74,16,1,8.436,,,,16.67,5.636,25.74,what-price-will-bitcoin-hit-in-2025,8.436
+BTC,yearly,0.5,CUR&V,Today's rule and V,30,7.979,16,1,10.37,,,,6.667,4.078,17.65,what-price-will-bitcoin-hit-in-2025,10.37
+BTC,yearly,0.5,CUR|T,Today's rule or T,164,43.62,17,1,10.22,,,,14.63,5.453,25.48,what-price-will-bitcoin-hit-in-2025,10.22
+BTC,yearly,0.5,CUR|V,Today's rule or V,137,36.44,17,1,11.01,,,,11.68,5.098,23.32,what-price-will-bitcoin-hit-in-2025,11.01
+BTC,yearly,0.5,VOTE2,"At least 2 of H, T, V, M",89,23.67,16,1,9.329,,,,12.36,5.266,22.32,what-price-will-bitcoin-hit-in-2025,9.329
+BTC,yearly,0.5,MKT2,"At least 2 of T, V, M (market only)",68,18.09,16,1,10.82,,,,10.29,5.262,21.74,what-price-will-bitcoin-hit-in-2025,10.82
+BTC,yearly,0.5,MKT1,"Any of T, V, M (market only)",168,44.68,18,1,11.08,,,,13.1,5.336,24.8,what-price-will-bitcoin-hit-in-2025,11.08
+ETH,yearly,0.5,ALL,No regime filter (reference),324,100,12,1,9.023,,,,9.259,6.707,18.9,what-price-will-ethereum-hit-in-2025,9.023
+ETH,yearly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",132,40.74,10,1,6.991,,,,11.36,7.956,18.98,what-price-will-ethereum-hit-in-2025,6.991
+ETH,yearly,0.5,H,H: HAR forecast > implied,113,34.88,10,1,5.838,,,,11.5,7.95,17.96,what-price-will-ethereum-hit-in-2025,5.838
+ETH,yearly,0.5,R,R: RV7/RV30 > 1.3,53,16.36,10,1,8.572,,,,11.32,8.149,20.53,what-price-will-ethereum-hit-in-2025,8.572
+ETH,yearly,0.5,T,T: inverted term structure,221,68.21,12,1,9.415,,,,9.502,7.087,19.54,what-price-will-ethereum-hit-in-2025,9.415
+ETH,yearly,0.5,V,V: implied >= 80th pct of 90 days,97,29.94,11,1,5.381,,,,9.278,6.106,15.27,what-price-will-ethereum-hit-in-2025,5.381
+ETH,yearly,0.5,M,M: move >= 2.5 sd in 7 days,53,16.36,10,1,3.546,,,,11.32,7.607,15.48,what-price-will-ethereum-hit-in-2025,3.546
+ETH,yearly,0.5,CUR&T,Today's rule and T,112,34.57,10,1,6.846,,,,11.61,8.028,19.08,what-price-will-ethereum-hit-in-2025,6.846
+ETH,yearly,0.5,CUR&V,Today's rule and V,63,19.44,10,1,4.02,,,,9.524,6.222,14.15,what-price-will-ethereum-hit-in-2025,4.02
+ETH,yearly,0.5,CUR|T,Today's rule or T,241,74.38,12,1,9.282,,,,9.544,7.126,19.45,what-price-will-ethereum-hit-in-2025,9.282
+ETH,yearly,0.5,CUR|V,Today's rule or V,166,51.23,11,1,7.178,,,,10.84,7.533,18.64,what-price-will-ethereum-hit-in-2025,7.178
+ETH,yearly,0.5,VOTE2,"At least 2 of H, T, V, M",142,43.83,11,1,6.345,,,,10.56,7.268,17.52,what-price-will-ethereum-hit-in-2025,6.345
+ETH,yearly,0.5,MKT2,"At least 2 of T, V, M (market only)",107,33.02,11,1,4.336,,,,11.21,6.929,16.16,what-price-will-ethereum-hit-in-2025,4.336
+ETH,yearly,0.5,MKT1,"Any of T, V, M (market only)",229,70.68,12,1,9.555,,,,9.17,6.995,19.35,what-price-will-ethereum-hit-in-2025,9.555
+SOL,yearly,0.5,ALL,No regime filter (reference),91,100,10,1,16.64,,,,7.692,5.116,24.96,what-price-will-solana-hit-before-2026,16.64
+SOL,yearly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",41,45.05,9,1,12.79,,,,4.878,4.376,18.28,what-price-will-solana-hit-before-2026,12.79
+SOL,yearly,0.5,H,H: HAR forecast > implied,40,43.96,9,1,11.85,,,,5,4.352,17.46,what-price-will-solana-hit-before-2026,11.85
+SOL,yearly,0.5,R,R: RV7/RV30 > 1.3,14,15.38,8,1,15.31,,,,14.29,6.994,30.26,what-price-will-solana-hit-before-2026,15.31
+SOL,yearly,0.5,T,T: inverted term structure,48,52.75,10,1,12.15,,,,12.5,5.772,25.29,what-price-will-solana-hit-before-2026,12.15
+SOL,yearly,0.5,V,V: implied >= 80th pct of 90 days,38,41.76,8,1,18.06,,,,10.53,6.035,29.23,what-price-will-solana-hit-before-2026,18.06
+SOL,yearly,0.5,M,M: move >= 2.5 sd in 7 days,23,25.27,9,1,9.545,,,,8.696,4.809,18.85,what-price-will-solana-hit-before-2026,9.545
+SOL,yearly,0.5,CUR&T,Today's rule and T,28,30.77,9,1,14.05,,,,7.143,4.853,21.82,what-price-will-solana-hit-before-2026,14.05
+SOL,yearly,0.5,CUR&V,Today's rule and V,22,24.18,8,1,14.22,,,,9.091,5.546,23.95,what-price-will-solana-hit-before-2026,14.22
+SOL,yearly,0.5,CUR|T,Today's rule or T,61,67.03,10,1,11.71,,,,9.836,5.255,22.17,what-price-will-solana-hit-before-2026,11.71
+SOL,yearly,0.5,CUR|V,Today's rule or V,57,62.64,9,1,15.75,,,,7.018,5.03,23.39,what-price-will-solana-hit-before-2026,15.75
+SOL,yearly,0.5,VOTE2,"At least 2 of H, T, V, M",36,39.56,9,1,14.34,,,,8.333,5.364,23.3,what-price-will-solana-hit-before-2026,14.34
+SOL,yearly,0.5,MKT2,"At least 2 of T, V, M (market only)",33,36.26,9,1,14.07,,,,9.091,5.643,23.79,what-price-will-solana-hit-before-2026,14.07
+SOL,yearly,0.5,MKT1,"Any of T, V, M (market only)",60,65.93,10,1,14.02,,,,11.67,5.528,26.32,what-price-will-solana-hit-before-2026,14.02
+All coins,yearly,0.5,ALL,No regime filter (reference),791,100,41,1,11.47,,,,10.75,5.933,22.84,2026-01-01T04:59:59+00:00,11.47
+All coins,yearly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",275,34.77,35,1,8.714,,,,11.64,6.463,20.98,2026-01-01T04:59:59+00:00,8.714
+All coins,yearly,0.5,H,H: HAR forecast > implied,219,27.69,35,1,7.457,,,,11.42,6.472,19.5,2026-01-01T04:59:59+00:00,7.457
+All coins,yearly,0.5,R,R: RV7/RV30 > 1.3,134,16.94,32,1,10.75,,,,12.69,6.807,24.07,2026-01-01T04:59:59+00:00,10.75
+All coins,yearly,0.5,T,T: inverted term structure,409,51.71,39,1,9.899,,,,11.98,6.429,22.51,2026-01-01T04:59:59+00:00,9.899
+All coins,yearly,0.5,V,V: implied >= 80th pct of 90 days,200,25.28,36,1,10.39,,,,8,5.473,19.01,2026-01-01T04:59:59+00:00,10.39
+All coins,yearly,0.5,M,M: move >= 2.5 sd in 7 days,127,16.06,33,1,6.346,,,,11.02,6.162,17.98,2026-01-01T04:59:59+00:00,6.346
+All coins,yearly,0.5,CUR&T,Today's rule and T,218,27.56,35,1,8.341,,,,12.84,6.764,21.81,2026-01-01T04:59:59+00:00,8.341
+All coins,yearly,0.5,CUR&V,Today's rule and V,115,14.54,34,1,7.627,,,,8.696,5.533,16.94,2026-01-01T04:59:59+00:00,7.627
+All coins,yearly,0.5,CUR|T,Today's rule or T,466,58.91,39,1,9.929,,,,11.37,6.293,21.93,2026-01-01T04:59:59+00:00,9.929
+All coins,yearly,0.5,CUR|V,Today's rule or V,360,45.51,37,1,9.994,,,,10.56,6.21,21.17,2026-01-01T04:59:59+00:00,9.994
+All coins,yearly,0.5,VOTE2,"At least 2 of H, T, V, M",267,33.75,36,1,8.417,,,,10.86,6.344,19.9,2026-01-01T04:59:59+00:00,8.417
+All coins,yearly,0.5,MKT2,"At least 2 of T, V, M (market only)",208,26.3,36,1,8,,,,10.58,6.18,19.2,2026-01-01T04:59:59+00:00,8
+All coins,yearly,0.5,MKT1,"Any of T, V, M (market only)",457,57.77,40,1,10.7,,,,10.94,6.192,22.27,2026-01-01T04:59:59+00:00,10.7
+BTC,yearly,1,ALL,No regime filter (reference),349,100,18,1,12.67,,,,13.18,5.289,26.98,what-price-will-bitcoin-hit-in-2025,12.67
+BTC,yearly,1,CUR,"Today's Stressed: H or R (baseline, live)",93,26.65,15,1,9.807,,,,15.05,5.266,26,what-price-will-bitcoin-hit-in-2025,9.807
+BTC,yearly,1,H,H: HAR forecast > implied,58,16.62,15,1,8.293,,,,15.52,5.268,24.95,what-price-will-bitcoin-hit-in-2025,8.293
+BTC,yearly,1,R,R: RV7/RV30 > 1.3,62,17.77,14,1,11.79,,,,14.52,5.558,27.45,what-price-will-bitcoin-hit-in-2025,11.79
+BTC,yearly,1,T,T: inverted term structure,127,36.39,15,1,10.51,,,,15.75,5.559,27.39,what-price-will-bitcoin-hit-in-2025,10.51
+BTC,yearly,1,V,V: implied >= 80th pct of 90 days,52,14.9,15,1,14.92,,,,5.769,4.419,21.82,what-price-will-bitcoin-hit-in-2025,14.92
+BTC,yearly,1,M,M: move >= 2.5 sd in 7 days,45,12.89,14,1,8.046,,,,13.33,5.297,22.51,what-price-will-bitcoin-hit-in-2025,8.046
+BTC,yearly,1,CUR&T,Today's rule and T,71,20.34,13,1,8.957,,,,16.9,5.567,26.99,what-price-will-bitcoin-hit-in-2025,8.957
+BTC,yearly,1,CUR&V,Today's rule and V,23,6.59,14,1,10.84,,,,8.696,4.42,20.67,what-price-will-bitcoin-hit-in-2025,10.84
+BTC,yearly,1,CUR|T,Today's rule or T,149,42.69,16,1,10.81,,,,14.77,5.373,26.71,what-price-will-bitcoin-hit-in-2025,10.81
+BTC,yearly,1,CUR|V,Today's rule or V,122,34.96,16,1,11.79,,,,12.3,5.065,25.22,what-price-will-bitcoin-hit-in-2025,11.79
+BTC,yearly,1,VOTE2,"At least 2 of H, T, V, M",78,22.35,14,1,10.19,,,,12.82,5.327,24.14,what-price-will-bitcoin-hit-in-2025,10.19
+BTC,yearly,1,MKT2,"At least 2 of T, V, M (market only)",58,16.62,14,1,11.19,,,,12.07,5.445,24.4,what-price-will-bitcoin-hit-in-2025,11.19
+BTC,yearly,1,MKT1,"Any of T, V, M (market only)",150,42.98,16,1,11.9,,,,13.33,5.32,26.37,what-price-will-bitcoin-hit-in-2025,11.9
+ETH,yearly,1,ALL,No regime filter (reference),305,100,11,1,8.766,,,,9.836,6.552,19.72,what-price-will-ethereum-hit-in-2025,8.766
+ETH,yearly,1,CUR,"Today's Stressed: H or R (baseline, live)",127,41.64,10,1,6.693,,,,11.81,7.722,19.63,what-price-will-ethereum-hit-in-2025,6.693
+ETH,yearly,1,H,H: HAR forecast > implied,108,35.41,10,1,5.522,,,,12.04,7.763,18.68,what-price-will-ethereum-hit-in-2025,5.522
+ETH,yearly,1,R,R: RV7/RV30 > 1.3,53,17.38,10,1,8.075,,,,11.32,7.652,20.53,what-price-will-ethereum-hit-in-2025,8.075
+ETH,yearly,1,T,T: inverted term structure,210,68.85,11,1,9.322,,,,10,6.897,20.45,what-price-will-ethereum-hit-in-2025,9.322
+ETH,yearly,1,V,V: implied >= 80th pct of 90 days,88,28.85,10,1,5.245,,,,10.23,6.104,16.58,what-price-will-ethereum-hit-in-2025,5.245
+ETH,yearly,1,M,M: move >= 2.5 sd in 7 days,49,16.07,10,1,3.149,,,,12.24,7.626,16.51,what-price-will-ethereum-hit-in-2025,3.149
+ETH,yearly,1,CUR&T,Today's rule and T,108,35.41,10,1,6.524,,,,12.04,7.781,19.69,what-price-will-ethereum-hit-in-2025,6.524
+ETH,yearly,1,CUR&V,Today's rule and V,58,19.02,10,1,3.703,,,,10.34,6.152,15.16,what-price-will-ethereum-hit-in-2025,3.703
+ETH,yearly,1,CUR|T,Today's rule or T,229,75.08,11,1,9.183,,,,10.04,6.937,20.35,what-price-will-ethereum-hit-in-2025,9.183
+ETH,yearly,1,CUR|V,Today's rule or V,157,51.48,10,1,6.987,,,,11.46,7.395,19.58,what-price-will-ethereum-hit-in-2025,6.987
+ETH,yearly,1,VOTE2,"At least 2 of H, T, V, M",133,43.61,10,1,6.152,,,,11.28,7.177,18.55,what-price-will-ethereum-hit-in-2025,6.152
+ETH,yearly,1,MKT2,"At least 2 of T, V, M (market only)",99,32.46,10,1,4.035,,,,12.12,6.89,17.27,what-price-will-ethereum-hit-in-2025,4.035
+ETH,yearly,1,MKT1,"Any of T, V, M (market only)",217,71.15,11,1,9.494,,,,9.677,6.816,20.29,what-price-will-ethereum-hit-in-2025,9.494
+SOL,yearly,1,ALL,No regime filter (reference),82,100,10,1,16.76,,,,8.537,5.045,26.44,what-price-will-solana-hit-before-2026,16.76
+SOL,yearly,1,CUR,"Today's Stressed: H or R (baseline, live)",35,42.68,9,1,14.19,,,,5.714,4.424,21.03,what-price-will-solana-hit-before-2026,14.19
+SOL,yearly,1,H,H: HAR forecast > implied,34,41.46,9,1,13.14,,,,5.882,4.411,20.14,what-price-will-solana-hit-before-2026,13.14
+SOL,yearly,1,R,R: RV7/RV30 > 1.3,14,17.07,8,1,14.82,,,,14.29,6.496,30.26,what-price-will-solana-hit-before-2026,14.82
+SOL,yearly,1,T,T: inverted term structure,45,54.88,10,1,12.37,,,,13.33,5.574,26.84,what-price-will-solana-hit-before-2026,12.37
+SOL,yearly,1,V,V: implied >= 80th pct of 90 days,38,46.34,8,1,17.56,,,,10.53,5.537,29.23,what-price-will-solana-hit-before-2026,17.56
+SOL,yearly,1,M,M: move >= 2.5 sd in 7 days,19,23.17,9,1,10.71,,,,10.53,5.079,22.36,what-price-will-solana-hit-before-2026,10.71
+SOL,yearly,1,CUR&T,Today's rule and T,26,31.71,9,1,14.53,,,,7.692,4.636,23.35,what-price-will-solana-hit-before-2026,14.53
+SOL,yearly,1,CUR&V,Today's rule and V,22,26.83,8,1,13.73,,,,9.091,5.049,23.95,what-price-will-solana-hit-before-2026,13.73
+SOL,yearly,1,CUR|T,Today's rule or T,54,65.85,10,1,12.51,,,,11.11,5.28,24.75,what-price-will-solana-hit-before-2026,12.51
+SOL,yearly,1,CUR|V,Today's rule or V,51,62.2,9,1,16.9,,,,7.843,4.984,25.88,what-price-will-solana-hit-before-2026,16.9
+SOL,yearly,1,VOTE2,"At least 2 of H, T, V, M",32,39.02,9,1,15.42,,,,9.375,5.391,25.94,what-price-will-solana-hit-before-2026,15.42
+SOL,yearly,1,MKT2,"At least 2 of T, V, M (market only)",31,37.8,9,1,14.38,,,,9.677,5.431,25.2,what-price-will-solana-hit-before-2026,14.38
+SOL,yearly,1,MKT1,"Any of T, V, M (market only)",55,67.07,10,1,14.65,,,,12.73,5.422,28.52,what-price-will-solana-hit-before-2026,14.65
+All coins,yearly,1,ALL,No regime filter (reference),736,100,39,1,11.51,,,,11.28,5.785,23.91,2026-01-01T04:59:59+00:00,11.51
+All coins,yearly,1,CUR,"Today's Stressed: H or R (baseline, live)",255,34.65,34,1,8.858,,,,12.16,6.374,22.14,2026-01-01T04:59:59+00:00,8.858
+All coins,yearly,1,H,H: HAR forecast > implied,200,27.17,34,1,7.621,,,,12,6.47,20.75,2026-01-01T04:59:59+00:00,7.621
+All coins,yearly,1,R,R: RV7/RV30 > 1.3,129,17.53,32,1,10.59,,,,13.18,6.52,24.91,2026-01-01T04:59:59+00:00,10.59
+All coins,yearly,1,T,T: inverted term structure,382,51.9,36,1,10.08,,,,12.3,6.296,23.51,2026-01-01T04:59:59+00:00,10.08
+All coins,yearly,1,V,V: implied >= 80th pct of 90 days,178,24.18,33,1,10.7,,,,8.989,5.491,20.81,2026-01-01T04:59:59+00:00,10.7
+All coins,yearly,1,M,M: move >= 2.5 sd in 7 days,113,15.35,33,1,6.37,,,,12.39,6.27,19.88,2026-01-01T04:59:59+00:00,6.37
+All coins,yearly,1,CUR&T,Today's rule and T,205,27.85,32,1,8.382,,,,13.17,6.615,22.68,2026-01-01T04:59:59+00:00,8.382
+All coins,yearly,1,CUR&V,Today's rule and V,103,13.99,32,1,7.437,,,,9.709,5.53,18.26,2026-01-01T04:59:59+00:00,7.437
+All coins,yearly,1,CUR|T,Today's rule or T,432,58.7,37,1,10.16,,,,11.81,6.191,23.09,2026-01-01T04:59:59+00:00,10.16
+All coins,yearly,1,CUR|V,Today's rule or V,330,44.84,35,1,10.3,,,,11.21,6.161,22.64,2026-01-01T04:59:59+00:00,10.3
+All coins,yearly,1,VOTE2,"At least 2 of H, T, V, M",243,33.02,33,1,8.668,,,,11.52,6.348,21.32,2026-01-01T04:59:59+00:00,8.668
+All coins,yearly,1,MKT2,"At least 2 of T, V, M (market only)",188,25.54,33,1,7.95,,,,11.7,6.203,20.78,2026-01-01T04:59:59+00:00,7.95
+All coins,yearly,1,MKT1,"Any of T, V, M (market only)",422,57.34,37,1,11.02,,,,11.37,6.102,23.53,2026-01-01T04:59:59+00:00,11.02

@@ -1,0 +1,49 @@
+sample,coin,signal,label,days,fires_pct,outside_current_pct_of_its_days,adds_pct_of_all_days,all_three_coins_pct_of_any,ret30_mean_when_on,ret30_mean_when_off,falling30_pct_when_on,median_spell_days
+all days,BTC,H,HAR forecast > implied,758,23.75,0,0,34.96,-11.4,3.044,80,6
+all days,BTC,R,RV7/RV30 > 1.3,758,16.62,0,0,30.86,-7.812,1.095,69.84,7
+all days,BTC,T,Inverted term structure (7d ATM > 30d ATM),758,32.06,45.27,14.51,30.62,-6.973,2.723,66.67,2
+all days,BTC,V,Implied >= 80th pct of last 90 days,758,24.93,44.44,11.08,20.83,-9.533,2.653,76.72,2
+all days,BTC,M,Daily move >= 2.5 implied sd in last 7 days,758,13.32,2.97,0.3958,31.21,-12.5,1.477,82.18,8.5
+all days,BTC,S_cur,Current Stressed (H or R),758,30.61,0,0,35.61,-9.148,3.479,74.14,5
+all days,ETH,H,HAR forecast > implied,758,31.53,0,0,34.96,-11.76,5.686,82.43,6
+all days,ETH,R,RV7/RV30 > 1.3,758,14.91,0,0,30.86,-5.932,1.255,69.91,4
+all days,ETH,T,Inverted term structure (7d ATM > 30d ATM),758,37.99,45.83,17.41,30.62,-0.0139,0.3047,60.42,2
+all days,ETH,V,Implied >= 80th pct of last 90 days,758,26.91,46.57,12.53,20.83,-5.511,2.28,67.65,2
+all days,ETH,M,Daily move >= 2.5 implied sd in last 7 days,758,11.35,4.651,0.5277,31.21,-10.67,1.572,83.72,7
+all days,ETH,S_cur,Current Stressed (H or R),758,36.54,0,0,35.61,-10,6.049,79.06,5
+all days,SOL,H,HAR forecast > implied,690,40.87,0,0,34.96,-10.8,3.794,74.11,3
+all days,SOL,R,RV7/RV30 > 1.3,690,14.06,0,0,30.86,-10.24,-0.8527,67.01,4.5
+all days,SOL,T,Inverted term structure (7d ATM > 30d ATM),690,42.17,40.55,17.1,30.62,-7.418,1.653,61.86,2
+all days,SOL,V,Implied >= 80th pct of last 90 days,690,20.29,40,8.116,20.83,-6.209,-1.145,57.86,2
+all days,SOL,M,Daily move >= 2.5 implied sd in last 7 days,690,13.91,1.042,0.1449,31.21,-16.28,0.1074,77.08,7
+all days,SOL,S_cur,Current Stressed (H or R),690,43.19,0,0,35.61,-9.894,3.698,72.48,4
+all days,All coins,H,HAR forecast > implied,2206,31.78,0,0,34.96,-11.28,4.158,78.46,5
+all days,All coins,R,RV7/RV30 > 1.3,2206,15.23,0,0,30.86,-7.88,0.5326,69.05,5
+all days,All coins,T,Inverted term structure (7d ATM > 30d ATM),2206,37.26,43.8,16.32,30.62,-4.692,1.593,62.77,2
+all days,All coins,V,Implied >= 80th pct of last 90 days,2206,24.16,44.09,10.65,20.83,-7.121,1.281,68.29,2
+all days,All coins,M,Daily move >= 2.5 implied sd in last 7 days,2206,12.83,2.827,0.3626,31.21,-13.22,1.087,80.92,7
+all days,All coins,S_cur,Current Stressed (H or R),2206,36.58,0,0,35.61,-9.716,4.424,75.22,4.5
+R3c candidate days,BTC,H,HAR forecast > implied,237,31.65,0,0,52.94,-8.915,2.758,73.33,4
+R3c candidate days,BTC,R,RV7/RV30 > 1.3,237,19.83,0,0,54.29,-6.926,0.5456,70.21,3.5
+R3c candidate days,BTC,T,Inverted term structure (7d ATM > 30d ATM),237,38.82,42.39,16.46,46.03,-7.771,3.4,70.65,2
+R3c candidate days,BTC,V,Implied >= 80th pct of last 90 days,237,40.51,42.71,17.3,52,-7.906,3.81,76.04,3
+R3c candidate days,BTC,M,Daily move >= 2.5 implied sd in last 7 days,237,21.1,4,0.8439,33.33,-12.19,2.073,84,6
+R3c candidate days,BTC,S_cur,Current Stressed (H or R),237,37.55,0,0,60,-7.601,3.072,69.66,2
+R3c candidate days,ETH,H,HAR forecast > implied,215,40.47,0,0,52.94,-16.02,7.735,83.91,5
+R3c candidate days,ETH,R,RV7/RV30 > 1.3,215,26.05,0,0,54.29,-9.847,0.928,71.43,1
+R3c candidate days,ETH,T,Inverted term structure (7d ATM > 30d ATM),215,50.23,38.89,19.53,46.03,-8.081,4.382,73.15,2
+R3c candidate days,ETH,V,Implied >= 80th pct of last 90 days,215,40,38.37,15.35,52,-6.286,1.06,68.6,2
+R3c candidate days,ETH,M,Daily move >= 2.5 implied sd in last 7 days,215,20,4.651,0.9302,33.33,-12.76,0.8415,83.72,6
+R3c candidate days,ETH,S_cur,Current Stressed (H or R),215,46.05,0,0,60,-13.73,8.239,78.79,3
+R3c candidate days,SOL,H,HAR forecast > implied,337,49.26,0,0,52.94,-13.12,3.572,75.3,5
+R3c candidate days,SOL,R,RV7/RV30 > 1.3,337,19.58,0,0,54.29,-15.44,-2.022,77.27,4
+R3c candidate days,SOL,T,Inverted term structure (7d ATM > 30d ATM),337,51.63,35.63,18.4,46.03,-8.773,-0.2458,63.22,2
+R3c candidate days,SOL,V,Implied >= 80th pct of last 90 days,337,22.26,32,7.122,52,-11.63,-2.651,64,2
+R3c candidate days,SOL,M,Daily move >= 2.5 implied sd in last 7 days,337,18.69,1.587,0.2967,33.33,-18.62,-1.436,79.37,6
+R3c candidate days,SOL,S_cur,Current Stressed (H or R),337,51.93,0,0,60,-12.63,3.971,74.86,5
+R3c candidate days,All coins,H,HAR forecast > implied,789,41.57,0,0,52.94,-12.93,4.442,77.13,5
+R3c candidate days,All coins,R,RV7/RV30 > 1.3,789,21.42,0,0,54.29,-11.22,-0.4785,73.37,3.5
+R3c candidate days,All coins,T,Inverted term structure (7d ATM > 30d ATM),789,47.4,38.24,18.12,46.03,-8.327,2.221,67.91,2
+R3c candidate days,All coins,V,Implied >= 80th pct of last 90 days,789,32.57,38.13,12.42,52,-8.45,-0.03913,70.04,2
+R3c candidate days,All coins,M,Daily move >= 2.5 implied sd in last 7 days,789,19.77,3.205,0.6337,33.33,-14.94,0.2195,82.05,6
+R3c candidate days,All coins,S_cur,Current Stressed (H or R),789,46.01,0,0,60,-11.7,4.821,74.66,4
