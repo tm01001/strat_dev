@@ -1,0 +1,48 @@
+{
+  "_doc": "Paper trading book (model/paper.py), driven by the hourly monitor. Research only: no orders. start_usd is split equally across coins into sub-accounts that are not rebalanced (as in the backtests). entry_hour_utc: each coin's daily step (settle, mark, enter) is taken on the first monitor run at or after this hour, UTC (12 = the time the backtests observe Polymarket). Books are independent accounts that see the same signals. stake_pct: % of the coin sub-account's marked value per signal (one signal = one best bet on one day). market_cap_pct: most one market may hold, marked, as % of the sub-account (null = no cap). fill: 'depth' sells into the Polymarket order book only at prices where the rule still passes; 'top' fills the whole stake at the best bid, as the backtests assumed. scope: 'tested' = only best bets from a backtested rule on a tested ladder kind (R3c in Stressed, E14 in Trending; weekly ladders and the two-hurdle regimes are excluded); 'all' = every best bet on the page. backtest: the account backtest the book is compared with (reported in the source report).",
+  "start_usd": 100000,
+  "coins": ["BTC", "ETH", "SOL"],
+  "entry_hour_utc": 12,
+  "alert_book": "main",
+  "books": [
+    {
+      "id": "main", "headline": true,
+      "name": "Live rules, 3% per signal, max 10% per market, filled against the order book",
+      "short": "3%, real depth",
+      "stake_pct": 3, "market_cap_pct": 10, "fill": "depth", "scope": "tested",
+      "backtest": {"label": "3% per signal + max 10% per market (all coins)", "ann_return_pct": 37.4, "ann_vol_pct": 23.5,
+                   "sharpe": 1.48, "max_drawdown_pct": -13.9, "period": "Nov 2024 - Nov 2026",
+                   "source": "reports/caps_summary.csv (PR #5): monthly ladders, filled at mid - 1c in any size",
+                   "url": "https://github.com/tm01001/strat_dev/blob/main/reports/caps.md"}
+    },
+    {
+      "id": "top3",
+      "name": "Same rules and sizing, whole stake filled at the best bid (the backtest's assumption)",
+      "short": "3%, unlimited depth",
+      "stake_pct": 3, "market_cap_pct": 10, "fill": "top", "scope": "tested",
+      "note": "Shows what the order book's depth costs: compare with the main book.",
+      "backtest": {"label": "3% per signal + max 10% per market (all coins)", "ann_return_pct": 37.4, "ann_vol_pct": 23.5,
+                   "sharpe": 1.48, "max_drawdown_pct": -13.9, "period": "Nov 2024 - Nov 2026",
+                   "source": "reports/caps_summary.csv (PR #5): monthly ladders, filled at mid - 1c in any size",
+                   "url": "https://github.com/tm01001/strat_dev/blob/main/reports/caps.md"}
+    },
+    {
+      "id": "one",
+      "name": "Live rules, 1% per signal, no market cap, filled against the order book",
+      "short": "1%, real depth",
+      "stake_pct": 1, "market_cap_pct": null, "fill": "depth", "scope": "tested",
+      "backtest": {"label": "1% per signal, uncapped (all coins)", "ann_return_pct": 18.4, "ann_vol_pct": 10.3,
+                   "sharpe": 1.70, "max_drawdown_pct": -6.8, "period": "Nov 2024 - Nov 2026",
+                   "source": "reports/trend_rules.md live book (also reports/caps_summary.csv): monthly ladders, filled at mid - 1c in any size",
+                   "url": "https://github.com/tm01001/strat_dev/blob/main/reports/trend_rules.md"}
+    },
+    {
+      "id": "untested",
+      "name": "Every best bet on the page, including untested rules (Calm, Post-shock decay) and weekly ladders, 3%, max 10% per market, real depth",
+      "short": "3%, incl. untested",
+      "stake_pct": 3, "market_cap_pct": 10, "fill": "depth", "scope": "all",
+      "note": "No backtest: a first look at the rules the backtests never covered.",
+      "backtest": null
+    }
+  ]
+}

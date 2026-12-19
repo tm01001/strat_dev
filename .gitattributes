@@ -1,0 +1,2 @@
+# The paper book logs are append-only CSVs: merge concurrent appends line by line (loading drops repeated keys).
+data/paper/*.csv merge=union
