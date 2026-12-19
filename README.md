@@ -103,3 +103,14 @@ gamma-api.polymarket.com only (Binance's API is geo-blocked from US-hosted runne
   keeps the repository active, so GitHub does not pause the schedule after 60 quiet days.
 - One-off setup: make the repository public (GitHub Pages on the Free plan needs it), set Settings → Pages → Source to
   "GitHub Actions", and merge to main (schedules run on the default branch only). `tests.yml` runs pytest on every push.
+
+## View-free selling rules (added 19 Dec 2026)
+
+Backtest of selling rules that use no vol forecast, on the Step 4 Polymarket panel, with a $10,000 equity curve per
+rule. Plan fixed before running: `reports/view_free_rules_spec.md`. Results and recommendation:
+`reports/view_free_rules.md` (all tables: `reports/view_free_rules_tables.md`).
+
+    python3 model/deribit_spreads.py                  # Deribit quoted half-spread -> data/derived/deribit_spreads.json
+    python3 model/viewfree_bt.py                      # ask-smile + delta repricing (~25 min) -> reports/vf_*.csv
+    python3 model/viewfree_bt.py --tables-only        # from the saved data/derived/pm_panel_band.parquet (seconds)
+    python3 model/report_vf.py                        # reports/fig_vf_*.png, reports/view_free_rules_tables.md

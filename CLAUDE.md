@@ -61,3 +61,13 @@ Run and setup: README.md "Live monitor and web page". Code: `model/monitor.py`, 
 - State between runs is read back from the published site; only `data/live/*.csv` is committed (daily).
 - Next: Telegram alerts (step 9) from `latest.json["changes"]`, with TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID as
   Actions secrets.
+
+## Added 19 Dec 2026: view-free selling rules (backtest only; live monitor unchanged)
+Plan: reports/view_free_rules_spec.md (fixed before running). Results: reports/view_free_rules.md. Code:
+`model/viewfree_bt.py`, `model/deribit_spreads.py`, `model/report_vf.py`.
+- The plan's decision rule picked "bid - fee - smile fair >= 1c, Stressed regime only" (pooled +8.7c per $1, t 4.4,
+  790 monthly-ladder trades). Ask-smile hurdle, wick allowance and relative-edge thresholds added nothing or hurt.
+  Hurdle rules without the Stressed filter lost money in months when the coin rose.
+- Deribit has no free historical order books: the ask smile is the mid smile x (1 + h), h = one day's quoted relative
+  half-spread (BTC 1.5%, ETH 1.7%, SOL 1.2% of vol; estimate). Fills print 0.1-0.6% of vol from Deribit's mark.
+- Adopting the rule on the live page (best bets, wick allowance and 0.25c floor dropped) waits for Tim's approval.
