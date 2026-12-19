@@ -1,4 +1,5 @@
-"""Binance spot 1-minute klines from data.binance.vision (public bulk files; read-only, no API key).
+"""Binance spot klines (1-minute by default; 1-hour for long histories) from data.binance.vision (public bulk files;
+read-only, no API key).
 
 Polymarket's crypto "hit price" markets settle on Binance spot 1-minute candle highs/lows, so these are the settlement
 series. Monthly zips for complete months, daily zips for the current month. SHA-256 checked against .CHECKSUM files.
@@ -38,37 +39,37 @@ def _fetch_zip(url):
         return parse_csv(z.read(z.namelist()[0]))
 
 
-def month(coin, y, m):
+def month(coin, y, m, interval="1m"):
     sym = SYMBOL[coin]
-    p = cache_path("binance", sym, f"{sym}-1m-{y}-{m:02d}.parquet")
+    p = cache_path("binance", sym, f"{sym}-{interval}-{y}-{m:02d}.parquet")
     if os.path.exists(p): return pd.read_parquet(p)
-    df = _fetch_zip(f"{BASE}/monthly/klines/{sym}/1m/{sym}-1m-{y}-{m:02d}.zip")
+    df = _fetch_zip(f"{BASE}/monthly/klines/{sym}/{interval}/{sym}-{interval}-{y}-{m:02d}.zip")
     if df is None: return None
     df.to_parquet(p, index=False)
     return df
 
 
-def day(coin, d):
+def day(coin, d, interval="1m"):
     sym = SYMBOL[coin]
-    p = cache_path("binance", sym, "daily", f"{sym}-1m-{d.isoformat()}.parquet")
+    p = cache_path("binance", sym, "daily", f"{sym}-{interval}-{d.isoformat()}.parquet")
     if os.path.exists(p): return pd.read_parquet(p)
-    df = _fetch_zip(f"{BASE}/daily/klines/{sym}/1m/{sym}-1m-{d.isoformat()}.zip")
+    df = _fetch_zip(f"{BASE}/daily/klines/{sym}/{interval}/{sym}-{interval}-{d.isoformat()}.zip")
     if df is None: return None
     if d < datetime.now(timezone.utc).date(): df.to_parquet(p, index=False)
     return df
 
 
-def klines(coin, start, end):
-    """1-minute klines for [start, end] (dates). Monthly files where published, daily files otherwise."""
+def klines(coin, start, end, interval="1m"):
+    """Klines ("1m" or "1h") for [start, end] (dates). Monthly files where published, daily files otherwise."""
     frames, missing = [], []
     y, m = start.year, start.month
     while (y, m) <= (end.year, end.month):
-        df = month(coin, y, m)
+        df = month(coin, y, m, interval)
         if df is None:                                           # month not yet published: fall back to daily files
             d = max(start, date(y, m, 1))
             last = min(end, (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)))
             while d <= last:
-                dd = day(coin, d)
+                dd = day(coin, d, interval)
                 (frames.append(dd) if dd is not None else missing.append(d.isoformat()))
                 d += timedelta(days=1)
         else:
