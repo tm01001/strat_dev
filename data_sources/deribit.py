@@ -1,7 +1,8 @@
 """Deribit public REST (read-only): instruments, option trade history, perpetual daily bars, DVOL.
 
 BTC and ETH options are inverse (premium in coin); SOL options are SOL_USDC linear (premium in USDC) and are listed
-under currency USDC. Old trades: `include_old=true` on www.deribit.com, falling back to history.deribit.com.
+under currency USDC. Trade history by time range comes from history.deribit.com (from 2024-11-21; www.deribit.com
+returns an empty list for this endpoint).
 """
 import re, time
 from datetime import datetime, timezone, timedelta
@@ -98,18 +99,17 @@ def _probe_host(coin):
 
 
 def trades(coin, start_ms, end_ms):
-    """All option trades for a coin in [start_ms, end_ms). Cached (gzip JSON) once the window is > 1 hour old."""
+    """All option trades for a coin in [start_ms, end_ms). history.deribit.com serves this endpoint for old and recent
+    windows alike (www.deribit.com answers it with an empty list, checked Dec 2026); www is only a fallback on errors.
+    Cached (gzip JSON) once the window is > 1 hour old; an empty answer for a window < 30 days old is not cached."""
     p = cache_path("deribit", "trades", coin, f"{start_ms}_{end_ms}.json.gz")
     got = load_cached(p)
-    if got is not None: return got
-    old = end_ms < now_ms() - 7 * DAY_MS
-    host = _probe_host(coin) if old else WWW
+    if got is not None and (got or end_ms < now_ms() - 30 * DAY_MS): return got
     try:
-        out = _page_trades(coin, start_ms, end_ms, host)
+        out = _page_trades(coin, start_ms, end_ms, HIST)
     except (requests.HTTPError, RuntimeError):
-        other = HIST if host == WWW else WWW
-        out = _page_trades(coin, start_ms, end_ms, other)
-    if end_ms < now_ms() - 3600000: save_cached(p, out)
+        out = _page_trades(coin, start_ms, end_ms, WWW)
+    if end_ms < now_ms() - 3600000 and (out or end_ms < now_ms() - 30 * DAY_MS): save_cached(p, out)
     return out
 
 
