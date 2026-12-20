@@ -6,3 +6,4 @@ out/
 model/out_*/
 data/raw/
 .pytest_cache/
+site/data/paper.json

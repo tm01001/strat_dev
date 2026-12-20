@@ -3,7 +3,8 @@ monitor.py - hourly live monitor: prices every live Polymarket "What price will 
 current option smile, applies the two hurdles, classifies the vol regime, and writes JSON for the static site.
 Best bets follow the coin's regime (config best_bet_rules): in Stressed, YES bid - taker fee - smile fair >= 1c, with
 no vol view (the rule picked by reports/view_free_rules.md); in other regimes, both hurdles and a view edge >= min_edge_c.
-Read-only public endpoints (www.deribit.com, gamma-api.polymarket.com); no keys, no orders.
+Read-only public endpoints (www.deribit.com, gamma-api.polymarket.com, clob.polymarket.com for the paper book's order
+books); no keys, no orders.
 
 Per coin:
   1. Deribit option book summaries (one call per currency): mark iv, bid/ask and forward for every expiry.
@@ -21,9 +22,11 @@ Per coin:
 Regime: regime_core rules (unchanged, BTC rules for every coin) on the last complete Deribit perp daily bar, with DVOL
 (BTC, ETH) or the 30-day ATM vol (SOL: history from data/smiles/SOL.parquet plus data/live/atm30_<COIN>.csv, which
 this job appends once a day).
-Outputs (site/data/): latest.json, regime.json, history.json, backtest.json (summary of reports/ CSVs).
+Outputs (site/data/): latest.json, regime.json, history.json, backtest.json (summary of reports/ CSVs), paper.json
+(the paper book, model/paper.py, whose logs go to data/paper/). latest.json["changes"][*]["text"] is the alert line.
+Coins are priced in parallel processes (MONITOR_WORKERS=1 for one).
 
-Usage: python3 model/monitor.py [--coins BTC ETH SOL] [--out site/data] [--config config/monitor.json]
+Usage: python3 model/monitor.py [--coins BTC ETH SOL] [--out site/data] [--config config/monitor.json] [--paper-dir DIR]
 """
 import argparse, json, math, os, re, sys, time, traceback
 from datetime import date, datetime, timedelta, timezone
@@ -33,6 +36,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
 import lv_touch as lt                                                     # noqa: E402
+import paper                                                              # noqa: E402
 import regime_core as rc                                                  # noqa: E402
 from data_sources.http import Client                                     # noqa: E402
 from data_sources import deribit as dapi, polymarket as pmapi            # noqa: E402
@@ -45,6 +49,7 @@ YEAR = 365.0 * 86400.0
 LIVE_DIR = os.path.join(ROOT, "data", "live")
 _d = Client("deribit-live", min_interval=0.15)
 _g = Client("gamma-live", min_interval=0.25)
+_c = Client("clob-live", min_interval=0.25)
 
 MON = pmapi.MON
 RX_WEEKLY = re.compile(rf"^what price will (bitcoin|ethereum|solana) hit ({MON}) (\d{{1,2}})\s*[-–]\s*(?:({MON}) )?(\d{{1,2}})(?:, (20\d\d))?\??$")
@@ -247,7 +252,15 @@ def market_rows(ladder, now):
         ms = iso(m.get("startDate")) or iso(m.get("createdAt")) or ladder["start"]
         counts_from = max(ladder["start"], ms) if ladder["start"] else ms
         bid, ask = m.get("bestBid"), m.get("bestAsk")
+        try:
+            outs, toks = json.loads(m.get("outcomes") or "[]"), json.loads(m.get("clobTokenIds") or "[]")
+            yes_token = toks[outs.index("Yes")] if "Yes" in outs and len(toks) == len(outs) else None
+        except (TypeError, ValueError):
+            yes_token = None
+        fs = m.get("feeSchedule") or {}
         rows.append(dict(event=ladder["slug"], side=side, B=float(B), counts_from=counts_from, closed=bool(m.get("closed")),
+                         market_id=str(m.get("id") or ""), yes_token=yes_token,
+                         fee_schedule=(f"{fs.get('rate')}/{fs.get('exponent')}/{'taker' if fs.get('takerOnly') else 'all'}" if fs else None),
                          bid=None if bid is None else float(bid), ask=None if ask is None else float(ask),
                          liquidity=float(m.get("liquidityNum") or m.get("liquidity") or 0),
                          volume=float(m.get("volumeNum") or m.get("volume") or 0), question=m.get("question"),
@@ -415,7 +428,8 @@ def coin_block(coin, cfg, now):
                          ask_c=r2(None if r["ask"] is None else r["ask"] * 100), liquidity=r2(r["liquidity"], 0),
                          volume=r2(r["volume"], 0), touched=k in touched, status=status,
                          window_high=r2(r.get("window_high")), window_low=r2(r.get("window_low")),
-                         perp_crossed_by_pct=r2(r.get("near_touch_pct"), 2))
+                         perp_crossed_by_pct=r2(r.get("near_touch_pct"), 2), market_id=r.get("market_id"),
+                         yes_token=r.get("yes_token"), fee_schedule=r.get("fee_schedule"))
                 if pr:
                     d.update(distance_pct=pr["distance_pct"], fair_c=pr["lv_fair_c"], fair_lo_c=pr["lv_lo_c"], fair_hi_c=pr["lv_hi_c"],
                              mid_minus_fair_c=pr["mispricing_c"], touch_iv=pr["touch_iv"], deribit_iv_at_level=pr["deribit_iv_at_barrier"],
@@ -432,7 +446,8 @@ def coin_block(coin, cfg, now):
                     # best bet: the regime's rule (config best_bet_rules; default two hurdles), never a near touch
                     apply_best_rule(d, rule, "near_touch_pct" in r, days_left, lad["kind"])
                     if d["best_bet"]:
-                        best.append(dict(coin=coin, ladder=lad["title"], kind=lad["kind"], event=lad["slug"], url=r["url"], **d))
+                        best.append(dict(coin=coin, ladder=lad["title"], kind=lad["kind"], event=lad["slug"], url=r["url"],
+                                         window_end=lad["end"].strftime("%Y-%m-%dT%H:%M:%SZ"), days_left=r2(days_left, 3), **d))
                 mk.append(d)
             days = (lad["end"] - now).total_seconds() / 86400
             out_ladders.append(dict(event=lad["slug"], title=lad["title"], kind=lad["kind"], url=f"https://polymarket.com/event/{lad['slug']}",
@@ -549,7 +564,83 @@ def backtest_json(cfg=None):
                 pm_rich_by_distance=rows("pm_rich_by_distance.csv", "kind == 'monthly'", c4))
 
 
+# ---------------------------------------------------------------- paper book and alerts
+def gamma_get(url, params):
+    return _g.get(url, params=params)
+
+
+def clob_post(url, body, tries=4):
+    """POST to Polymarket's CLOB (read-only /books), with backoff on 429 / 5xx / network errors."""
+    for i in range(tries):
+        try:
+            r = _c.s.post(url, json=body, timeout=30)
+            if r.status_code == 200: return r.json()
+            if r.status_code != 429 and r.status_code < 500: r.raise_for_status()
+        except Exception:
+            if i == tries - 1: raise
+        time.sleep(2 ** i)
+    raise RuntimeError(f"gave up after {tries} attempts: POST {url}")
+
+
+def alert_text(c):
+    """One plain line per change, for alerts (Telegram, step 9, reads latest.json["changes"][*]["text"])."""
+    t = c.get("type")
+    if t == "new best bet":
+        return (f"{c['coin']} new best bet: sell YES {c['market']} ({c['ladder']}) at {c.get('bid_c')}c, smile fair "
+                f"{c.get('fair_c')}c, edge {c.get('edge_c')}c [{c.get('rule')}]" + (f" ({c['rule_note']})" if c.get("rule_note") else ""))
+    if t == "regime change":
+        return f"{c['coin']} regime: {c['old']} -> {c['new']}"
+    if t == "paper fill":
+        return (f"Paper book: sold YES {c['coin']} {c['market']} ({c['ladder']}) for ${c['filled_usd']:,.0f} of ${c['wanted_usd']:,.0f}"
+                + (f" at {c['avg_yes_c']:.1f}c" if c.get("avg_yes_c") is not None else "") + f", edge {c.get('edge_c')}c"
+                + (f" (limited by {c['limited_by']})" if c.get("limited_by") else ""))
+    if t == "paper settlement":
+        pnl = ", ".join(f"{k} ${v:+,.0f}" for k, v in (c.get("pnl_usd") or {}).items())
+        return f"Paper book: {c['coin']} {c['key'].split('|')[-1]} settled {c['outcome']} ({pnl})"
+    return json.dumps(c)
+
+
+def run_paper(blocks, now, cfg, out, bt, paper_dir=None, paper_config=None):
+    """Paper book step and page JSON (model/paper.py); returns the alert-worthy events. A failure never stops the monitor."""
+    try:
+        pcfg = paper.load_config(paper_config or paper.CONFIG)
+        pdir = paper_dir or paper.PAPER_DIR
+        res = paper.step(blocks, now, pcfg, cfg, pdir, get=gamma_get, post=clob_post)
+        js = paper.page_json(paper.load(pdir), pcfg, now, live=res["live"], blocks=blocks, events=res["events"], backtest=bt)
+        json.dump(js, open(os.path.join(out, "paper.json"), "w"), separators=(",", ":"))
+        main_book = pcfg.get("alert_book")
+        print(f"paper: {sum(1 for e in res['events'] if e['type'] == 'paper fill')} fills, "
+              f"{sum(1 for e in res['events'] if e['type'] == 'paper settlement')} settlements, {len(js['open_positions'])} open positions")
+        return [e for e in res["events"] if e["type"] == "paper settlement" or e.get("book") == main_book], None
+    except Exception as e:
+        traceback.print_exc()
+        return [], f"paper book: {type(e).__name__}: {e}"
+
+
 # ---------------------------------------------------------------- main
+def _coin_job(coin, cfg, now):
+    """One coin's block, safe to run in a worker process: (coin, block, regime history, seconds)."""
+    tc = time.time()
+    try:
+        block, hist = coin_block(coin, cfg, now)
+    except Exception as e:
+        traceback.print_exc()
+        block, hist = dict(errors=[f"{type(e).__name__}: {e}"], ladders=[], best=[], ideas=[], arbs=[], failed=True), None
+    return coin, block, hist, time.time() - tc
+
+
+def run_coins(coins, cfg, now):
+    """Price every coin, in parallel worker processes when there is more than one CPU (each coin is independent and
+    mostly CPU-bound: the run's wall-clock time is what GitHub Actions bills). MONITOR_WORKERS=1 forces one process."""
+    workers = int(os.environ.get("MONITOR_WORKERS") or min(len(coins), os.cpu_count() or 1))
+    if workers <= 1 or len(coins) == 1:
+        return [_coin_job(c, cfg, now) for c in coins]
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing as mp
+    with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as ex:
+        return list(ex.map(_coin_job, coins, [cfg] * len(coins), [now] * len(coins)))
+
+
 def load_json(p, default):
     try:
         return json.load(open(p))
@@ -557,23 +648,18 @@ def load_json(p, default):
         return default
 
 
-def main(coins=None, out=None, config=None):
+def main(coins=None, out=None, config=None, paper_dir=None, paper_config=None):
     cfg = json.load(open(config or os.path.join(ROOT, "config", "monitor.json")))
     coins = coins or cfg["coins"]; out = out or os.path.join(ROOT, "site", "data")
     os.makedirs(out, exist_ok=True)
     now = datetime.now(timezone.utc).replace(microsecond=0)
     prev = load_json(os.path.join(out, "latest.json"), {})
     t0 = time.time(); blocks, regimes = {}, load_json(os.path.join(out, "regime.json"), {})
-    for coin in coins:
-        tc = time.time()
-        try:
-            blocks[coin], hist = coin_block(coin, cfg, now)
-            if hist: regimes[coin] = dict(current=blocks[coin]["regime"], history=hist)
-        except Exception as e:
-            traceback.print_exc()
-            blocks[coin] = dict(errors=[f"{type(e).__name__}: {e}"], ladders=[], best=[], ideas=[], arbs=[])
-        print(f"{coin}: {len(blocks[coin].get('ladders', []))} ladders, {len(blocks[coin].get('best', []))} best bets, "
-              f"{time.time() - tc:.0f}s, errors={blocks[coin].get('errors')}", flush=True)
+    for coin, block, hist, secs in run_coins(coins, cfg, now):
+        blocks[coin] = block
+        if hist: regimes[coin] = dict(current=block["regime"], history=hist)
+        print(f"{coin}: {len(block.get('ladders', []))} ladders, {len(block.get('best', []))} best bets, "
+              f"{secs:.0f}s, errors={block.get('errors')}", flush=True)
     # changes since the previous run (for alerts): new best bets and regime changes. `seen` remembers each best bet's
     # last appearance for 24 h, so a market flickering around a hurdle, or a coin whose run failed, is not re-alerted.
     changes, seen = [], dict(prev.get("seen", {}))
@@ -589,17 +675,21 @@ def main(coins=None, out=None, config=None):
         seen.update({f"{coin}|{x['key']}": stamp for x in b.get("best", [])})
         r_old, r_new = (pb.get("regime") or {}).get("regime"), (b.get("regime") or {}).get("regime")
         if r_old and r_new and r_old != r_new: changes.append(dict(coin=coin, type="regime change", old=r_old, new=r_new))
+    bt = backtest_json(cfg)
+    paper_events, paper_err = run_paper(blocks, now, cfg, out, bt, paper_dir, paper_config)
+    changes += paper_events
+    for c in changes: c["text"] = alert_text(c)
     rank = lambda d: d.get("best_ret_pct_day") if d.get("best_ret_pct_day") is not None else (d.get("ret_pct_day") or 0)
     best = sorted([x for b in blocks.values() for x in b.get("best", [])], key=lambda d: -rank(d))
     latest = dict(asof=now.strftime("%Y-%m-%dT%H:%M:%SZ"), runtime_s=round(time.time() - t0), coins=blocks, best=best[:40],
-                  changes=changes, seen=seen, config={k: v for k, v in cfg.items() if not k.startswith("_")},
+                  changes=changes, seen=seen, paper_error=paper_err, config={k: v for k, v in cfg.items() if not k.startswith("_")},
                   regime_rules={g: best_rule(g, cfg) for g in REGIMES},
                   notes=["Polymarket bid/ask and Deribit quotes: reported at asof. Fair values, hurdles, regime: derived.",
                          "View vol defaults to the HAR realised-vol forecast (derived) unless set in config/monitor.json.",
                          "Read-only market data. Not advice; no orders are placed."])
     json.dump(latest, open(os.path.join(out, "latest.json"), "w"), separators=(",", ":"))
     json.dump(regimes, open(os.path.join(out, "regime.json"), "w"), separators=(",", ":"))
-    json.dump(backtest_json(cfg), open(os.path.join(out, "backtest.json"), "w"), separators=(",", ":"))
+    json.dump(bt, open(os.path.join(out, "backtest.json"), "w"), separators=(",", ":"))
     hist = load_json(os.path.join(out, "history.json"), [])
     cut = (now - timedelta(days=cfg.get("history_days", 45))).strftime("%Y-%m-%dT%H:%M:%SZ")
     hist = [h for h in hist if h["asof"] >= cut]
@@ -616,5 +706,6 @@ def main(coins=None, out=None, config=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--coins", nargs="*"); ap.add_argument("--out"); ap.add_argument("--config")
+    ap.add_argument("--paper-dir", help="paper book logs (default data/paper)"); ap.add_argument("--paper-config")
     a = ap.parse_args()
-    main([c.upper() for c in a.coins] if a.coins else None, a.out, a.config)
+    main([c.upper() for c in a.coins] if a.coins else None, a.out, a.config, a.paper_dir, a.paper_config)

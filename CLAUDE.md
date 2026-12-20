@@ -108,3 +108,14 @@ Plan: reports/caps_spec.md (fixed before running). Results: reports/caps.md. Cod
   surviving markets) and lower Sharpe; one entry per market is worst. Quarter Kelly no better than flat 1%.
 - The plan's Sharpe-first rule picked 1% uncapped for both 15% and 25% budgets: Sharpe falls with stake here, so a
   Sharpe-first rule always picks the smallest stake. Rank stakes by return within a drawdown budget instead.
+
+## Added 19 Dec 2026: paper trading book
+Run, design and minutes: README.md "Paper trading book". Code `model/paper.py`, config `config/paper.json`, logs
+`data/paper/*.csv` (append-only, committed by `monitor.yml`), page `site/paper/` (own URL: /paper/).
+- Tim asked (19 Dec) for $100,000 starting capital and a separate page with positions, P&L and portfolio stats. Books:
+  main (3% + 10% market cap, order-book fills), top3 (same, full fill at best bid), one (1%), untested (all page picks).
+- Fills walk the Polymarket CLOB order book (clob.polymarket.com `POST /books`, read-only) only at prices where the
+  rule still passes: at $1,000 stakes many signals fill partly. Settlement = Polymarket resolution via Gamma.
+- Never edit or rewrite `data/paper/*.csv` by hand; to restart the book, ask Tim, then archive the folder.
+- Monitor runs one job; coins are priced in parallel processes (`MONITOR_WORKERS=1` for one process).
+

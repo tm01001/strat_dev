@@ -78,6 +78,8 @@ a { color: var(--link); }
 main, header.top, footer { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 header.top { padding-top: 24px; }
 h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.nav { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.nav a { font-size: 13px; }
 h2 { font-size: 17px; font-weight: 600; margin: 32px 0 4px; }
 h3 { font-size: 15px; font-weight: 600; margin: 0; }
 .sub, .muted { color: var(--text-secondary); }
