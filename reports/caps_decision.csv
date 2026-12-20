@@ -1,0 +1,5 @@
+budget,variant,sharpe,ann_return_pct,max_drawdown_pct,n_caps,eligible
+15%,1% | every day | market - | coin-dir - | book -,1.703,18.43,-6.837,0,134
+25%,1% | every day | market - | coin-dir - | book -,1.703,18.43,-6.837,0,184
+none,1% | every day | market - | coin-dir - | book -,1.703,18.43,-6.837,0,215
+best 3%,3% | every day | market 10% | coin-dir - | book -,1.476,37.42,-13.94,1,

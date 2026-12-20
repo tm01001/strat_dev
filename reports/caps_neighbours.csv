@@ -1,0 +1,22 @@
+pick,pick_variant,neighbour,sharpe,ann_return_pct,max_drawdown_pct,near_ruin
+15%,1% | every day | market - | coin-dir - | book -,3% | every day | market - | coin-dir - | book -,1.41,47.68,-21.38,False
+15%,1% | every day | market - | coin-dir - | book -,1% | edge step | market - | coin-dir - | book -,1.284,6.812,-4.463,False
+15%,1% | every day | market - | coin-dir - | book -,1% | every day | market 10% | coin-dir - | book -,1.692,18.03,-6.421,False
+15%,1% | every day | market - | coin-dir - | book -,1% | every day | market - | coin-dir 25% | book -,1.557,16.47,-6.791,False
+15%,1% | every day | market - | coin-dir - | book -,1% | every day | market - | coin-dir - | book 50%,1.63,17.46,-6.837,False
+25%,1% | every day | market - | coin-dir - | book -,3% | every day | market - | coin-dir - | book -,1.41,47.68,-21.38,False
+25%,1% | every day | market - | coin-dir - | book -,1% | edge step | market - | coin-dir - | book -,1.284,6.812,-4.463,False
+25%,1% | every day | market - | coin-dir - | book -,1% | every day | market 10% | coin-dir - | book -,1.692,18.03,-6.421,False
+25%,1% | every day | market - | coin-dir - | book -,1% | every day | market - | coin-dir 25% | book -,1.557,16.47,-6.791,False
+25%,1% | every day | market - | coin-dir - | book -,1% | every day | market - | coin-dir - | book 50%,1.63,17.46,-6.837,False
+none,1% | every day | market - | coin-dir - | book -,3% | every day | market - | coin-dir - | book -,1.41,47.68,-21.38,False
+none,1% | every day | market - | coin-dir - | book -,1% | edge step | market - | coin-dir - | book -,1.284,6.812,-4.463,False
+none,1% | every day | market - | coin-dir - | book -,1% | every day | market 10% | coin-dir - | book -,1.692,18.03,-6.421,False
+none,1% | every day | market - | coin-dir - | book -,1% | every day | market - | coin-dir 25% | book -,1.557,16.47,-6.791,False
+none,1% | every day | market - | coin-dir - | book -,1% | every day | market - | coin-dir - | book 50%,1.63,17.46,-6.837,False
+best 3%,3% | every day | market 10% | coin-dir - | book -,1% | every day | market 10% | coin-dir - | book -,1.692,18.03,-6.421,False
+best 3%,3% | every day | market 10% | coin-dir - | book -,5% | every day | market 10% | coin-dir - | book -,1.261,39.55,-19.75,False
+best 3%,3% | every day | market 10% | coin-dir - | book -,3% | edge step | market 10% | coin-dir - | book -,1.279,20.44,-12.72,False
+best 3%,3% | every day | market 10% | coin-dir - | book -,3% | every day | market - | coin-dir - | book -,1.41,47.68,-21.38,False
+best 3%,3% | every day | market 10% | coin-dir - | book -,3% | every day | market 10% | coin-dir 25% | book -,1.207,26.15,-13.09,False
+best 3%,3% | every day | market 10% | coin-dir - | book -,3% | every day | market 10% | coin-dir - | book 50%,1.39,32.66,-14.47,False

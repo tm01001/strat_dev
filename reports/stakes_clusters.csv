@@ -1,0 +1,161 @@
+sizing,stake_pct,coin,date,markets,stake_lost_usd,stake_lost_pct
+every day,1,BTC,2024-12-16,1,714.7,7.114
+every day,1,BTC,2026-11-21,2,510.7,3.969
+every day,1,BTC,2026-02-05,1,335.5,3.01
+every day,1,BTC,2026-03-30,1,386.5,2.93
+every day,1,BTC,2026-09-24,1,248.6,2.005
+every day,3,BTC,2024-12-16,1,2232,22.07
+every day,3,BTC,2026-02-05,1,1246,9.094
+every day,3,BTC,2026-03-30,1,1637,8.426
+every day,3,BTC,2026-11-21,2,1472,8.249
+every day,3,BTC,2026-09-24,1,968.7,6.049
+every day,5,BTC,2024-12-16,1,2713,25.8
+every day,5,BTC,2026-02-05,1,2494,15.27
+every day,5,BTC,2026-03-30,1,3269,13.53
+every day,5,BTC,2026-09-24,1,1748,10.14
+every day,5,BTC,2026-08-25,1,852.1,5.285
+every day,7,BTC,2024-12-16,1,2798,25.09
+every day,7,BTC,2026-02-05,1,4161,21.53
+every day,7,BTC,2026-03-30,1,5372,18.34
+every day,7,BTC,2026-09-24,1,2470,14.27
+every day,7,BTC,2026-08-25,1,1234,7.568
+every day,1,ETH,2026-09-19,1,388.8,3.016
+every day,1,ETH,2026-11-21,2,397.9,3.01
+every day,1,ETH,2024-12-17,1,295.1,3.008
+every day,1,ETH,2026-02-06,1,228,2.004
+every day,1,ETH,2024-11-25,1,199.7,1.997
+every day,3,ETH,2026-09-19,1,1863,9.149
+every day,3,ETH,2026-11-21,2,1978,9.079
+every day,3,ETH,2024-12-17,1,856.6,9.073
+every day,3,ETH,2026-02-06,1,866.6,6.032
+every day,3,ETH,2024-11-25,1,597.5,5.974
+every day,5,ETH,2026-09-19,1,4244,15.42
+every day,5,ETH,2024-12-17,1,1380,15.21
+every day,5,ETH,2026-02-06,1,1744,10.09
+every day,5,ETH,2026-11-21,2,3062,10.03
+every day,5,ETH,2024-11-25,1,992.9,9.928
+every day,7,ETH,2026-09-19,1,6898,21.84
+every day,7,ETH,2024-12-17,1,1867,21.42
+every day,7,ETH,2026-02-06,1,2510,14.18
+every day,7,ETH,2024-11-25,1,1386,13.86
+every day,7,ETH,2025-04-09,1,2087,13.32
+every day,1,SOL,2025-08-24,1,866.5,7.507
+every day,1,SOL,2026-09-19,1,1081,7.187
+every day,1,SOL,2026-02-06,2,967.7,7.111
+every day,1,SOL,2026-11-15,1,1073,7.012
+every day,1,SOL,2025-08-13,3,383.2,3.12
+every day,3,SOL,2025-08-24,1,3603,26.33
+every day,3,SOL,2026-09-19,1,6164,22.79
+every day,3,SOL,2026-02-06,2,4864,22.04
+every day,3,SOL,2026-11-15,1,5887,21.1
+every day,3,SOL,2025-08-13,3,1723,10.18
+every day,5,SOL,2025-08-24,1,6413,52.74
+every day,5,SOL,2026-09-19,1,1.12e+04,40.31
+every day,5,SOL,2026-11-15,1,9485,35.29
+every day,5,SOL,2026-02-06,2,7003,31.99
+every day,5,SOL,2025-08-13,3,3394,18.58
+every day,7,SOL,2026-09-19,1,1.747e+04,60.2
+every day,7,SOL,2025-08-24,1,5175,44.88
+every day,7,SOL,2026-11-15,1,7019,30.26
+every day,7,SOL,2025-08-13,3,4892,28.75
+every day,7,SOL,2026-02-06,2,6627,27.97
+first only,1,BTC,2026-11-21,2,210.2,1.989
+first only,1,BTC,2026-08-25,1,105.6,1.01
+first only,1,BTC,2026-02-05,1,105.2,1.009
+first only,1,BTC,2026-07-24,1,106.7,1.005
+first only,1,BTC,2025-10-07,1,104.3,1.005
+first only,3,BTC,2026-11-21,2,690.9,5.901
+first only,3,BTC,2026-08-25,1,351.3,3.096
+first only,3,BTC,2026-02-05,1,347.6,3.082
+first only,3,BTC,2026-07-24,1,362.2,3.049
+first only,3,BTC,2025-10-07,1,339.9,3.045
+first only,5,BTC,2026-11-21,2,1248,9.729
+first only,5,BTC,2026-08-25,1,643.3,5.271
+first only,5,BTC,2026-02-05,1,635.6,5.233
+first only,5,BTC,2026-07-24,1,677.2,5.138
+first only,5,BTC,2025-10-07,1,614.6,5.127
+first only,7,BTC,2026-11-21,2,1873,13.44
+first only,7,BTC,2026-08-25,1,981.6,7.542
+first only,7,BTC,2026-02-05,1,971.8,7.465
+first only,7,BTC,2026-07-24,1,1055,7.273
+first only,7,BTC,2025-10-07,1,932.2,7.251
+first only,1,ETH,2026-11-21,2,210.4,2.006
+first only,1,ETH,2025-07-20,1,101.1,1.017
+first only,1,ETH,2024-12-17,1,99.25,1.01
+first only,1,ETH,2026-09-19,1,102,1.004
+first only,1,ETH,2026-02-06,1,100.4,1.003
+first only,3,ETH,2026-11-21,2,691,6.055
+first only,3,ETH,2025-07-20,1,309.4,3.156
+first only,3,ETH,2024-12-17,1,293.3,3.092
+first only,3,ETH,2026-09-19,1,316.6,3.033
+first only,3,ETH,2026-02-06,1,303.1,3.029
+first only,5,ETH,2026-11-21,2,1243,10.15
+first only,5,ETH,2025-07-20,1,525.4,5.45
+first only,5,ETH,2024-12-17,1,481.7,5.261
+first only,5,ETH,2026-09-19,1,542.9,5.092
+first only,5,ETH,2026-02-06,1,506.2,5.081
+first only,7,ETH,2026-11-21,2,1856,14.31
+first only,7,ETH,2025-07-20,1,748.3,7.914
+first only,7,ETH,2024-12-17,1,664.4,7.524
+first only,7,ETH,2026-09-19,1,777.4,7.181
+first only,7,ETH,2026-02-06,1,707.5,7.16
+first only,1,SOL,2025-08-13,3,309.4,3.12
+first only,1,SOL,2026-02-06,2,208.8,2.029
+first only,1,SOL,2025-08-10,1,103.1,1.046
+first only,1,SOL,2025-08-09,1,103.1,1.038
+first only,1,SOL,2025-08-08,1,103.1,1.026
+first only,3,SOL,2025-08-13,3,984.8,10.18
+first only,3,SOL,2026-02-06,2,669.7,6.27
+first only,3,SOL,2025-08-10,1,328.3,3.455
+first only,3,SOL,2025-08-09,1,328.3,3.373
+first only,3,SOL,2025-08-08,1,328.3,3.247
+first only,5,SOL,2025-08-13,3,1735,18.58
+first only,5,SOL,2026-02-06,2,1159,10.77
+first only,5,SOL,2025-08-10,1,578.3,6.406
+first only,5,SOL,2025-08-09,1,578.3,6.129
+first only,5,SOL,2025-08-08,1,578.3,5.725
+first only,7,SOL,2025-08-13,3,2559,28.75
+first only,7,SOL,2026-02-06,2,1625,15.54
+first only,7,SOL,2025-08-10,1,852.9,10.11
+first only,7,SOL,2025-08-09,1,852.9,9.432
+first only,7,SOL,2025-08-08,1,852.9,8.508
+every day,1,All coins,2026-09-19,3,531.8,3.939
+every day,1,All coins,2026-02-06,3,398.6,3.314
+every day,1,All coins,2026-11-15,2,399.9,2.903
+every day,1,All coins,2025-08-24,1,288.8,2.602
+every day,1,All coins,2024-12-16,1,238.2,2.383
+every day,3,All coins,2026-09-19,3,2843,13.3
+every day,3,All coins,2026-02-06,3,1910,11.48
+every day,3,All coins,2026-11-15,2,2132,9.516
+every day,3,All coins,2025-08-24,1,1201,9.215
+every day,3,All coins,2024-12-16,1,744.1,7.458
+every day,5,All coins,2026-09-19,3,5457,22.18
+every day,5,All coins,2026-02-06,3,2916,15.87
+every day,5,All coins,2025-08-24,1,2138,15.63
+every day,5,All coins,2026-11-15,2,3476,13.52
+every day,5,All coins,2024-12-16,1,904.3,8.985
+every day,7,All coins,2026-09-19,3,8571,32.24
+every day,7,All coins,2026-02-06,3,3046,15.22
+every day,7,All coins,2025-08-24,1,1725,12.1
+every day,7,All coins,2026-03-30,2,2842,11.21
+every day,7,All coins,2026-11-15,2,2793,10.52
+first only,1,All coins,2026-11-21,4,140.2,1.31
+first only,1,All coins,2025-08-13,3,103.1,1.023
+first only,1,All coins,2026-02-06,3,103.1,1.007
+first only,1,All coins,2026-09-19,3,104.8,1.002
+first only,1,All coins,2026-02-05,2,69.72,0.6784
+first only,3,All coins,2026-11-21,4,460.6,3.806
+first only,3,All coins,2025-08-13,3,328.3,3.207
+first only,3,All coins,2026-02-06,3,324.2,3.045
+first only,3,All coins,2026-09-19,3,342,3.017
+first only,3,All coins,2026-02-05,2,226.3,2.101
+first only,5,All coins,2026-11-21,4,830.4,6.181
+first only,5,All coins,2025-08-13,3,578.3,5.581
+first only,5,All coins,2026-02-06,3,555.2,5.071
+first only,5,All coins,2026-09-19,3,610.7,5.048
+first only,5,All coins,2026-02-05,2,401.6,3.6
+first only,7,All coins,2026-11-21,4,1243,8.513
+first only,7,All coins,2025-08-13,3,852.9,8.146
+first only,7,All coins,2026-09-19,3,899.7,7.093
+first only,7,All coins,2026-02-06,3,777.7,7.003
+first only,7,All coins,2026-02-05,2,587.9,5.16

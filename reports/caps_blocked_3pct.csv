@@ -1,0 +1,9 @@
+variant,placed_usd,cut_usd,cut_share_pct,placed_ret_c,cut_ret_c,cut_on_later_entries_pct
+3% | every day | market - | coin-dir - | book -,1.31e+05,2.624e+04,16.69,9.214,11.62,92.22
+3% | edge step | market - | coin-dir - | book -,4.156e+04,0,0,11.04,,
+3% | first only | market - | coin-dir - | book -,3.005e+04,0,0,7.846,,
+3% | every day | market 10% | coin-dir - | book -,8.724e+04,4.907e+04,36,10.39,9.552,97.8
+3% | every day | market - | coin-dir 25% | book -,7.298e+04,5.232e+04,41.76,8.167,13.24,92.29
+3% | every day | market - | coin-dir 10% | book -,3.144e+04,6.842e+04,68.51,4.284,14.43,87.47
+3% | every day | market - | coin-dir - | book 50%,8.422e+04,5.202e+04,38.18,9.653,10.88,90.84
+3% | every day | market - | coin-dir - | book 30%,5.441e+04,6.551e+04,54.63,8.858,12.01,87.69

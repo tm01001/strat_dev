@@ -134,6 +134,26 @@ $10,000 accounts, plus a five-year BTC/ETH check of their premises at flat DVOL.
     python3 model/trend_bt.py                         # Part A: rules, decision rule, accounts -> reports/trend_*.csv
     python3 model/report_trend.py                     # reports/fig_trend_*.png, reports/trend_rules_tables.md
 
+## Live rules at larger stakes (added 19 Dec 2026)
+
+The live book (R3c in Stressed + E14 in Trending up / down) rerun at 1%, 3%, 5% and 7% of the account per bet, per
+coin and all coins, with the no-leverage cash cap made explicit, near-ruin flags, loss clusters, a ±10% / ±20% shock
+estimate and a 1%–30% stake sweep. Two sizings: every signal day is an entry (as in the 1% backtests; reproduces
+`trend_bt`'s live book to the cent at 1%) and one entry per market. Results: `reports/stakes.md` (all tables:
+`reports/stakes_tables.md`).
+
+    python3 model/stakes_bt.py                        # seconds -> reports/stakes_*.csv
+    python3 model/report_stakes.py                    # reports/fig_stakes_*.png, reports/stakes_tables.md
+
+## Risk caps on the live rules (added 19 Dec 2026)
+
+270 sizing variants of the live book (flat 1/3/5/7% or quarter Kelly × entry rule × caps per market, per coin and
+direction, and on the coin's book), with a decision rule fixed before running (`reports/caps_spec.md`). Results and
+suggestion: `reports/caps.md` (all tables: `reports/caps_tables.md`).
+
+    python3 model/caps_bt.py                          # about 30 seconds -> reports/caps_*.csv
+    python3 model/report_caps.py                      # reports/fig_caps_*.png, reports/caps_tables.md
+
 ## Paper trading book (added 19 Dec 2026)
 
 Page: https://tm01001.github.io/strat_dev/paper/ (linked from the monitor page). Code: `model/paper.py`, settings:

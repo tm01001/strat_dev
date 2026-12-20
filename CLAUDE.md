@@ -90,6 +90,25 @@ Plan: reports/trend_rules_spec.md (fixed before running). Results: reports/trend
 - Tim adopted E14 for the live page on 19 Dec (config `max_days: 14`). Weekly ladders (all <= 7 days) were not
   tested: the page shows weekly E14 picks flagged as untested.
 
+## Added 19 Dec 2026: live rules at larger stakes
+Results: reports/stakes.md. Code: `model/stakes_bt.py`, `model/report_stakes.py`. Live page unchanged.
+- The 1% backtests add a stake every day a market stays a pick (3.3 days on average, up to 14), so concentration in one
+  market, not the number of bets, drives the risk at higher stakes. "First only" sizing (one entry per market, as the
+  paper track record would count bets) earns less per dollar: later entries in a market made 13c per $1 vs 8c for the
+  first. In the all-coins account a stake % is of that coin's $3,333 sub-account (3% = $100 at the start).
+- All coins, every-day sizing: $14.1k / $22.1k / $24.7k / $25.8k at 1/3/5/7%, max DD -7/-21/-32/-35%, Sharpe 1.70 /
+  1.41 / 1.20 / 1.13; nothing fell below half its start. Near ruin (> 50% off peak): SOL at 5% and 7%, BTC at 7%.
+  The cash cap binds on 43% of signal days at 7%; in-sample growth peaks near 6%.
+
+## Added 19 Dec 2026: risk caps on the live rules
+Plan: reports/caps_spec.md (fixed before running). Results: reports/caps.md. Code: `model/caps_bt.py`,
+`model/report_caps.py`. Live page unchanged.
+- At 3% per daily signal (all coins): uncapped Sharpe 1.41, DD -21%; no market above 10% of the coin's account: Sharpe
+  1.48, DD -14%, +37%/yr (vs +48%). Caps per coin-direction and on the book cut the best bets (later entries on
+  surviving markets) and lower Sharpe; one entry per market is worst. Quarter Kelly no better than flat 1%.
+- The plan's Sharpe-first rule picked 1% uncapped for both 15% and 25% budgets: Sharpe falls with stake here, so a
+  Sharpe-first rule always picks the smallest stake. Rank stakes by return within a drawdown budget instead.
+
 ## Added 19 Dec 2026: paper trading book
 Run, design and minutes: README.md "Paper trading book". Code `model/paper.py`, config `config/paper.json`, logs
 `data/paper/*.csv` (append-only, committed by `monitor.yml`), page `site/paper/` (own URL: /paper/).
