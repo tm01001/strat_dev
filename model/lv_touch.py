@@ -31,7 +31,8 @@ from datetime import datetime, timezone
 import numpy as np
 from scipy.optimize import minimize, brentq
 from scipy.stats import norm
-from scipy.linalg import solve_banded
+from scipy.linalg import lapack
+_gtsv = lapack.get_lapack_funcs("gtsv", dtype=np.float64)    # tridiagonal solve without solve_banded's per-call checks
 
 YEAR = 365.0 * 86400.0
 
@@ -53,8 +54,8 @@ def svi(k, p):
     w = a + b * (rho * d + r); w1 = b * (rho + d / r); w2 = b * sig * sig / r ** 3
     return w, w1, w2
 
-def density_g(k, p):
-    w, w1, w2 = svi(k, p)
+def density_g(k, p, sv=None):
+    w, w1, w2 = svi(k, p) if sv is None else sv
     return (1 - k * w1 / (2 * w)) ** 2 - (w1 ** 2 / 4) * (1 / w + 0.25) + w2 / 2
 
 def fit_svi(k, w_mkt, wts=None):
@@ -64,9 +65,9 @@ def fit_svi(k, w_mkt, wts=None):
     def obj(p):
         a, b, rho, m, sig = p
         if b <= 0 or sig <= 1e-4 or abs(rho) >= 0.999: return 1e6
-        w, _, _ = svi(k, p); wg, _, _ = svi(grid, p)
-        if np.any(wg <= 0): return 1e6
-        pen = np.sum(np.minimum(density_g(grid, p), 0.0) ** 2) * 1e3
+        w, _, _ = svi(k, p); sg = svi(grid, p)
+        if np.any(sg[0] <= 0): return 1e6
+        pen = np.sum(np.minimum(density_g(grid, p, sg), 0.0) ** 2) * 1e3
         lee = max(0.0, b * (1 + abs(rho)) - 1.99) ** 2 * 1e3
         return float(np.sum(wts * (w - w_mkt) ** 2) / np.mean(w_mkt) ** 2 + pen + lee)
     best = None
@@ -78,15 +79,29 @@ def fit_svi(k, w_mkt, wts=None):
     return best.x
 
 # ---------------------------------------------------------------- Dupire local vol
-def local_var(x, t, p, Texp):
-    """Local variance at log-moneyness x and time t, for w(k,t) = (t/Texp) w(k)."""
-    wT, w1T, w2T = svi(x, p)
+def local_var(x, t, p, Texp, sv=None):
+    """Local variance at log-moneyness x and time t, for w(k,t) = (t/Texp) w(k). sv: svi(x, p), when already known
+    (the PDEs reuse it for every time step on a fixed grid)."""
+    wT, w1T, w2T = svi(x, p) if sv is None else sv
     f = max(t, 1e-8) / Texp
     w, w1, w2 = f * wT, f * w1T, f * w2T
     den = 1 - x * w1 / w + 0.25 * (-0.25 - 1 / w + x * x / (w * w)) * w1 * w1 + 0.5 * w2
     return np.clip((wT / Texp) / np.maximum(den, 0.05), 0.01, 16.0)
 
 # ---------------------------------------------------------------- PDE
+def _tridiag(c, al, be, ga, rhs, V):
+    """Solve (I - c A) V_new = rhs with A's rows (al, be, ga) on the interior and identity rows at both ends, whose
+    right-hand side is the old boundary value (Dirichlet)."""
+    nx = len(rhs)
+    d = np.ones(nx); d[1:-1] = 1 - c * be[1:-1]
+    du = np.zeros(nx - 1); du[1:] = -c * ga[1:-1]
+    dl = np.zeros(nx - 1); dl[:-1] = -c * al[1:-1]
+    rhs[0] = V[0]; rhs[-1] = V[-1]
+    out = _gtsv(dl, d, du, rhs)
+    if out[-1] != 0: raise np.linalg.LinAlgError(f"gtsv failed: info={out[-1]}")
+    return out[3]
+
+
 def touch_pde(b, up, p, Texp, T, nx=500, steps_per_day=96, t_report=1 / 365.0):
     """One-touch paying 1 when x = ln(S/F) first reaches b before T. Returns grid x,
     values at t=0 and at t=t_report (spot unchanged), for theta."""
@@ -94,7 +109,7 @@ def touch_pde(b, up, p, Texp, T, nx=500, steps_per_day=96, t_report=1 / 365.0):
     L = max(6.0 * min(sig_max, 1.6) * math.sqrt(T), abs(b) + 0.4)
     if up: x = np.linspace(b - L, b, nx)
     else:  x = np.linspace(b, b + L, nx)
-    dx = x[1] - x[0]
+    dx = x[1] - x[0]; sx = svi(x, p)
     nt = max(int(math.ceil(T * 365 * steps_per_day)), 50); dt = T / nt
     V = np.zeros(nx); V[-1 if up else 0] = 1.0
     V_report = None; t = T
@@ -105,7 +120,7 @@ def touch_pde(b, up, p, Texp, T, nx=500, steps_per_day=96, t_report=1 / 365.0):
         else: sub = [(t, t_new)]
         for (ta, tb) in sub:
             h = ta - tb; tm = 0.5 * (ta + tb)
-            s2 = local_var(x, tm, p, Texp)
+            s2 = local_var(x, tm, p, Texp, sx)
             al = 0.5 * s2 / dx ** 2 + 0.25 * s2 / dx   # coeff on V[j-1]
             ga = 0.5 * s2 / dx ** 2 - 0.25 * s2 / dx   # coeff on V[j+1]
             be = -s2 / dx ** 2                          # coeff on V[j]
@@ -113,13 +128,7 @@ def touch_pde(b, up, p, Texp, T, nx=500, steps_per_day=96, t_report=1 / 365.0):
             # (I - th h A) V_new = (I + (1-th) h A) V_old
             rhs = V.copy()
             rhs[1:-1] = V[1:-1] + (1 - th) * h * (al[1:-1] * V[:-2] + be[1:-1] * V[1:-1] + ga[1:-1] * V[2:])
-            ab = np.zeros((3, nx))
-            ab[1, :] = 1.0
-            ab[1, 1:-1] = 1 - th * h * be[1:-1]
-            ab[0, 2:] = -th * h * ga[1:-1]
-            ab[2, :-2] = -th * h * al[1:-1]
-            rhs[0] = V[0]; rhs[-1] = V[-1]            # Dirichlet ends (barrier = 1, far = 0)
-            V = solve_banded((1, 1), ab, rhs)
+            V = _tridiag(th * h, al, be, ga, rhs, V)    # Dirichlet ends (barrier = 1, far = 0)
         t = t_new
         if V_report is None and t <= t_report + 1e-12: V_report = V.copy()
     if V_report is None: V_report = V.copy()
@@ -129,15 +138,13 @@ def european_pde(K_over_F, cp, p, Texp, nx=1200, steps_per_day=96):
     """Vanilla under the local-vol surface, in units of F, to check the calibration."""
     L = 2.5; x = np.linspace(-L, L, nx); dx = x[1] - x[0]
     S = np.exp(x); V = np.maximum(S - K_over_F, 0) if cp == "C" else np.maximum(K_over_F - S, 0)
-    nt = int(math.ceil(Texp * 365 * steps_per_day)); dt = Texp / nt; t = Texp
+    nt = int(math.ceil(Texp * 365 * steps_per_day)); dt = Texp / nt; t = Texp; sx = svi(x, p)
     for n in range(nt):
         th = 1.0 if n < 4 else 0.5
-        tm = t - dt / 2; s2 = local_var(x, tm, p, Texp)
+        tm = t - dt / 2; s2 = local_var(x, tm, p, Texp, sx)
         al = 0.5 * s2 / dx ** 2 + 0.25 * s2 / dx; ga = 0.5 * s2 / dx ** 2 - 0.25 * s2 / dx; be = -s2 / dx ** 2
         rhs = V.copy(); rhs[1:-1] = V[1:-1] + (1 - th) * dt * (al[1:-1] * V[:-2] + be[1:-1] * V[1:-1] + ga[1:-1] * V[2:])
-        ab = np.zeros((3, nx)); ab[1, :] = 1.0; ab[1, 1:-1] = 1 - th * dt * be[1:-1]
-        ab[0, 2:] = -th * dt * ga[1:-1]; ab[2, :-2] = -th * dt * al[1:-1]
-        V = solve_banded((1, 1), ab, rhs); t -= dt
+        V = _tridiag(th * dt, al, be, ga, rhs, V); t -= dt
     return float(np.interp(0.0, x, V))
 
 def value_at(x, V, x0):

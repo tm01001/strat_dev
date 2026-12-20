@@ -3,6 +3,7 @@ name: tests
 
 on:
   push:
+    branches: [main]       # branch pushes are covered by their pull request: one run per push, not two
   pull_request:
 
 permissions:
