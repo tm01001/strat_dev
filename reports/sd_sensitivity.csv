@@ -1,0 +1,65 @@
+coin,kind,half_spread_c,variant,label,trades,share_of_r3c_pct,markets,clusters,pnl_c,se_c,t_stat,ess,hit_pct,edge_c,mid_c,worst_cluster,worst_cluster_pnl_c
+BTC,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",317,47.46,92,15,6.823,4.031,1.693,58.31,13.88,2.494,21.33,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,T+2,T with a 2-pt margin (7d - 30d >= 2),177,26.5,81,14,7.33,3.69,1.987,59.57,11.86,2.29,19.82,what-price-will-bitcoin-hit-in-march-2026,-29
+BTC,monthly,0.5,V70,V at the 70th percentile,382,57.19,91,12,8.899,4.029,2.209,49.52,10.99,2.434,20.52,what-price-will-bitcoin-hit-in-march-2026,-18.41
+BTC,monthly,0.5,V90,V at the 90th percentile,196,29.34,58,10,8.63,2.973,2.902,54.41,7.143,2.378,16.38,what-price-will-bitcoin-hit-in-march-2026,-41.63
+BTC,monthly,0.5,V180,V over 180 bars,280,41.92,64,9,8.374,3.82,2.192,43.43,11.07,2.47,20.07,what-price-will-bitcoin-hit-in-march-2026,-22.98
+BTC,monthly,0.5,M2.0,M at 2.0 sd,261,39.07,85,14,4.655,3.519,1.323,80.62,14.18,2.198,19.45,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,M3.0,M at 3.0 sd,150,22.46,45,8,3.083,6.403,0.4815,31.08,14.67,2.268,18.37,what-price-will-bitcoin-hit-in-january-2026,-92.97
+BTC,monthly,0.5,M14,M over 14 bars,257,38.47,65,10,6.701,4.116,1.628,50.28,9.339,2.266,16.65,what-price-will-bitcoin-hit-in-january-2026,-92.97
+ETH,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",312,50,80,15,9.211,2.642,3.487,58.65,6.731,2.133,16.55,what-price-will-ethereum-hit-in-july,-51.19
+ETH,monthly,0.5,T+2,T with a 2-pt margin (7d - 30d >= 2),195,31.25,77,18,9.463,3.315,2.854,55.55,10.77,2.4,20.86,what-price-will-ethereum-hit-in-july,-84.13
+ETH,monthly,0.5,V70,V at the 70th percentile,366,58.65,86,16,9.546,5.024,1.9,27.6,10.11,2.368,20.27,what-price-will-ethereum-hit-in-september-2026,-48.75
+ETH,monthly,0.5,V90,V at the 90th percentile,219,35.1,65,12,9.51,3.82,2.489,29.18,8.219,2.379,18.33,what-price-will-ethereum-hit-in-november,1.794
+ETH,monthly,0.5,V180,V over 180 bars,271,43.43,62,12,11.2,4.555,2.46,23.44,8.487,2.408,20.3,what-price-will-ethereum-hit-in-november,1.794
+ETH,monthly,0.5,M2.0,M at 2.0 sd,300,48.08,86,16,9.603,3.003,3.198,41.21,6,2.218,16.21,what-price-will-ethereum-hit-in-november,1.794
+ETH,monthly,0.5,M3.0,M at 3.0 sd,116,18.59,41,7,11.27,3.443,3.273,33.45,5.172,2.271,17.06,what-price-will-ethereum-hit-in-november-2026,1.945
+ETH,monthly,0.5,M14,M over 14 bars,237,37.98,57,8,8.603,2.896,2.97,41.05,5.063,2.18,14.27,what-price-will-ethereum-hit-in-november-2026,-0.2854
+SOL,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",535,54.31,147,22,6.779,2.631,2.576,114.7,11.59,2.441,18.99,what-price-will-solana-hit-in-august,-15.41
+SOL,monthly,0.5,T+2,T with a 2-pt margin (7d - 30d >= 2),372,37.77,126,18,8.105,2.457,3.298,136.9,12.63,2.567,21.36,what-price-will-solana-hit-in-april,-6.633
+SOL,monthly,0.5,V70,V at the 70th percentile,350,35.53,113,17,7.481,2.488,3.006,117.7,12.29,2.446,20.38,what-price-will-solana-hit-in-september-2026,-27.7
+SOL,monthly,0.5,V90,V at the 90th percentile,167,16.95,65,11,4.625,3.88,1.192,51.08,17.37,2.549,22.61,what-price-will-solana-hit-in-september,-28.67
+SOL,monthly,0.5,V180,V over 180 bars,164,16.65,62,11,5.912,4.236,1.396,34.23,14.02,2.492,20.55,what-price-will-solana-hit-in-september,-28.67
+SOL,monthly,0.5,M2.0,M at 2.0 sd,379,38.48,118,18,5.996,2.525,2.374,141.9,12.14,2.356,18.75,what-price-will-solana-hit-in-january-2026,-94.68
+SOL,monthly,0.5,M3.0,M at 3.0 sd,170,17.26,48,8,5.168,4.068,1.27,60.36,15.88,2.598,21.68,what-price-will-solana-hit-in-august-2026,-12.69
+SOL,monthly,0.5,M14,M over 14 bars,312,31.68,85,13,9.502,3.347,2.839,67.29,10.58,2.405,20.7,what-price-will-solana-hit-in-september-2026,-27.7
+All coins,monthly,0.5,CUR,"Today's Stressed: H or R (baseline, live)",1164,51.12,319,24,7.443,2.198,3.386,151.6,10.91,2.373,18.97,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,T+2,T with a 2-pt margin (7d - 30d >= 2),744,32.67,284,20,8.277,1.843,4.491,225.3,11.96,2.458,20.86,2025-08-01T03:59:59+00:00,-8.359
+All coins,monthly,0.5,V70,V at the 70th percentile,1098,48.22,290,21,8.663,3.23,2.682,71.27,11.11,2.416,20.39,2026-10-01T03:59:59+00:00,-38.22
+All coins,monthly,0.5,V90,V at the 90th percentile,582,25.56,188,18,7.812,2.272,3.438,105.6,10.48,2.427,18.9,2025-10-01T03:59:59+00:00,-28.67
+All coins,monthly,0.5,V180,V over 180 bars,715,31.4,188,17,8.882,2.897,3.065,68.59,10.77,2.452,20.27,2025-10-01T03:59:59+00:00,-28.67
+All coins,monthly,0.5,M2.0,M at 2.0 sd,940,41.28,289,24,6.775,2.062,3.286,179.5,10.74,2.268,18.13,2026-02-01T04:59:59+00:00,-94.25
+All coins,monthly,0.5,M3.0,M at 3.0 sd,436,19.15,134,12,6.074,2.757,2.203,123.7,12.61,2.397,19.31,2026-02-01T04:59:59+00:00,-92.97
+All coins,monthly,0.5,M14,M over 14 bars,806,35.4,207,18,8.345,2.149,3.883,143.8,8.561,2.295,17.52,2026-02-01T04:59:59+00:00,-92.97
+BTC,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",220,49.66,68,14,9.721,2.525,3.849,111.3,12.27,2.551,23.13,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,T+2,T with a 2-pt margin (7d - 30d >= 2),121,27.31,57,12,8.471,3.804,2.227,54.24,11.57,2.288,21.17,what-price-will-bitcoin-hit-in-march-2026,-27.06
+BTC,monthly,1,V70,V at the 70th percentile,268,60.5,72,11,12.68,2.705,4.69,76.7,8.955,2.448,22.78,what-price-will-bitcoin-hit-in-march-2026,-15.94
+BTC,monthly,1,V90,V at the 90th percentile,141,31.83,49,10,9.414,3.247,2.9,43.47,7.092,2.324,17.62,what-price-will-bitcoin-hit-in-march-2026,-35.59
+BTC,monthly,1,V180,V over 180 bars,202,45.6,52,9,9.379,3.969,2.363,42.24,11.88,2.448,22.39,what-price-will-bitcoin-hit-in-march-2026,-22.88
+BTC,monthly,1,M2.0,M at 2.0 sd,176,39.73,62,13,7.275,2.517,2.89,122.5,12.5,2.167,20.9,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,M3.0,M at 3.0 sd,101,22.8,35,6,7.933,3.431,2.312,69.55,9.901,2.27,18.96,what-price-will-bitcoin-hit-in-january-2026,-93.46
+BTC,monthly,1,M14,M over 14 bars,176,39.73,53,10,10.13,2.619,3.87,83.12,6.25,2.249,17.5,what-price-will-bitcoin-hit-in-january-2026,-93.46
+ETH,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",202,49.15,60,14,10.11,2.725,3.709,66.09,8.911,2.141,20.14,what-price-will-ethereum-hit-in-july,-51.69
+ETH,monthly,1,T+2,T with a 2-pt margin (7d - 30d >= 2),135,32.85,60,17,10.44,3.771,2.77,47.64,13.33,2.43,24.92,what-price-will-ethereum-hit-in-august,-41.24
+ETH,monthly,1,V70,V at the 70th percentile,248,60.34,66,16,11.6,5.709,2.032,24.69,11.29,2.419,24.02,what-price-will-ethereum-hit-in-september-2026,-49.25
+ETH,monthly,1,V90,V at the 90th percentile,147,35.77,48,11,11.55,4.384,2.634,25.87,9.524,2.453,22.19,what-price-will-ethereum-hit-in-november,-0.7745
+ETH,monthly,1,V180,V over 180 bars,185,45.01,46,10,13.34,5.277,2.527,20.98,9.73,2.466,24.19,what-price-will-ethereum-hit-in-november,-0.7745
+ETH,monthly,1,M2.0,M at 2.0 sd,200,48.66,65,16,11.45,3.13,3.66,40.33,6.5,2.22,19.07,what-price-will-ethereum-hit-in-november,-0.7745
+ETH,monthly,1,M3.0,M at 3.0 sd,78,18.98,29,7,13,3.661,3.551,30.27,6.41,2.301,20.54,what-price-will-ethereum-hit-in-february-2026,3.378
+ETH,monthly,1,M14,M over 14 bars,150,36.5,42,8,10.11,2.87,3.524,45.36,6,2.251,17.23,what-price-will-ethereum-hit-in-november-2026,1.833
+SOL,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",368,53.96,116,21,7.294,3.138,2.325,89.77,13.04,2.497,21.47,what-price-will-solana-hit-in-august,-17.02
+SOL,monthly,1,T+2,T with a 2-pt margin (7d - 30d >= 2),262,38.42,101,17,7.908,2.726,2.901,130.6,15.27,2.638,24.31,what-price-will-solana-hit-in-april,-10.21
+SOL,monthly,1,V70,V at the 70th percentile,243,35.63,91,17,7.937,3.146,2.523,91.46,14.4,2.491,23.47,what-price-will-solana-hit-in-september,-30.64
+SOL,monthly,1,V90,V at the 90th percentile,115,16.86,49,11,4.748,4.983,0.9529,40.66,20.87,2.654,26.76,what-price-will-solana-hit-in-september,-30.64
+SOL,monthly,1,V180,V over 180 bars,112,16.42,48,10,6.714,5.446,1.233,25.13,15.18,2.58,23.02,what-price-will-solana-hit-in-september,-30.64
+SOL,monthly,1,M2.0,M at 2.0 sd,257,37.68,96,18,6.953,2.997,2.32,110.1,13.23,2.4,21.31,what-price-will-solana-hit-in-january-2026,-97.47
+SOL,monthly,1,M3.0,M at 3.0 sd,120,17.6,40,8,4.379,4.445,0.9852,60.5,19.17,2.677,24.69,what-price-will-solana-hit-in-august-2026,-17.33
+SOL,monthly,1,M14,M over 14 bars,218,31.96,71,13,9.583,3.787,2.53,62.16,12.84,2.424,23.57,what-price-will-solana-hit-in-september-2026,-28.2
+All coins,monthly,1,CUR,"Today's Stressed: H or R (baseline, live)",790,51.43,244,24,8.69,1.964,4.425,190.6,11.77,2.421,21.59,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,T+2,T with a 2-pt margin (7d - 30d >= 2),518,33.72,218,20,8.701,2.043,4.259,203.4,13.9,2.502,23.74,2025-05-01T03:59:59+00:00,-10.76
+All coins,monthly,1,V70,V at the 70th percentile,759,49.41,229,21,10.81,3.069,3.522,79.93,11.46,2.453,23.4,2026-10-01T03:59:59+00:00,-38.73
+All coins,monthly,1,V90,V at the 90th percentile,403,26.24,146,18,8.861,2.609,3.396,93.14,11.91,2.465,21.9,2026-04-01T03:59:59+00:00,-35.59
+All coins,monthly,1,V180,V over 180 bars,499,32.49,146,16,10.25,3.384,3.028,57.39,11.82,2.485,23.2,2025-10-01T03:59:59+00:00,-30.64
+All coins,monthly,1,M2.0,M at 2.0 sd,633,41.21,223,24,8.464,1.762,4.804,239.6,10.9,2.279,20.49,2026-02-01T04:59:59+00:00,-95.47
+All coins,monthly,1,M3.0,M at 3.0 sd,299,19.47,104,11,7.828,1.904,4.11,239.5,12.71,2.441,21.67,2026-02-01T04:59:59+00:00,-93.46
+All coins,monthly,1,M14,M over 14 bars,544,35.42,166,18,9.908,1.62,6.114,244.7,8.824,2.32,19.86,2026-02-01T04:59:59+00:00,-93.46

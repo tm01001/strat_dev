@@ -197,3 +197,13 @@ repeated work (identical prices on all three saved snapshots): the monitor step 
 ~160 s), so a run should bill about 2 minutes, ~1,450 a month at a true hourly cadence. Tests run once per push to a
 pull request instead of twice. The step summary of each run logs the monitor's time.
 
+## Stressed-regime definitions (added 19 Dec 2026)
+
+Tests alternative definitions of the Stressed regime (inverted Deribit term structure, implied vol high in its
+90-day range, a recent large move, and combinations with HAR) against today's (HAR above implied or RV7/RV30 > 1.3),
+all with the R3c selling rule. Plan fixed before running: `reports/stress_defs_spec.md`. Results:
+`reports/stress_defs.md` (all tables: `reports/stress_defs_tables.md`). Needs `data/derived/pm_panel_band.parquet`.
+
+    python3 model/stress_defs_bt.py --overlap-only    # signals + overlap tables only (no P&L) -> reports/sd_overlap_*.csv
+    python3 model/stress_defs_bt.py                   # every definition, $10,000 accounts, bootstrap -> reports/sd_*.csv (~10 s)
+    python3 model/report_sd.py                        # reports/fig_sd_*.png, reports/stress_defs_tables.md

@@ -119,3 +119,12 @@ Run, design and minutes: README.md "Paper trading book". Code `model/paper.py`, 
 - Never edit or rewrite `data/paper/*.csv` by hand; to restart the book, ask Tim, then archive the folder.
 - Monitor runs one job; coins are priced in parallel processes (`MONITOR_WORKERS=1` for one process).
 
+## Added 19 Dec 2026: alternative Stressed definitions (backtest only; live rules unchanged)
+Plan: reports/stress_defs_spec.md (fixed before running). Results: reports/stress_defs.md. Code:
+`model/stress_defs_bt.py`, `model/report_sd.py`.
+- Today's Stressed = HAR forecast > implied OR RV7/RV30 > 1.3 (not HAR alone). With R3c, no alternative beat its
+  all-coins Sharpe (1.47), so the plan keeps it. A recent large move is 97% inside today's rule (redundant); an
+  inverted term structure (7d ATM > 30d ATM) hurt alone and combined; "today's rule or implied >= 80th pct of 90 days"
+  made more money with a deeper drawdown at the same Sharpe; best HAR-free: 2 of (term structure, implied range,
+  large move), Sharpe 1.24.
+- Shock-based signals (RV spike, large move) were the only ones positive in up months; today's rule was flat there.
