@@ -1,0 +1,4 @@
+date,coin,ts,regime,rule,signals,tested_signals,status
+2026-12-20,BTC,2026-12-20T13:41:23Z,Stressed,Stressed: bid − fee − fair ≥ 1c,1,0,ok
+2026-12-20,ETH,2026-12-20T13:41:23Z,Stressed,Stressed: bid − fee − fair ≥ 1c,2,1,ok
+2026-12-20,SOL,2026-12-20T13:41:23Z,Trending down,"Trending down: bid − fee − fair ≥ 1c, ≤ 14 days left",2,2,ok

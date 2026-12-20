@@ -1,0 +1,4 @@
+date,ts,coin,market_id,key,bid_c,ask_c,mark_c,source
+2026-12-20,2026-12-20T13:41:23Z,ETH,7704688,what-price-will-ethereum-hit-before-2027|D1250.0,15,17,16,Gamma mid
+2026-12-20,2026-12-20T13:41:23Z,SOL,701579,what-price-will-solana-hit-before-2027|D40.0,4.1,4.2,4.15,Gamma mid
+2026-12-20,2026-12-20T13:41:23Z,SOL,7580710,what-price-will-solana-hit-in-december-2026|R70.0,29,33,31,Gamma mid
