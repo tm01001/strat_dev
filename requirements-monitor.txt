@@ -1,0 +1,7 @@
+# What the hourly monitor (model/monitor.py, model/paper.py) needs; requirements.txt adds matplotlib and pytest for the
+# backtests, reports and tests.
+numpy
+scipy
+requests
+pandas
+pyarrow

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading book</title>
+<meta name="description" content="Paper trading book for the crypto touch monitor's selling rules. Hypothetical trades only, not advice.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+<style>
+  :root { --series-4: #f2a600; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --series-4: #d28e05; } }
+  :root[data-theme="dark"] { --series-4: #d28e05; }
+  .hero { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 18px; margin-top: 10px; }
+  .hero .tile .value { font-size: 22px; }
+  .hero .tile.big .value { font-size: 30px; }
+  .neg { color: var(--div-neg); }
+  .cmp td:first-child { color: var(--text-secondary); }
+  .book-pick { margin: 16px 0 4px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); }
+  @media (max-width: 600px) { .grid.wide { grid-template-columns: 1fr; } }
+  td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav"><h1>Paper trading book</h1><a href="../">← Crypto touch monitor</a></div>
+  <p class="sub">Every best bet from the live monitor, traded on paper with $100,000: once a day per coin, at the first
+    hourly run after 12:00 UTC. Hypothetical trades only: no orders are placed.</p>
+  <p class="sub small" id="asof">Loading…</p>
+  <div id="notices"></div>
+</header>
+
+<main>
+  <div class="filters" role="toolbar" aria-label="Book">
+    <span class="muted small">Book</span>
+    <div class="seg" id="book-filter" role="group" aria-label="Book"></div>
+    <span class="spacer"></span>
+    <button class="theme" id="theme-btn" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+
+  <section aria-labelledby="h-now">
+    <h2 id="h-now"><span id="book-name">Portfolio</span> <span class="tag">derived</span></h2>
+    <p class="sub small" id="book-sub"></p>
+    <div class="card"><div class="hero" id="hero"></div></div>
+  </section>
+
+  <section aria-labelledby="h-equity">
+    <h2 id="h-equity">Equity, every book <span class="tag">derived</span></h2>
+    <p class="sub small">Marked at the Polymarket mid each day (the last point is now). The shaded band is where the
+      backtest of the main book's rules and sizing says the main book should be: its annual return ±1 standard deviation.</p>
+    <div class="card" id="equity"></div>
+  </section>
+
+  <section aria-labelledby="h-books">
+    <h2 id="h-books">Books compared, and against their backtests <span class="tag">derived</span></h2>
+    <p class="sub small">Each book is a separate $100,000 account that sees the same signals. Annual figures appear after
+      30 days and stay anecdotal for months: the backtests ran two years on a bearish sample.</p>
+    <div class="card"><div class="table-wrap" id="books-table"></div></div>
+    <div class="card"><div class="table-wrap" id="cmp-table"></div></div>
+  </section>
+
+  <section aria-labelledby="h-open">
+    <h2 id="h-open">Open positions <span class="tag">reported + derived</span></h2>
+    <p class="sub small" id="open-sub"></p>
+    <div class="card"><div class="table-wrap" id="open-table"></div></div>
+  </section>
+
+  <section aria-labelledby="h-coin">
+    <h2 id="h-coin">By coin and by rule <span class="tag">derived</span></h2>
+    <div class="grid wide">
+      <div class="card"><h3>By coin</h3><div class="table-wrap" id="coin-table"></div></div>
+      <div class="card"><h3>By rule, against the rule's backtest</h3><div class="table-wrap" id="rule-table"></div>
+        <p class="sub small">P&amp;L per $1 of payout on settled fills, as the backtests count it (each fill is one market-day).
+          Backtest: Polymarket monthly ladders, filled at mid − 1c.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-closed">
+    <h2 id="h-closed">Settled positions <span class="tag">reported + derived</span></h2>
+    <p class="sub small">Settled on Polymarket's own resolution. A NO share pays $1 if the level was not touched.</p>
+    <div class="card"><div class="table-wrap" id="closed-table"></div></div>
+  </section>
+
+  <section aria-labelledby="h-fills">
+    <h2 id="h-fills">Fills <span class="tag">reported + derived</span></h2>
+    <p class="sub small">One row per signal: the stake the sizing asked for, what the caps allowed, and what the order book
+      filled at prices where the rule still passed (the limit).</p>
+    <div class="card"><div class="table-wrap" id="fills-table"></div></div>
+  </section>
+
+  <section aria-labelledby="h-days">
+    <h2 id="h-days">Daily steps <span class="tag">log</span></h2>
+    <p class="sub small" id="days-sub"></p>
+    <div class="card"><div class="table-wrap" id="days-table"></div></div>
+  </section>
+</main>
+
+<footer>
+  <h2>Method</h2>
+  <ul id="notes"></ul>
+  <ul>
+    <li>Signals: the monitor's best bets, by regime. Stressed: sell YES where bid − taker fee − smile fair ≥ 1c (rule R3c).
+      Trending up or down: the same and the window ends within 14 days (rule E14). Calm and Post-shock decay use the
+      untested two-hurdle rule, and weekly ladders were never backtested: those signals go only to the
+      “incl. untested” book.</li>
+    <li>Sizing: each coin has a third of the account. Stake = the book's % of that sub-account's marked value per signal;
+      a market may hold at most the cap (marked); the day's stakes are scaled down to the cash, never borrowed.</li>
+    <li>Fees: Polymarket's crypto taker fee, 1% × p × (1 − p) per share. Settlement: Polymarket's resolution (Gamma).</li>
+    <li>Logs (append-only, in the repository): <a href="https://github.com/tm01001/strat_dev/tree/main/data/paper">data/paper/</a>.
+      Code: <a href="https://github.com/tm01001/strat_dev/blob/main/model/paper.py">model/paper.py</a>.</li>
+  </ul>
+</footer>
+<noscript><p style="text-align:center">This page needs JavaScript to read its data files.</p></noscript>
+<script src="paper.js" defer></script>
+</body>
+</html>

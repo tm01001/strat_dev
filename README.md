@@ -74,7 +74,7 @@ gamma-api.polymarket.com, data-api.polymarket.com (Polymarket moved price histor
 
 ## Live monitor and web page (added 19 Dec 2026)
 
-    python3 model/monitor.py                       # all coins in config/monitor.json -> site/data/*.json (about 3 min)
+    python3 model/monitor.py                       # all coins in config/monitor.json -> site/data/*.json (~40 s on 4 CPUs)
     python3 model/monitor.py --coins BTC --out /tmp/site_data
     cd site && python3 -m http.server 8000         # then open http://localhost:8000
 
@@ -133,3 +133,47 @@ $10,000 accounts, plus a five-year BTC/ETH check of their premises at flat DVOL.
     python3 model/trend_history.py                    # Part B: Deribit bars + DVOL, Binance 1h klines -> reports/trend_hist_*.csv
     python3 model/trend_bt.py                         # Part A: rules, decision rule, accounts -> reports/trend_*.csv
     python3 model/report_trend.py                     # reports/fig_trend_*.png, reports/trend_rules_tables.md
+
+## Paper trading book (added 19 Dec 2026)
+
+Page: https://tm01001.github.io/strat_dev/paper/ (linked from the monitor page). Code: `model/paper.py`, settings:
+`config/paper.json`, logs: `data/paper/*.csv` (committed by the monitor workflow), page: `site/paper/` reading
+`site/data/paper.json`. Research only: no orders, keys or wallet.
+
+    python3 model/monitor.py --paper-dir /tmp/paper     # a local run that writes its paper logs outside the repo
+    python3 model/paper.py --rebuild                    # site/data/paper.json from the committed logs (no network)
+    python3 -m pytest -q tests/test_paper.py
+
+- Every hourly run settles held markets that Polymarket has resolved (Gamma `closed` + outcome prices 0/1; `/markets`
+  needs `closed=true` to return closed markets). Once a UTC day per coin, on the first run at or after 12:00 UTC (the
+  backtests' observation time), the book marks its positions at the Polymarket mid and turns each of the page's best
+  bets into one signal.
+- Books (independent $100,000 accounts, each a third per coin, not rebalanced, as in the backtests): `main` 3% of the
+  coin's marked sub-account per signal, max 10% per market, filled against the order book; `top3` the same filled in
+  full at the best bid (the backtests' assumption, to show what depth costs); `one` 1%, no cap, order book;
+  `untested` 3% + 10% cap on every best bet, including Calm / Post-shock decay (two hurdles) and weekly ladders.
+  The others trade only R3c (Stressed) and E14 (Trending) on monthly, yearly and by-date ladders.
+- Order-book fills: Polymarket CLOB `POST /books` (read-only). YES bids are taken best first, only at prices where
+  the rule still passes (bid − 1% × p(1 − p) fee − smile fair ≥ 1c, or the two hurdles), and not below Polymarket's
+  5-share minimum. The unfilled rest of the stake stays in cash. If the book cannot be read, depth books fill nothing
+  that day ("no order book"). Fees match Polymarket's crypto fee schedule (`feeSchedule` rate 0.01, taker only),
+  recorded per signal.
+- Logs are append-only and keyed (days: date + coin; signals: date + coin + market; fills: signal + book; marks:
+  date + market; settlements: market). Loading drops repeated keys, `.gitattributes` merges the CSVs line by line, and
+  the workflow checks out main's tip, so missed, repeated or overlapping runs cannot double-book. A day with no run
+  after 12:00 UTC has no entries and shows as missed. Equity, P&L and statistics are rebuilt from the logs each run.
+- Statistics as in the backtests: daily marked values, Sharpe = mean daily return × 365 / (sd × √365), risk-free 0;
+  annual figures only after 30 days. Backtest references are in `config/paper.json` (3% + 10% cap: +37.4% a year,
+  Sharpe 1.48, max drawdown −13.9%; 1%: +18.4%, 1.70, −6.8%; Nov 2024 - Nov 2026, fills at mid − 1c in any size).
+- Alerts: `latest.json["changes"]` now carries a `text` line per change (new best bet, regime change, paper fill of
+  the `alert_book`, paper settlement) for the Telegram step.
+
+### GitHub Actions minutes (measured 19 Dec 2026)
+
+Before: the monitor job took 2:08-3:55 per run plus a 10-second deploy job, billed 4-5 minutes a run (each job is
+rounded up to a minute); hourly would be ~3,000-3,600 minutes a month. GitHub actually started the hourly schedule only
+about every three hours that day. Now: one job, coins priced in parallel processes, and the PDE and SVI fit do less
+repeated work (identical prices on all three saved snapshots): the monitor step took 36 s locally on 4 CPUs (was
+~160 s), so a run should bill about 2 minutes, ~1,450 a month at a true hourly cadence. Tests run once per push to a
+pull request instead of twice. The step summary of each run logs the monitor's time.
+
