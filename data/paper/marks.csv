@@ -12,3 +12,15 @@ date,ts,coin,market_id,key,bid_c,ask_c,mark_c,source
 2026-12-21,2026-12-21T13:35:03Z,BTC,7957359,what-price-will-bitcoin-hit-december-21-27-2026|R54000.0,5,6,5.5,Gamma mid
 2026-12-21,2026-12-21T13:35:03Z,ETH,7494898,what-price-will-ethereum-hit-in-december-2026|R2300.0,1.9,2.2,2.05,Gamma mid
 2026-12-21,2026-12-21T13:35:03Z,SOL,7494930,what-price-will-solana-hit-in-december-2026|D40.0,6,6.9,6.45,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,BTC,7561665,what-price-will-bitcoin-hit-in-december-2026|R57500.0,3.4,3.7,3.55,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,BTC,7538657,what-price-will-bitcoin-hit-in-december-2026|R60000.0,1.7,2,1.85,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,BTC,7561663,what-price-will-bitcoin-hit-in-december-2026|R55000.0,6,7,6.5,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,BTC,7957367,what-price-will-bitcoin-hit-december-21-27-2026|R50000.0,15,16,15.5,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,BTC,7957359,what-price-will-bitcoin-hit-december-21-27-2026|R54000.0,2.4,2.8,2.6,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,ETH,7704688,what-price-will-ethereum-hit-before-2027|D1250.0,19,21,20,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,ETH,7494898,what-price-will-ethereum-hit-in-december-2026|R2300.0,1,1.6,1.3,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,SOL,701579,what-price-will-solana-hit-before-2027|D40.0,4.8,6.3,5.55,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,SOL,7494930,what-price-will-solana-hit-in-december-2026|D40.0,4.9,5,4.95,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,SOL,7580710,what-price-will-solana-hit-in-december-2026|R70.0,13,15,14,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,ETH,7494910,what-price-will-ethereum-hit-in-december-2026|D1100.0,8,9,8.5,Gamma mid
+2026-12-22,2026-12-22T12:20:14Z,SOL,7704867,what-price-will-solana-hit-before-2027|R70.0,12,16,14,Gamma mid
