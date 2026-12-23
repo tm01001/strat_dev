@@ -8,3 +8,6 @@ date,coin,ts,regime,rule,signals,tested_signals,status
 2026-12-22,BTC,2026-12-22T12:20:14Z,Stressed,Stressed: bid − fee − fair ≥ 1c,2,2,ok
 2026-12-22,ETH,2026-12-22T12:20:14Z,Stressed,Stressed: bid − fee − fair ≥ 1c,1,1,ok
 2026-12-22,SOL,2026-12-22T12:20:14Z,Trending down,"Trending down: bid − fee − fair ≥ 1c, ≤ 14 days left",4,4,ok
+2026-12-23,BTC,2026-12-23T12:06:06Z,Stressed,Stressed: bid − fee − fair ≥ 1c,5,4,ok
+2026-12-23,ETH,2026-12-23T12:06:06Z,Stressed,Stressed: bid − fee − fair ≥ 1c,1,0,ok
+2026-12-23,SOL,2026-12-23T12:06:06Z,Trending down,"Trending down: bid − fee − fair ≥ 1c, ≤ 14 days left",3,3,ok
