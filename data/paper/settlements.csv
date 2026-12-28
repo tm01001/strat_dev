@@ -1,2 +1,7 @@
 market_id,coin,key,outcome,payout_no,resolved_at,detected_at,source
 7957367,BTC,what-price-will-bitcoin-hit-december-21-27-2026|R50000.0,touched,0,2026-12-25T08:07:41Z,2026-12-25T10:48:48Z,"Polymarket Gamma: closed, outcomePrices"
+7957355,BTC,what-price-will-bitcoin-hit-december-21-27-2026|R56000.0,not touched,1,2026-12-28T05:15:49Z,2026-12-28T08:22:53Z,"Polymarket Gamma: closed, outcomePrices"
+7957359,BTC,what-price-will-bitcoin-hit-december-21-27-2026|R54000.0,not touched,1,2026-12-28T05:15:48Z,2026-12-28T08:22:53Z,"Polymarket Gamma: closed, outcomePrices"
+7957363,BTC,what-price-will-bitcoin-hit-december-21-27-2026|R52000.0,not touched,1,2026-12-28T05:15:48Z,2026-12-28T08:22:53Z,"Polymarket Gamma: closed, outcomePrices"
+8024785,BTC,what-price-will-bitcoin-hit-december-21-27-2026|D48000.0,not touched,1,2026-12-28T05:15:48Z,2026-12-28T08:22:53Z,"Polymarket Gamma: closed, outcomePrices"
+7957406,ETH,what-price-will-ethereum-hit-december-21-27-2026|R1700.0,not touched,1,2026-12-28T05:16:47Z,2026-12-28T08:22:53Z,"Polymarket Gamma: closed, outcomePrices"
