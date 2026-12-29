@@ -26,3 +26,6 @@ date,coin,ts,regime,rule,signals,tested_signals,status
 2026-12-28,BTC,2026-12-28T18:03:50Z,Stressed,Stressed: bid − fee − fair ≥ 1c,1,0,ok
 2026-12-28,ETH,2026-12-28T18:03:50Z,Stressed,Stressed: bid − fee − fair ≥ 1c,1,0,ok
 2026-12-28,SOL,2026-12-28T18:03:50Z,Trending down,"Trending down: bid − fee − fair ≥ 1c, ≤ 14 days left",0,0,ok
+2026-12-29,BTC,2026-12-29T18:57:07Z,Stressed,Stressed: bid − fee − fair ≥ 1c,0,0,ok
+2026-12-29,ETH,2026-12-29T18:57:07Z,Stressed,Stressed: bid − fee − fair ≥ 1c,1,1,ok
+2026-12-29,SOL,2026-12-29T18:57:07Z,Post-shock decay,"two hurdles, view edge ≥ 0.25c",2,0,ok
