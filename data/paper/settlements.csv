@@ -30,3 +30,4 @@ market_id,coin,key,outcome,payout_no,resolved_at,detected_at,source
 7580710,SOL,what-price-will-solana-hit-in-december-2026|R70.0,not touched,1,2027-01-01T05:29:30Z,2027-01-01T08:33:26Z,"Polymarket Gamma: closed, outcomePrices"
 7704865,SOL,what-price-will-solana-hit-before-2027|R100.0,not touched,1,2027-01-01T07:05:29Z,2027-01-01T08:33:26Z,"Polymarket Gamma: closed, outcomePrices"
 7704867,SOL,what-price-will-solana-hit-before-2027|R70.0,not touched,1,2027-01-01T07:03:11Z,2027-01-01T08:33:26Z,"Polymarket Gamma: closed, outcomePrices"
+8168296,BTC,what-price-will-bitcoin-hit-in-january-2027|D47500.0,touched,0,2027-01-01T21:56:42Z,2027-01-01T22:49:13Z,"Polymarket Gamma: closed, outcomePrices"
