@@ -249,3 +249,11 @@ date,ts,coin,market_id,key,bid_c,ask_c,mark_c,source
 2027-01-01,2027-01-01T12:06:12Z,BTC,8168303,what-price-will-bitcoin-hit-in-january-2027|D30000.0,3.8,3.9,3.85,Gamma mid
 2027-01-01,2027-01-01T12:06:12Z,BTC,8168297,what-price-will-bitcoin-hit-in-january-2027|D45000.0,56,57,56.5,Gamma mid
 2027-01-01,2027-01-01T12:06:12Z,SOL,8168328,what-price-will-solana-hit-in-january-2027|R120.0,0.5,2.6,1.55,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,BTC,8168303,what-price-will-bitcoin-hit-in-january-2027|D30000.0,5.1,5.4,5.25,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,BTC,8168297,what-price-will-bitcoin-hit-in-january-2027|D45000.0,80,81,80.5,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,BTC,8085133,what-price-will-bitcoin-hit-december-28-january-3-2027|D42000.0,4.7,4.8,4.75,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,BTC,8085131,what-price-will-bitcoin-hit-december-28-january-3-2027|D44000.0,15.4,16,15.7,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,ETH,8085211,what-price-will-ethereum-hit-december-28-january-3-2027|D1300.0,2.7,2.9,2.8,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,SOL,8085232,what-price-will-solana-hit-december-28-january-3-2027|R70.0,0.2,2,1.1,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,SOL,8085230,what-price-will-solana-hit-december-28-january-3-2027|R80.0,0.2,1.4,0.8,Gamma mid
+2027-01-02,2027-01-02T14:40:12Z,SOL,8168328,what-price-will-solana-hit-in-january-2027|R120.0,0.5,1.2,0.85,Gamma mid
